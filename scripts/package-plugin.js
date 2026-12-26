@@ -35,8 +35,13 @@ function fail( message ) {
 
 for ( const relativePath of requiredFiles ) {
 	const absolutePath = path.join( root, relativePath );
-	if ( ! fs.existsSync( absolutePath ) || ! fs.statSync( absolutePath ).isFile() ) {
-		fail( `Cannot create the installation ZIP. Required file is missing: ${ relativePath }` );
+	if (
+		! fs.existsSync( absolutePath ) ||
+		! fs.statSync( absolutePath ).isFile()
+	) {
+		fail(
+			`Cannot create the installation ZIP. Required file is missing: ${ relativePath }`
+		);
 	}
 }
 
@@ -53,15 +58,20 @@ for ( const relativePath of requiredFiles ) {
 
 const languagesDirectory = path.join( root, 'languages' );
 if ( fs.existsSync( languagesDirectory ) ) {
-	const languageFiles = fs.readdirSync( languagesDirectory ).filter(
-		( name ) => name !== '.gitkeep' && /\.(?:mo|po)$/i.test( name )
-	);
+	const languageFiles = fs
+		.readdirSync( languagesDirectory )
+		.filter(
+			( name ) => name !== '.gitkeep' && /\.(?:mo|po)$/i.test( name )
+		);
 
 	if ( languageFiles.length > 0 ) {
 		const destination = path.join( pluginDirectory, 'languages' );
 		fs.mkdirSync( destination, { recursive: true } );
 		for ( const file of languageFiles ) {
-			fs.copyFileSync( path.join( languagesDirectory, file ), path.join( destination, file ) );
+			fs.copyFileSync(
+				path.join( languagesDirectory, file ),
+				path.join( destination, file )
+			);
 		}
 	}
 }
@@ -79,11 +89,15 @@ if ( isWindows ) {
 		`Compress-Archive -Path '${ quote( pluginDirectory ) }' -DestinationPath '${ quote( archivePath ) }' -CompressionLevel Optimal -Force`,
 	].join( '; ' );
 
-	result = spawnSync( 'powershell.exe', [ '-NoProfile', '-NonInteractive', '-Command', command ], {
-		cwd: root,
-		stdio: 'inherit',
-		windowsHide: true,
-	} );
+	result = spawnSync(
+		'powershell.exe',
+		[ '-NoProfile', '-NonInteractive', '-Command', command ],
+		{
+			cwd: root,
+			stdio: 'inherit',
+			windowsHide: true,
+		}
+	);
 } else {
 	result = spawnSync( 'zip', [ '-qr', archivePath, pluginSlug ], {
 		cwd: stagingDirectory,
@@ -110,21 +124,29 @@ if ( isWindows ) {
 		"$ErrorActionPreference = 'Stop'",
 		`Expand-Archive -LiteralPath '${ quote( archivePath ) }' -DestinationPath '${ quote( verifyDirectory ) }' -Force`,
 	].join( '; ' );
-	result = spawnSync( 'powershell.exe', [ '-NoProfile', '-NonInteractive', '-Command', command ], {
-		cwd: root,
-		stdio: 'inherit',
-		windowsHide: true,
-	} );
+	result = spawnSync(
+		'powershell.exe',
+		[ '-NoProfile', '-NonInteractive', '-Command', command ],
+		{
+			cwd: root,
+			stdio: 'inherit',
+			windowsHide: true,
+		}
+	);
 } else {
 	result = spawnSync( 'unzip', [ '-t', archivePath ], {
 		cwd: root,
 		stdio: 'inherit',
 	} );
 	if ( result.status === 0 ) {
-		result = spawnSync( 'unzip', [ '-q', archivePath, '-d', verifyDirectory ], {
-			cwd: root,
-			stdio: 'inherit',
-		} );
+		result = spawnSync(
+			'unzip',
+			[ '-q', archivePath, '-d', verifyDirectory ],
+			{
+				cwd: root,
+				stdio: 'inherit',
+			}
+		);
 	}
 }
 
@@ -135,15 +157,22 @@ if ( result.error || result.status !== 0 ) {
 for ( const relativePath of requiredFiles ) {
 	const extracted = path.join( verifyDirectory, pluginSlug, relativePath );
 	if ( ! fs.existsSync( extracted ) ) {
-		fail( `The generated ZIP is missing: ${ pluginSlug }/${ relativePath }` );
+		fail(
+			`The generated ZIP is missing: ${ pluginSlug }/${ relativePath }`
+		);
 	}
 }
 
-const digest = crypto.createHash( 'sha256' ).update( fs.readFileSync( archivePath ) ).digest( 'hex' );
+const digest = crypto
+	.createHash( 'sha256' )
+	.update( fs.readFileSync( archivePath ) )
+	.digest( 'hex' );
 fs.writeFileSync( checksumPath, `${ digest }  ${ pluginSlug }.zip\n`, 'utf8' );
 
 const archiveSize = fs.statSync( archivePath ).size;
 fs.rmSync( stagingDirectory, { recursive: true, force: true } );
 
-process.stdout.write( `Created ${ path.relative( root, archivePath ) } (${ archiveSize } bytes).\n` );
+process.stdout.write(
+	`Created ${ path.relative( root, archivePath ) } (${ archiveSize } bytes).\n`
+);
 process.stdout.write( `SHA-256: ${ digest }\n` );

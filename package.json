@@ -13,7 +13,11 @@
 		"make-pot": "wp i18n make-pot . languages/ps-security-headers.pot --exclude=node_modules,vendor,dist,.git",
 		"make-mo": "wp i18n make-mo languages",
 		"lint:js": "node --check assets/js/admin-settings.js && node --check tests/admin-settings.test.js && node --check scripts/build.js && node --check scripts/lint-php.js && node --check scripts/package-plugin.js",
-		"test:js": "node tests/admin-settings.test.js"
+		"test:js": "node tests/admin-settings.test.js",
+		"format": "wp-scripts format \"scripts/**/*.js\" package.json README.md"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^35.0.0"
 	},
 	"engines": {
 		"node": ">=20.0.0",

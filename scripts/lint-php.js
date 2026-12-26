@@ -5,11 +5,18 @@ const path = require( 'path' );
 const { spawnSync } = require( 'child_process' );
 
 const root = path.resolve( __dirname, '..' );
-const ignoredDirectories = new Set( [ '.git', 'dist', 'node_modules', 'vendor' ] );
+const ignoredDirectories = new Set( [
+	'.git',
+	'dist',
+	'node_modules',
+	'vendor',
+] );
 const phpFiles = [];
 
 function collectPhpFiles( directory ) {
-	for ( const entry of fs.readdirSync( directory, { withFileTypes: true } ) ) {
+	for ( const entry of fs.readdirSync( directory, {
+		withFileTypes: true,
+	} ) ) {
 		if ( entry.isDirectory() ) {
 			if ( ! ignoredDirectories.has( entry.name ) ) {
 				collectPhpFiles( path.join( directory, entry.name ) );
@@ -39,7 +46,9 @@ for ( const file of phpFiles ) {
 	} );
 
 	if ( result.error ) {
-		process.stderr.write( `Unable to run PHP: ${ result.error.message }\n` );
+		process.stderr.write(
+			`Unable to run PHP: ${ result.error.message }\n`
+		);
 		process.exit( 1 );
 	}
 

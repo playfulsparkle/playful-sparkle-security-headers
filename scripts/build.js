@@ -35,14 +35,25 @@ if ( missingFiles.length > 0 ) {
 	process.exit( 1 );
 }
 
-const packageJson = JSON.parse( fs.readFileSync( path.join( root, 'package.json' ), 'utf8' ) );
-const pluginHeader = fs.readFileSync( path.join( root, 'ps-security-headers.php' ), 'utf8' );
+const packageJson = JSON.parse(
+	fs.readFileSync( path.join( root, 'package.json' ), 'utf8' )
+);
+const pluginHeader = fs.readFileSync(
+	path.join( root, 'ps-security-headers.php' ),
+	'utf8'
+);
 const readme = fs.readFileSync( path.join( root, 'readme.txt' ), 'utf8' );
 const githubReadme = fs.readFileSync( path.join( root, 'README.md' ), 'utf8' );
-const pluginVersion = pluginHeader.match( /^ \* Version: (.+)$/m )?.[ 1 ]?.trim();
+const pluginVersion = pluginHeader
+	.match( /^ \* Version: (.+)$/m )?.[ 1 ]
+	?.trim();
 const stableTag = readme.match( /^Stable tag: (.+)$/m )?.[ 1 ]?.trim();
 
-if ( ! pluginVersion || packageJson.version !== pluginVersion || stableTag !== pluginVersion ) {
+if (
+	! pluginVersion ||
+	packageJson.version !== pluginVersion ||
+	stableTag !== pluginVersion
+) {
 	process.stderr.write(
 		'Version mismatch: package.json, the plugin header and readme.txt Stable tag must match.\n'
 	);
@@ -50,12 +61,16 @@ if ( ! pluginVersion || packageJson.version !== pluginVersion || stableTag !== p
 }
 
 if ( ! githubReadme.startsWith( '# Playful Sparkle Security Headers' ) ) {
-	process.stderr.write( 'README.md must document Playful Sparkle Security Headers.\n' );
+	process.stderr.write(
+		'README.md must document Playful Sparkle Security Headers.\n'
+	);
 	process.exit( 1 );
 }
 
 if ( Buffer.byteLength( readme, 'utf8' ) >= 10000 ) {
-	process.stderr.write( 'readme.txt must remain below 10,000 bytes for reliable WordPress.org parsing.\n' );
+	process.stderr.write(
+		'readme.txt must remain below 10,000 bytes for reliable WordPress.org parsing.\n'
+	);
 	process.exit( 1 );
 }
 
