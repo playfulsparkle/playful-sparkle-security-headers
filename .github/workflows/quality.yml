@@ -46,6 +46,7 @@ jobs:
           test -f ps-security-headers.php
           test -f readme.txt
           test -f README.md
+          test -f languages/ps-security-headers.pot
           test -f LICENSE
           test -f includes/class-pssh-settings.php
           test -f includes/class-pssh-headers.php
@@ -53,4 +54,5 @@ jobs:
           test -f includes/class-pssh-admin.php
           grep -q '^ \* Requires at least: 6.6$' ps-security-headers.php
           grep -q '^ \* Requires PHP: 7.4$' ps-security-headers.php
+          grep -q '^ \* Domain Path: /languages$' ps-security-headers.php
           grep -q '^Contributors: playfulsparkle$' readme.txt

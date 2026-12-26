@@ -10,6 +10,7 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain: ps-security-headers
+ * Domain Path: /languages
  *
  * @package PlayfulSparkle\SecurityHeaders
  */
@@ -40,6 +41,24 @@ require_once PSSH_DIR . 'includes/class-pssh-headers.php';
 require_once PSSH_DIR . 'includes/class-pssh-server-delivery.php';
 require_once PSSH_DIR . 'includes/class-pssh-reports.php';
 require_once PSSH_DIR . 'includes/class-pssh-admin.php';
+
+/**
+ * Register the bundled translation directory for plugin translations.
+ *
+ * WordPress.org language packs remain available through WordPress. This custom
+ * path also supports PO/MO files shipped in manually installed plugin ZIPs.
+ *
+ * @return void
+ */
+function load_textdomain(): void {
+	load_plugin_textdomain(
+		'ps-security-headers',
+		false,
+		dirname( plugin_basename( PSSH_FILE ) ) . '/languages'
+	);
+}
+
+add_action( 'init', __NAMESPACE__ . '\\load_textdomain', 0 );
 
 /**
  * Initialize the plugin services.

@@ -7,67 +7,67 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Manage modern HTTP security headers, HSTS and Content Security Policy with cautious defaults and a native WordPress settings interface.
+Configure HTTP security headers, HSTS and Content Security Policy through a native WordPress settings interface.
 
 == Description ==
 
-Playful Sparkle Security Headers helps WordPress administrators configure modern browser security headers without replacing the familiar WordPress administration experience.
+Playful Sparkle Security Headers helps WordPress administrators configure modern browser security headers using familiar WordPress administration components. All included functionality is free. The plugin has no paid tier, activation keys, advertising, telemetry, mandatory external services or remote account requirement.
 
-The plugin uses native WordPress administration styles and APIs. It does not require jQuery, a JavaScript framework, a remote account, an external monitoring service or a paid license.
+Features:
 
-Features in this initial release:
+* Configure X-Content-Type-Options, Referrer-Policy and X-Frame-Options.
+* Configure HTTP Strict Transport Security (HSTS), with an explicit opt-in and safeguards for HTTPS, subdomains and preload.
+* Configure Permissions-Policy using feature checkboxes and an editable policy field.
+* Configure Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP) and Cross-Origin-Embedder-Policy (COEP).
+* Configure Content Security Policy (CSP) in Report-Only or enforcing mode, with starter presets.
+* Receive and review normalized CSP violation reports locally. Optionally receive rate-limited email notifications through WordPress mail.
+* Review header settings, delivery state and diagnostics in a native WordPress administration interface.
+* Optionally manage a marked .htaccess block on supported Apache and LiteSpeed single-site installations.
+* Generate manual configuration samples for Nginx and Microsoft IIS.
 
-* Browser file-type protection using X-Content-Type-Options: nosniff, described in plain language in the settings.
-* Referrer-Policy with selectable, validated values.
-* X-Frame-Options with DENY and SAMEORIGIN options.
-* Optional Permissions-Policy with feature checkboxes for common browser capabilities and an editable policy field for custom allowlists, plus Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy and Cross-Origin-Embedder-Policy.
-* Explicitly opt-in HSTS configuration with short test durations and warnings for subdomains and preload.
-* Content Security Policy in Report-Only or enforcing mode.
-* A same-site CSP reporting endpoint with a read-only GET status check and POST report receiver using the modern Reporting API and legacy report-uri fallback.
-* Local CSP report summaries (up to 100 records; older entries are displaced by newer reports) and optional, rate-limited WordPress email notifications.
-* A factual dashboard, delivery diagnostics and practical FAQ.
-* Optional, verified Apache/LiteSpeed `.htaccess` delivery for a limited set of static-safe headers, with PHP fallback.
-* Manual Nginx and Microsoft IIS configuration snippets.
+The administration interface includes Dashboard, Settings, Delivery, Content Security Policy, Notifications and FAQ sections.
 
-All features in this plugin are free. There are no paid features, activation keys, advertising, telemetry or external monitoring subscriptions.
+== Security and compatibility notes ==
 
-== Important security and compatibility notes ==
+Security headers are defense-in-depth. They do not replace secure code, updates, strong authentication, backups, validation, output escaping or CSRF protection. This plugin does not repair vulnerabilities in other plugins.
 
-Security headers are defense-in-depth. They do not replace secure application code, WordPress nonces, capability checks, software updates, backups or other security controls. This plugin does not automatically repair CSRF vulnerabilities in other plugins.
+HSTS is disabled by default. Enable it only after confirming the site consistently works over HTTPS. Browsers retain HSTS until max-age expires, even after the plugin stops sending it. includeSubDomains affects every covered subdomain; preload has additional requirements and does not itself submit a domain to browser preload lists.
 
-HSTS is disabled by default. Enabling HSTS changes how browsers connect to your site in the future. Browsers retain an HSTS policy until its max-age expires, even if the plugin is deactivated. Enable includeSubDomains only after verifying that every subdomain supports HTTPS. The preload directive has additional prerequisites and does not itself submit a domain to browser preload lists.
+CSP is disabled by default. Start in Report-Only, review reports and test critical workflows before enforcement. A restrictive policy can block legitimate scripts, styles, frames, fonts, images, payment flows, analytics, embeds or editor features. CSP does not replace application-level CSRF protection.
 
-CSP is disabled by default. Start with Report-Only, review violation reports and test important site functions before enabling enforcement. A restrictive policy can block legitimate scripts, styles, frames, fonts, images, payment flows, analytics or editor features.
+Permissions-Policy, COOP, CORP and COEP can affect browser features, third-party resources, authentication pop-ups and embeds. Test them before enforcement, especially with server-level delivery, which can affect administration documents and static responses.
 
-The plugin sends headers from WordPress-generated PHP responses. On supported Apache and LiteSpeed single-site installations, an administrator can explicitly enable a managed `.htaccess` block that follows saved settings for enabled `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, optional Permissions-Policy, optional COOP/CORP/COEP and HSTS. The HSTS directive is conditioned on the Apache HTTPS environment. Automatic server delivery keeps X-Frame-Options DENY in PHP to avoid applying a site-wide deny policy to WordPress previews. CSP and Reporting-Endpoints remain PHP-managed. The plugin preserves unrelated file content, stores the original `.htaccess` contents in a non-autoloaded WordPress option for rollback, verifies the server response on one cache-busted static WordPress asset, and falls back to PHP if the stored managed block is missing or changed. The backup remains until server delivery is removed or the plugin is uninstalled; it is retained if automatic cleanup fails. If a settings refresh fails but the previous block is still intact, the previous server values remain active and the Delivery tab marks the settings as stale rather than sending conflicting duplicate values. Newly enabled headers not present in the previous block continue through PHP. Automatic editing requires WordPress direct filesystem access. After server-level delivery has been explicitly enabled once, changes to server-compatible settings automatically refresh and verify the managed block. Before that first apply action, saving Settings updates PHP delivery and the manual samples but does not modify `.htaccess`. Nginx and IIS snippets are generated from saved settings when the Delivery page loads. CDN, reverse-proxy, hosting-panel and cache configuration is not changed automatically. The verification request is a limited capability check, not a full-site scan.
+Headers are sent by PHP by default. On supported Apache/LiteSpeed single-site installations, administrators can explicitly apply a managed .htaccess block for enabled server-compatible headers. Activation does not modify the file. The plugin uses the WordPress Filesystem API, requires direct filesystem access, preserves content outside its markers, stores the original file for rollback and verifies one cache-busted static WordPress asset. If the managed block is missing or changed, PHP fallback resumes.
 
-The plugin cannot guarantee that another plugin, web server, cache or CDN does not send duplicate or conflicting headers. Use one authoritative configuration for each header and verify the actual public response. When CSP reporting is enabled, normalized report summaries remain in the site's database until manually cleared or displaced by newer reports; the plugin stores no more than 100 records and does not apply time-based expiry. A short-lived keyed hash derived from the remote address may be used for rate limiting, but raw IP addresses are not included in report records.
+After server delivery is enabled, supported setting changes automatically regenerate and verify the block. If an update fails, previous verified rules are retained where possible and the Delivery tab marks settings as stale. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode. HSTS uses an HTTPS-only Apache environment condition. Nginx/IIS samples must be applied manually; CDN, proxy and hosting-panel configuration is not changed. Verification is a limited capability check, not a full-site scan.
+
+CSP reports are normalized before storage. Up to 100 summaries are retained; older reports are displaced by newer ones and are not deleted by age. Summaries contain origins and policy directives, not full URLs, query strings, raw request bodies or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Optional alerts use WordPress mail.
 
 == Installation ==
 
-1. Upload the `ps-security-headers` folder to the `/wp-content/plugins/` directory, or install the ZIP through Plugins > Add New Plugin > Upload Plugin.
+1. Upload the ps-security-headers folder to the /wp-content/plugins/ directory, or install the ZIP through Plugins > Add New Plugin > Upload Plugin.
 2. Activate Playful Sparkle Security Headers through the Plugins screen.
 3. Open Settings > Playful Sparkle Security Headers.
-4. Review the Dashboard and Settings tabs. Use the Delivery tab only if you explicitly want to configure supported Apache/LiteSpeed server-level delivery.
-5. Keep HSTS and CSP disabled until you have reviewed the warnings and tested your site.
+4. Review the Dashboard and Settings tabs. HSTS and CSP are disabled by default; read their warnings before enabling them.
+5. If you want server-level delivery on Apache or LiteSpeed, open the Delivery tab and explicitly apply the managed .htaccess configuration after reviewing the notice.
 
 == Frequently Asked Questions ==
 
 = Does this plugin make my website completely secure? =
 
-No. Security headers are one layer of defense-in-depth. They do not replace secure WordPress code, timely updates, strong authentication, least-privilege permissions, backups, input validation, output escaping or CSRF protection.
+No. Security headers are one layer of defense-in-depth. They do not replace secure WordPress code, timely updates, strong authentication, least-privilege permissions, backups, input validation, output escaping or CSRF protection. This plugin does not claim to fix vulnerabilities in other plugins.
 
 = Why is HSTS disabled by default? =
 
-HSTS instructs browsers to use HTTPS for future connections. If HTTPS or a certificate is not ready, visitors may be unable to reach the site. includeSubDomains can also affect every subdomain. Browsers retain an HSTS policy until its max-age expires, even after the plugin is deactivated.
+HSTS tells browsers to use HTTPS for future connections. If HTTPS or a certificate is not ready, visitors may be unable to reach the site. includeSubDomains can also affect every subdomain. Browsers retain an HSTS policy until its max-age expires, even after the plugin stops sending it.
 
 = Should I enable CSP enforcement immediately? =
 
-No. Start in Report-Only mode, review reports, identify legitimate resource sources and test critical workflows. Switch to enforcement only after the policy has been verified on the live site.
+No. Start in Report-Only mode, review reports, identify legitimate scripts, styles, frames, images and other resources, and test critical workflows. Switch to enforcement only after a policy has been verified on the live site.
 
-= How can I cover static files and cached responses? =
+= Do security headers cover static files and cached responses? =
 
-On supported Apache and LiteSpeed installations, open Settings > Playful Sparkle Security Headers > Delivery and explicitly apply the managed `.htaccess` block. It covers the enabled server-compatible headers on responses handled by that server, including compatible static resources and cached responses. Advanced Permissions-Policy and cross-origin policies apply to the server's response scope and can affect wp-admin or integrations, so enable them only after testing. Nginx and IIS administrators can use the generated manual snippets. CDN and reverse-proxy configuration must be handled separately. Verify actual public responses after changing infrastructure.
+With PHP-only delivery, headers are applied to responses that execute WordPress. On supported Apache and LiteSpeed single-site installations, explicitly applying the managed .htaccess block allows enabled server-managed headers to cover compatible static files and cached responses handled by that server. CSP and Reporting-Endpoints remain PHP-managed. Nginx and IIS administrators can use the generated manual samples. A CDN or upstream reverse proxy must be configured separately. The verification request checks one cache-busted static WordPress asset; it is not a full-site scan.
 
 = Can this plugin prevent CSRF attacks in other plugins? =
 
@@ -75,11 +75,15 @@ No. CSRF protection must be implemented by the application handling each state-c
 
 = Does the plugin modify .htaccess or server configuration? =
 
-Only when an administrator explicitly applies server-level delivery on a supported Apache or LiteSpeed single-site installation. The plugin writes only its uniquely marked block in the website root `.htaccess`, uses the WordPress Filesystem API with direct filesystem access, keeps a first-apply backup, verifies a static asset response and provides a removal action. It does not automatically edit Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration. Nginx and IIS snippets are provided for manual use.
+Only after an administrator explicitly applies server-level delivery. On supported Apache and LiteSpeed single-site installations, the plugin manages one clearly marked .htaccess block, backs up the previous file contents, verifies the resulting headers on a static WordPress asset and rolls back if verification fails. It never writes Nginx, IIS, hosting-panel or CDN configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior.
+
+= Do I need to update server rules after changing settings? =
+
+No. After server-level delivery has been enabled successfully, changes to supported server-managed header settings automatically regenerate and verify the managed .htaccess block. You do not need to use the manual rebuild action after every save. If an automatic update fails, the Delivery tab marks the saved settings as stale and lets you retry. Nginx and IIS samples are generated from saved settings when the Delivery tab loads, but those configurations must be applied manually.
 
 = What happens to HSTS when I deactivate the plugin? =
 
-The plugin stops emitting HSTS, but browsers that already received an HSTS header keep the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0. This does not instantly clear every visitor's browser cache.
+During deactivation, the plugin attempts to remove its managed .htaccess block. If cleanup succeeds, the server stops sending the plugin-managed HSTS header. If cleanup fails, the server directive may remain in the file and must be removed manually or by restoring the verified backup after checking for other file changes. Browsers that already received HSTS retain the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0.
 
 = Are any features paid or remotely locked? =
 
@@ -88,14 +92,9 @@ No. All features included in Playful Sparkle Security Headers are free. The plug
 == Changelog ==
 
 = 1.0.0 =
-* Initial development release.
-* Added native WordPress administration tabs for Dashboard, Settings, Content Security Policy, Notifications and FAQ.
-* Added conservative default response header controls.
-* Added opt-in HSTS and CSP configuration.
-* Added CSP starter presets and synchronized Permissions-Policy feature controls.
-* Added local CSP reporting and optional email notifications.
-* Added opt-in hybrid server-level delivery for Apache/LiteSpeed, PHP fallback, manual Nginx/IIS snippets, file backups and response verification.
+* Initial release.
+* Added a native WordPress administration interface for dashboard, settings, delivery, CSP, notifications and FAQ.
+* Added conservative response-header controls, opt-in HSTS and CSP configuration.
+* Added CSP presets, local reporting, and optional email notifications.
+* Added opt-in hybrid server-level delivery for Apache/LiteSpeed, PHP fallback, manual Nginx/IIS samples, file backups and response verification.
 
-== Deliberately excluded legacy headers ==
-
-The plugin does not offer obsolete headers such as X-XSS-Protection, Public-Key-Pins, Expect-CT, X-Content-Security-Policy or FLoC controls. It does not enable broad Access-Control-Allow-* CORS responses or Clear-Site-Data globally. CORS must be configured for the specific resource or API that needs it, and Clear-Site-Data belongs in carefully scoped logout or data-clearing flows.

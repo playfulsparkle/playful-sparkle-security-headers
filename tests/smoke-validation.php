@@ -862,7 +862,14 @@ $assert( 'enforce' === $normalized['disposition'], 'normalized report keeps vali
 
 $admin_source = file_get_contents( dirname( __DIR__ ) . '/includes/class-pssh-admin.php' );
 $admin_script = file_get_contents( dirname( __DIR__ ) . '/assets/js/admin-settings.js' );
+$plugin_entry = file_get_contents( dirname( __DIR__ ) . '/ps-security-headers.php' );
 
+$assert( false !== strpos( $plugin_entry, '* Domain Path: /languages' ), 'plugin declares the bundled languages directory' );
+$assert( false !== strpos( $plugin_entry, 'load_plugin_textdomain(' ) && false !== strpos( $plugin_entry, "'/languages'" ), 'plugin registers the bundled translation directory' );
+$assert( false !== strpos( $admin_source, 'Do security headers cover static files and cached responses?' ), 'administration FAQ documents hybrid static and cached response coverage' );
+$assert( false === strpos( $admin_source, 'Why do cached pages or static files not show these headers?' ), 'outdated PHP-only FAQ wording is removed' );
+$assert( false !== strpos( $admin_source, 'Do I need to update server rules after changing settings?' ), 'administration FAQ explains automatic server-rule synchronization' );
+$assert( false !== strpos( $admin_source, 'If cleanup fails, the server directive may remain' ), 'HSTS deactivation FAQ explains failed server cleanup' );
 $assert( false !== strpos( $admin_source, 'Prevent browsers from guessing file types' ), 'X-Content-Type-Options uses a user-friendly setting label' );
 $assert( false !== strpos( $admin_source, 'pssh-csp-preset' ) && false !== strpos( $admin_source, 'value="optimal"' ) && false !== strpos( $admin_source, 'value="reset"' ), 'CSP settings expose safe, optimal and reset presets' );
 $assert( false !== strpos( $admin_source, 'data-pssh-permission-feature' ) && false !== strpos( $admin_source, 'pssh-permissions-policy' ), 'Permissions-Policy feature controls are connected to the policy field' );

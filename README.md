@@ -1,50 +1,171 @@
-# WordPress PHP formatting setup for VS Code
+# Playful Sparkle Security Headers
 
-`.editorconfig` controls basic editor behavior such as tabs, indentation width, line endings and trailing whitespace. It does **not** implement the complete WordPress PHP Coding Standards.
+A free WordPress plugin for configuring HTTP security headers, HSTS and Content Security Policy through a familiar, native WordPress administration interface.
 
-This setup uses PHP_CodeSniffer (PHPCS), WordPress Coding Standards (WPCS) and PHP Code Beautifier and Fixer (PHPCBF) to validate and automatically fix supported formatting issues.
+**Developer:** [Playful Sparkle](https://playfulsparkle.com/)  
+**Plugin slug / text domain:** `ps-security-headers`  
+**License:** GPL-2.0-or-later
+
+All features are free. The plugin has no paid tier, activation key, license server, advertising, telemetry or mandatory external service.
+
+## Features
+
+- Configure `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+- Configure HTTP Strict Transport Security (HSTS), with an explicit opt-in and safeguards for HTTPS, subdomains and preload.
+- Configure Permissions-Policy using feature checkboxes and an editable policy field.
+- Configure Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP) and Cross-Origin-Embedder-Policy (COEP).
+- Configure Content Security Policy (CSP) in Report-Only or enforcing mode, with starter presets.
+- Receive and review normalized CSP violation reports locally. Optionally receive rate-limited email notifications through WordPress mail.
+- Review header settings, delivery state and diagnostics in a native WordPress administration interface.
+- Optionally manage a marked `.htaccess` block on supported Apache and LiteSpeed single-site installations.
+- Generate manual configuration samples for Nginx and Microsoft IIS.
 
 ## Requirements
 
-- PHP CLI
-- Composer
-- Visual Studio Code
-- VS Code extension: [PHP Sniffer](https://marketplace.visualstudio.com/items?itemName=wongjn.php-sniffer)
+- WordPress 6.6 or later.
+- PHP 7.4 or later.
+- HTTPS is required for browsers to honor HSTS. It is not required for the other baseline headers.
+- Automatic `.htaccess` management requires a supported Apache/LiteSpeed front-facing server, a single-site WordPress installation, a writable website-root `.htaccess` file and WordPress direct filesystem access.
 
-## Install project-local standards
+The plugin does not require Node.js, npm, Composer, JavaScript frameworks or external runtime libraries when installed on a WordPress site. Those tools are only used for development and quality checks.
 
-Copy these files into the root of your WordPress plugin/theme repository:
+## Installation
 
-- `.editorconfig`
-- `.phpcs.xml.dist`
-- `composer.json` (merge the `require-dev`, `config.allow-plugins` and `scripts` entries into an existing Composer file instead of overwriting it)
-- `.vscode/settings.json`
-- `.vscode/extensions.json`
+1. Download the latest `ps-security-headers.zip` from the project's GitHub Release or obtain it from the WordPress Plugin Directory when published.
+2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
+3. Select the ZIP, install it and activate **Playful Sparkle Security Headers**.
+4. Open **Settings → Playful Sparkle Security Headers**.
+5. Review the Dashboard and Settings tabs. HSTS and CSP are disabled by default; read their warnings before enabling them.
+6. If you want server-level delivery on Apache or LiteSpeed, open the Delivery tab and explicitly apply the managed `.htaccess` configuration after reviewing the notice.
 
-Then run:
+Activation does not modify `.htaccess`. Server-level configuration is an explicit administrator action.
 
-```powershell
+## Administration
+
+The plugin uses native WordPress administration patterns and provides these sections:
+
+- **Dashboard:** Current configuration and delivery overview.
+- **Settings:** Standard response headers, HSTS, Permissions-Policy and cross-origin policies.
+- **Delivery:** PHP delivery status, optional Apache/LiteSpeed management, verification, removal and Nginx/IIS samples.
+- **Content Security Policy:** CSP mode, policy presets, policy editor and reporting endpoint information.
+- **Notifications:** Optional email alerts and locally stored CSP report summaries.
+- **FAQ:** Explanations of the plugin's behavior and security-header limitations.
+
+## Header delivery model
+
+### WordPress / PHP delivery
+
+By default, the plugin sends supported headers from WordPress-generated responses. This works when the request loads WordPress and PHP can still modify response headers.
+
+### Apache and LiteSpeed
+
+On supported single-site installations, an administrator can explicitly apply a plugin-managed block in the website-root `.htaccess` file. The plugin:
+
+- Uses the WordPress Filesystem API and requires direct filesystem access.
+- Preserves content outside its unique begin/end markers.
+- Stores the original file contents for rollback.
+- Verifies delivery against one cache-busted static WordPress asset before considering server delivery active.
+- Synchronizes supported server-managed header settings after server-level delivery has been enabled.
+- Falls back to PHP when the managed block is missing or no longer matches its verified state.
+- Retains the backup if cleanup fails.
+
+The verification request is a limited capability check. It is not a full scan of every route, status code, static file, cache, proxy or CDN. Another plugin or server rule can still add conflicting headers, so verify the actual public response.
+
+The managed server block can cover compatible static files and cached responses handled by Apache/LiteSpeed without bootstrapping WordPress. It cannot configure an upstream CDN or a reverse proxy in front of the server.
+
+The automatic server layer supports the plugin's server-compatible header set. `X-Frame-Options: DENY` remains PHP-managed in automatic mode to avoid applying a site-wide deny rule to WordPress previews. CSP and `Reporting-Endpoints` remain PHP-managed because they are tied to WordPress-generated HTML and reporting behavior. HSTS is written with an HTTPS-only Apache environment condition.
+
+### Nginx, IIS and CDNs
+
+The Delivery tab generates Nginx and IIS configuration samples from the currently saved settings. These samples are guidance only; the hosting administrator must merge and apply them in the correct server configuration. The plugin does not edit Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration.
+
+## Security guidance
+
+Security headers are defense-in-depth. They do not replace secure application code, WordPress nonces, capability checks, software updates, backups, input validation, output escaping or other security controls. The plugin cannot repair CSRF vulnerabilities in other plugins.
+
+### HSTS
+
+HSTS is disabled by default. Enable it only after confirming that the site consistently works over HTTPS. Browsers retain an HSTS policy until its `max-age` expires, even if the plugin stops sending it. `includeSubDomains` affects every covered subdomain. The `preload` token has additional requirements and does not itself submit a domain to browser preload lists.
+
+### Content Security Policy
+
+CSP is disabled by default. Start in **Report-Only**, review reports, identify legitimate resource sources and test important workflows before switching to enforcement. A restrictive policy can block scripts, styles, frames, fonts, images, payment flows, analytics, embeds or editor features. CSP is not a substitute for application-level CSRF protection.
+
+### Cross-origin policies
+
+Permissions-Policy, COOP, CORP and COEP can affect browser features, third-party resources, authentication pop-ups and embedded content. They are configurable rather than enabled as restrictive defaults. Test each policy against the site's functionality before enforcing it, especially when using server-level delivery whose scope may include administration documents and static responses.
+
+### Reporting and privacy
+
+The CSP reporting endpoint accepts browser reports only when CSP is configured in Report-Only or Enforce mode. Reports are normalized before storage. The plugin keeps up to 100 report summaries; older records are displaced by newer reports. It does not apply time-based expiry. Stored summaries retain origins and policy directives, not full URLs, query strings, raw request bodies or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Optional email alerts use the site's configured WordPress mail system.
+
+## Translations
+
+The text domain is `ps-security-headers`. The source translation template is `languages/ps-security-headers.pot`.
+
+To add a bundled translation:
+
+1. Generate or refresh the POT template after changing translatable source strings.
+2. Create or update a PO file using the locale suffix, for example `languages/ps-security-headers-sk_SK.po` for Slovak.
+3. Compile it to `languages/ps-security-headers-sk_SK.mo`.
+4. Commit both PO and MO files. The installation packaging script includes `.po` and `.mo` files from `languages/`.
+
+With WP-CLI installed, run these commands from the plugin root:
+
+```bash
+npm run make-pot
+npm run update-po
+npm run make-mo
+```
+
+WordPress.org language packs are handled by WordPress when the plugin is distributed through the Plugin Directory. The `/languages` directory also supports translations bundled with GitHub or manually installed ZIP releases. Use the exact text-domain and locale filename format; do not rename the text domain for individual languages.
+
+See the [WordPress internationalization handbook](https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/) and [WP-CLI i18n commands](https://developer.wordpress.org/cli/commands/i18n/).
+
+## Development
+
+### Requirements
+
+- PHP 7.4 or later.
+- Node.js 20 or later and npm 10 or later.
+- Composer, if you want to run the PHPCS/WordPress Coding Standards checks.
+- WP-CLI, if you want to generate or update translation catalogs.
+
+### Install development dependencies
+
+```bash
+npm ci
 composer install
 ```
 
-The Composer installer plugin registers the WordPress Coding Standards rulesets with PHPCS. The VS Code extension detects `vendor/bin` automatically.
+Composer dependencies are development-only and are not included in the WordPress installation ZIP.
 
-## Format PHP in VS Code
+### Quality checks
 
-Install the recommended `wongjn.php-sniffer` extension, open the project folder, and reload VS Code. For PHP files, **Format Document** and format-on-save run PHPCBF using the project ruleset.
-
-PHPCBF fixes only automatically fixable violations. It does not replace code review or resolve every PHPCS warning.
-
-## Run checks manually
-
-```powershell
-composer phpcs
-composer phpcbf
+```bash
+npm run lint:php
+npm run lint:js
+npm test
+npm run build
 composer phpcs
 ```
 
-Run `composer phpcs` before and after formatting. Review the PHPCBF diff before committing, because automatic fixes can change code layout and occasionally require manual follow-up.
+`npm test` runs the PHP validation suite and JavaScript administration-helper tests. `npm run build` runs the project's lint and test checks and validates the release metadata and required source files. This is a PHP plugin; it has no JavaScript bundling step.
 
-## Important
+### Create the WordPress installation ZIP
 
-Do not use a generic PHP formatter such as PSR-12 as the project's PHP formatter when the target is WordPress Coding Standards. The selected formatter must be PHPCBF configured with the repository's `.phpcs.xml.dist` ruleset.
+```bash
+npm run zip
+```
+
+The packaging script creates `dist/ps-security-headers.zip`, verifies the archive and writes a SHA-256 checksum. It includes runtime PHP, administration assets, `readme.txt`, the license and any bundled PO/MO translations. It excludes development dependencies and test tooling.
+
+## Support
+
+For plugin support, bug reports or security concerns, contact [Playful Sparkle](https://playfulsparkle.com/) at [hello@playfulsparkle.com](mailto:hello@playfulsparkle.com).
+
+Please do not publish an exploitable security issue in a public forum. Use the contact address to report it privately.
+
+## License
+
+Playful Sparkle Security Headers is licensed under the GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE).
