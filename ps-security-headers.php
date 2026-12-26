@@ -43,22 +43,35 @@ require_once PSSH_DIR . 'includes/class-pssh-reports.php';
 require_once PSSH_DIR . 'includes/class-pssh-admin.php';
 
 /**
- * Register the bundled translation directory for plugin translations.
+ * Load bundled translations on older WordPress versions when no language pack exists.
  *
- * WordPress.org language packs remain available through WordPress. This custom
- * path also supports PO/MO files shipped in manually installed plugin ZIPs.
+ * WordPress 6.8 and later automatically discover bundled plugin translations
+ * through the Text Domain and Domain Path headers. WordPress.org language packs
+ * are left to core's just-in-time loader. This fallback supports independent
+ * ZIP distributions on WordPress 6.6 and 6.7 without invoking the discouraged plugin-specific loader API.
  *
  * @return void
  */
-function load_textdomain(): void {
-	load_plugin_textdomain(
-		'ps-security-headers',
-		false,
-		dirname( plugin_basename( PSSH_FILE ) ) . '/languages'
-	);
+function maybe_load_bundled_translations(): void {
+	if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || is_textdomain_loaded( 'ps-security-headers' ) ) {
+		return;
+	}
+
+	$locale = determine_locale();
+	$wp_language_file = trailingslashit( WP_LANG_DIR ) . 'plugins/ps-security-headers-' . $locale . '.mo';
+
+	if ( is_readable( $wp_language_file ) ) {
+		return;
+	}
+
+	$bundled_language_file = PSSH_DIR . 'languages/ps-security-headers-' . $locale . '.mo';
+
+	if ( is_readable( $bundled_language_file ) ) {
+		load_textdomain( 'ps-security-headers', $bundled_language_file );
+	}
 }
 
-add_action( 'init', __NAMESPACE__ . '\\load_textdomain', 0 );
+add_action( 'init', __NAMESPACE__ . '\\maybe_load_bundled_translations', 0 );
 
 /**
  * Initialize the plugin services.

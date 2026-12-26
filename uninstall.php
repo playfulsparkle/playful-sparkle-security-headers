@@ -11,11 +11,11 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 require_once __DIR__ . '/includes/class-pssh-server-delivery.php';
 
-$result = \PlayfulSparkle\SecurityHeaders\Server_Delivery::remove();
+$pssh_remove_result = \PlayfulSparkle\SecurityHeaders\Server_Delivery::remove();
 
 // Keep the backup option if filesystem access prevents cleanup so the
 // administrator retains the original contents for manual recovery.
-if ( ! is_wp_error( $result ) ) {
+if ( ! is_wp_error( $pssh_remove_result ) ) {
 	delete_option( 'pssh_server_delivery_state' );
 	delete_option( 'pssh_server_delivery_backup' );
 }

@@ -919,6 +919,8 @@ final class Server_Delivery {
 			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
 
+		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+
 		wp_safe_redirect( $redirect );
 		exit;
 	}
@@ -942,6 +944,8 @@ final class Server_Delivery {
 		if ( is_wp_error( $result ) ) {
 			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
+
+		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 
@@ -968,6 +972,8 @@ final class Server_Delivery {
 			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
 
+		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+
 		wp_safe_redirect( $redirect );
 
 		exit;
@@ -985,7 +991,7 @@ final class Server_Delivery {
 		}
 
 		$url = add_query_arg( 'pssh_verify', (string) time() . '-' . (string) wp_rand( 100000, 999999 ), includes_url( 'js/jquery/jquery.min.js' ) );
-		$url_parts = parse_url( $url );
+		$url_parts = wp_parse_url( $url );
 
 		if ( ! is_array( $url_parts ) || ! isset( $url_parts['scheme'] ) || 'https' !== strtolower( $url_parts['scheme'] ) ) {
 			// The Apache block emits HSTS only when mod_ssl sets env=HTTPS.
@@ -1024,7 +1030,14 @@ final class Server_Delivery {
 		$status = wp_remote_retrieve_response_code( $response );
 
 		if ( $status < 200 || $status >= 400 ) {
-			return new \WP_Error( 'pssh_probe_bad_status', sprintf( __( 'The static asset verification request returned HTTP %d.', 'ps-security-headers' ), $status ) );
+			return new \WP_Error(
+				'pssh_probe_bad_status',
+				sprintf(
+					/* translators: %d: HTTP response status code returned by the verification request. */
+					__( 'The static asset verification request returned HTTP %d.', 'ps-security-headers' ),
+					$status
+				)
+			);
 		}
 
 		foreach ( $expected as $name => $value ) {
@@ -1032,7 +1045,14 @@ final class Server_Delivery {
 
 			if ( is_array( $observed ) ) {
 				if ( 1 !== count( $observed ) ) {
-					return new \WP_Error( 'pssh_probe_duplicate_header', sprintf( __( 'The server returned more than one %s header. Server-level delivery was not enabled.', 'ps-security-headers' ), $name ) );
+					return new \WP_Error(
+						'pssh_probe_duplicate_header',
+						sprintf(
+							/* translators: %s: HTTP response header name. */
+							__( 'The server returned more than one %s header. Server-level delivery was not enabled.', 'ps-security-headers' ),
+							$name
+						)
+					);
 				}
 
 				$observed = reset( $observed );
@@ -1161,7 +1181,7 @@ final class Server_Delivery {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to change server delivery settings.', 'ps-security-headers' ) );
 		}
-		
+
 		check_admin_referer( $action );
 	}
 }

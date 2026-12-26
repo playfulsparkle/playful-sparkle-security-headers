@@ -211,39 +211,45 @@ final class Admin {
 	 * @return void
 	 */
 	private static function render_action_notice(): void {
-		$messages = array(
-			'reports-cleared' => __( 'Stored CSP reports were cleared.', 'ps-security-headers' ),
-			'test-sent'       => __( 'The test email was sent successfully.', 'ps-security-headers' ),
-			'test-failed'     => __( 'The test email could not be sent. Check the recipient address and your WordPress mail configuration.', 'ps-security-headers' ),
-		);
+		$has_action_notice = isset( $_GET['reports-cleared'] ) || isset( $_GET['test-sent'] ) || isset( $_GET['test-failed'] ) || isset( $_GET['pssh-delivery'] );
 
-		foreach ( $messages as $key => $message ) {
-			if ( isset( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$class = 'test-failed' === $key ? 'notice-error' : 'notice-success';
+		if ( $has_action_notice ) {
+			check_admin_referer( 'pssh_admin_notice', 'pssh_notice_nonce' );
 
-				printf( '<div class="notice %1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
-			}
-		}
-
-		if ( isset( $_GET['pssh-delivery'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$status = sanitize_key( wp_unslash( $_GET['pssh-delivery'] ) );
-
-			$delivery_messages = array(
-				'applied'  => __( 'Server-level delivery was installed and verified.', 'ps-security-headers' ),
-				'removed'  => __( 'The Playful Sparkle server-level block was removed. PHP delivery is now used where applicable.', 'ps-security-headers' ),
-				'verified' => __( 'The configured server-level headers were verified on a static WordPress asset.', 'ps-security-headers' ),
+			$messages = array(
+				'reports-cleared' => __( 'Stored CSP reports were cleared.', 'ps-security-headers' ),
+				'test-sent'       => __( 'The test email was sent successfully.', 'ps-security-headers' ),
+				'test-failed'     => __( 'The test email could not be sent. Check the recipient address and your WordPress mail configuration.', 'ps-security-headers' ),
 			);
 
-			if ( isset( $delivery_messages[ $status ] ) ) {
-				printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $delivery_messages[ $status ] ) );
+			foreach ( $messages as $key => $message ) {
+				if ( isset( $_GET[ $key ] ) ) {
+					$class = 'test-failed' === $key ? 'notice-error' : 'notice-success';
+
+					printf( '<div class="notice %1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
+				}
 			}
 
-			if ( 'failed' === $status ) {
-				$error = get_transient( 'pssh_delivery_action_error' );
+			if ( isset( $_GET['pssh-delivery'] ) ) {
+				$status = sanitize_key( wp_unslash( $_GET['pssh-delivery'] ) );
 
-				delete_transient( 'pssh_delivery_action_error' );
+				$delivery_messages = array(
+					'applied'  => __( 'Server-level delivery was installed and verified.', 'ps-security-headers' ),
+					'removed'  => __( 'The Playful Sparkle server-level block was removed. PHP delivery is now used where applicable.', 'ps-security-headers' ),
+					'verified' => __( 'The configured server-level headers were verified on a static WordPress asset.', 'ps-security-headers' ),
+				);
 
-				printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( is_string( $error ) && '' !== $error ? $error : __( 'Server-level delivery could not be completed.', 'ps-security-headers' ) ) );
+				if ( isset( $delivery_messages[ $status ] ) ) {
+					printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $delivery_messages[ $status ] ) );
+				}
+
+				if ( 'failed' === $status ) {
+					$error = get_transient( 'pssh_delivery_action_error' );
+
+					delete_transient( 'pssh_delivery_action_error' );
+
+					printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( is_string( $error ) && '' !== $error ? $error : __( 'Server-level delivery could not be completed.', 'ps-security-headers' ) ) );
+				}
 			}
 		}
 
@@ -401,7 +407,13 @@ final class Admin {
 							<p class="description"><?php echo esc_html( $state['last_error'] ); ?></p>
 						<?php endif; ?>
 						<?php if ( ! empty( $status['last_verified'] ) ) : ?>
-							<p class="description"><?php printf( esc_html__( 'Last verified: %s', 'ps-security-headers' ), esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $status['last_verified'] ) ) ); ?></p>
+							<p class="description"><?php
+							printf(
+								/* translators: %s: Date and time when the server-level headers were last verified. */
+								esc_html__( 'Last verified: %s', 'ps-security-headers' ),
+								esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $status['last_verified'] ) )
+							);
+							?></p>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -786,7 +798,13 @@ final class Admin {
 
 		<hr>
 		<h2><?php esc_html_e( 'Recent CSP reports', 'ps-security-headers' ); ?></h2>
-		<p><?php printf( esc_html__( 'The plugin stores up to %1$s normalized reports locally. Older records are displaced as new reports arrive; records are not automatically deleted by age. Reports contain origins and policy directives, not full URLs, query strings, raw request bodies or visitor IP addresses.', 'ps-security-headers' ), esc_html( (string) Reports::MAX_REPORTS ) ); ?></p>
+		<p><?php
+		printf(
+			/* translators: %1$s: Maximum number of normalized Content Security Policy reports stored by the plugin. */
+			esc_html__( 'The plugin stores up to %1$s normalized reports locally. Older records are displaced as new reports arrive; records are not automatically deleted by age. Reports contain origins and policy directives, not full URLs, query strings, raw request bodies or visitor IP addresses.', 'ps-security-headers' ),
+			esc_html( (string) Reports::MAX_REPORTS )
+		);
+		?></p>
 
 		<?php if ( empty( $reports ) ) : ?>
 			<p><?php esc_html_e( 'No CSP reports have been received.', 'ps-security-headers' ); ?></p>

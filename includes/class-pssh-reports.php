@@ -413,10 +413,26 @@ final class Reports {
 			array(
 				__( 'A Content Security Policy violation report was received.', 'ps-security-headers' ),
 				'',
-				sprintf( __( 'Directive: %s', 'ps-security-headers' ), $report['directive'] ? $report['directive'] : __( 'Not supplied', 'ps-security-headers' ) ),
-				sprintf( __( 'Blocked origin: %s', 'ps-security-headers' ), $report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'ps-security-headers' ) ),
-				sprintf( __( 'Document origin: %s', 'ps-security-headers' ), $report['document_origin'] ? $report['document_origin'] : __( 'Not supplied', 'ps-security-headers' ) ),
-				sprintf( __( 'Disposition: %s', 'ps-security-headers' ), $report['disposition'] ),
+				sprintf(
+					/* translators: %s: Content Security Policy directive name. */
+					__( 'Directive: %s', 'ps-security-headers' ),
+					$report['directive'] ? $report['directive'] : __( 'Not supplied', 'ps-security-headers' )
+				),
+				sprintf(
+					/* translators: %s: Origin of the resource blocked by the Content Security Policy. */
+					__( 'Blocked origin: %s', 'ps-security-headers' ),
+					$report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'ps-security-headers' )
+				),
+				sprintf(
+					/* translators: %s: Origin of the document that reported the Content Security Policy violation. */
+					__( 'Document origin: %s', 'ps-security-headers' ),
+					$report['document_origin'] ? $report['document_origin'] : __( 'Not supplied', 'ps-security-headers' )
+				),
+				sprintf(
+					/* translators: %s: Content Security Policy report disposition, such as report or enforce. */
+					__( 'Disposition: %s', 'ps-security-headers' ),
+					$report['disposition']
+				),
 				'',
 				admin_url( 'options-general.php?page=ps-security-headers&tab=notifications' ),
 			)
@@ -481,7 +497,10 @@ final class Reports {
 
 		delete_option( self::OPTION_NAME );
 
-		wp_safe_redirect( admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&reports-cleared=1' ) );
+		$redirect = admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&reports-cleared=1' );
+		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+
+		wp_safe_redirect( $redirect );
 
 		exit;
 	}
@@ -499,7 +518,7 @@ final class Reports {
 		check_admin_referer( 'pssh_send_test_email' );
 
 		$settings  = Settings::get();
-		
+
 		$recipient = isset( $settings['notification_email'] ) ? sanitize_email( $settings['notification_email'] ) : '';
 
 		$sent      = is_email( $recipient ) && wp_mail(
@@ -510,7 +529,10 @@ final class Reports {
 
 		$flag = $sent ? 'test-sent' : 'test-failed';
 
-		wp_safe_redirect( admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&' . $flag . '=1' ) );
+		$redirect = admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&' . $flag . '=1' );
+		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+
+		wp_safe_redirect( $redirect );
 
 		exit;
 	}

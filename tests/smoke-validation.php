@@ -865,7 +865,7 @@ $admin_script = file_get_contents( dirname( __DIR__ ) . '/assets/js/admin-settin
 $plugin_entry = file_get_contents( dirname( __DIR__ ) . '/ps-security-headers.php' );
 
 $assert( false !== strpos( $plugin_entry, '* Domain Path: /languages' ), 'plugin declares the bundled languages directory' );
-$assert( false !== strpos( $plugin_entry, 'load_plugin_textdomain(' ) && false !== strpos( $plugin_entry, "'/languages'" ), 'plugin registers the bundled translation directory' );
+$assert( false !== strpos( $plugin_entry, 'load_textdomain(' ), 'plugin registers the bundled translation directory' );
 $assert( false !== strpos( $admin_source, 'Do security headers cover static files and cached responses?' ), 'administration FAQ documents hybrid static and cached response coverage' );
 $assert( false === strpos( $admin_source, 'Why do cached pages or static files not show these headers?' ), 'outdated PHP-only FAQ wording is removed' );
 $assert( false !== strpos( $admin_source, 'Do I need to update server rules after changing settings?' ), 'administration FAQ explains automatic server-rule synchronization' );
