@@ -72,8 +72,8 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 	}
 }
 
-if ( ! class_exists( 'PSSH_Test_Filesystem' ) ) {
-	class PSSH_Test_Filesystem {
+if ( ! class_exists( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_Test_Filesystem' ) ) {
+	class PLAYFUL_SPARKLE_SECURITY_HEADERS_Test_Filesystem {
 		public function exists( $path ) {
 			return file_exists( $path );
 		}
@@ -98,12 +98,16 @@ function get_filesystem_method( $args = array(), $context = false ) {
 
 function WP_Filesystem() {
 	global $wp_filesystem;
-	$wp_filesystem = new PSSH_Test_Filesystem();
+	$wp_filesystem = new PLAYFUL_SPARKLE_SECURITY_HEADERS_Test_Filesystem();
 	return true;
 }
 
 function includes_url( $path = '' ) {
-	return 'https://example.test/wp-includes/' . ltrim( (string) $path, '/' );
+	$base = isset( $GLOBALS['playful_sparkle_security_headers_test_includes_url'] )
+		? $GLOBALS['playful_sparkle_security_headers_test_includes_url']
+		: 'https://example.test/wp-includes/';
+
+	return rtrim( $base, '/' ) . '/' . ltrim( (string) $path, '/' );
 }
 
 function add_query_arg( $key, $value, $url ) {
@@ -114,9 +118,11 @@ function wp_rand( $min, $max ) {
 	return mt_rand( $min, $max );
 }
 
-$GLOBALS['pssh_probe_fail'] = false;
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = false;
+$GLOBALS['playful_sparkle_security_headers_probe_requests'] = 0;
 function wp_remote_get( $url, $args = array() ) {
-	$headers = $GLOBALS['pssh_probe_fail'] ? array() : \PlayfulSparkle\SecurityHeaders\Server_Delivery::get_server_managed_headers();
+	++$GLOBALS['playful_sparkle_security_headers_probe_requests'];
+	$headers = $GLOBALS['playful_sparkle_security_headers_probe_fail'] ? array() : \PlayfulSparkle\SecurityHeaders\Server_Delivery::get_server_managed_headers();
 	return array(
 		'response' => array( 'code' => 200 ),
 		'headers'  => $headers,
@@ -142,12 +148,12 @@ if ( ! function_exists( '__' ) ) {
 	}
 }
 
-$GLOBALS['pssh_registered_routes'] = array();
+$GLOBALS['playful_sparkle_security_headers_registered_routes'] = array();
 
-$GLOBALS['pssh_registered_options_page'] = array();
+$GLOBALS['playful_sparkle_security_headers_registered_options_page'] = array();
 
 function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $callback = '' ) {
-	$GLOBALS['pssh_registered_options_page'] = array(
+	$GLOBALS['playful_sparkle_security_headers_registered_options_page'] = array(
 		'page_title' => $page_title,
 		'menu_title' => $menu_title,
 		'capability' => $capability,
@@ -159,7 +165,7 @@ function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $c
 }
 
 function register_rest_route( $namespace, $route, $args, $override = false ) {
-	$GLOBALS['pssh_registered_routes'][] = array(
+	$GLOBALS['playful_sparkle_security_headers_registered_routes'][] = array(
 		'namespace' => $namespace,
 		'route'     => $route,
 		'endpoints' => $args,
@@ -168,26 +174,26 @@ function register_rest_route( $namespace, $route, $args, $override = false ) {
 	return true;
 }
 
-$GLOBALS['pssh_test_options'] = array();
+$GLOBALS['playful_sparkle_security_headers_test_options'] = array( 'siteurl' => 'https://example.test/' );
 
 function get_option( $name, $default = false ) {
 	if ( 'admin_email' === $name ) {
 		return 'admin@example.test';
 	}
 
-	return array_key_exists( $name, $GLOBALS['pssh_test_options'] )
-		? $GLOBALS['pssh_test_options'][ $name ]
+	return array_key_exists( $name, $GLOBALS['playful_sparkle_security_headers_test_options'] )
+		? $GLOBALS['playful_sparkle_security_headers_test_options'][ $name ]
 		: $default;
 }
 
 function update_option( $name, $value, $autoload = null ) {
-	$GLOBALS['pssh_test_options'][ $name ] = $value;
+	$GLOBALS['playful_sparkle_security_headers_test_options'][ $name ] = $value;
 
 	return true;
 }
 
 function delete_option( $name ) {
-	unset( $GLOBALS['pssh_test_options'][ $name ] );
+	unset( $GLOBALS['playful_sparkle_security_headers_test_options'][ $name ] );
 
 	return true;
 }
@@ -214,9 +220,9 @@ if ( ! function_exists( 'is_multisite' ) ) {
     }
 }
 
-$GLOBALS['pssh_test_home_path'] = sys_get_temp_dir();
+$GLOBALS['playful_sparkle_security_headers_test_home_path'] = sys_get_temp_dir();
 function get_home_path() {
-    return $GLOBALS['pssh_test_home_path'];
+    return $GLOBALS['playful_sparkle_security_headers_test_home_path'];
 }
 function trailingslashit( $value ) {
     return rtrim( (string) $value, '/\\' ) . DIRECTORY_SEPARATOR;
@@ -224,9 +230,9 @@ function trailingslashit( $value ) {
 function wp_normalize_path( $path ) {
     return str_replace( '\\', '/', $path );
 }
-$GLOBALS['pssh_test_options']['home'] = 'https://example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://example.test/';
 function home_url( $path = '/' ) {
-    return rtrim( $GLOBALS['pssh_test_home_url'], '/' ) . '/' . ltrim( (string) $path, '/' );
+    return rtrim( $GLOBALS['playful_sparkle_security_headers_test_home_url'], '/' ) . '/' . ltrim( (string) $path, '/' );
 }
 
 if ( ! function_exists( 'wp_json_encode' ) ) {
@@ -258,29 +264,29 @@ if ( ! defined( 'MINUTE_IN_SECONDS' ) ) {
 	define( 'MINUTE_IN_SECONDS', 60 );
 }
 
-$GLOBALS['pssh_test_transients'] = array();
+$GLOBALS['playful_sparkle_security_headers_test_transients'] = array();
 
 function wp_unslash( $value ) {
 	return $value;
 }
 
 function wp_salt( $scheme = 'auth' ) {
-	return 'pssh-test-secret-' . $scheme;
+	return 'playful-sparkle-security-headers-test-secret-' . $scheme;
 }
 
 function get_transient( $name ) {
-	return isset( $GLOBALS['pssh_test_transients'][ $name ] ) ? $GLOBALS['pssh_test_transients'][ $name ] : false;
+	return isset( $GLOBALS['playful_sparkle_security_headers_test_transients'][ $name ] ) ? $GLOBALS['playful_sparkle_security_headers_test_transients'][ $name ] : false;
 }
 
 function set_transient( $name, $value, $expiration = 0 ) {
-	$GLOBALS['pssh_test_transients'][ $name ] = $value;
+	$GLOBALS['playful_sparkle_security_headers_test_transients'][ $name ] = $value;
 	return true;
 }
 
-require_once dirname( __DIR__ ) . '/includes/class-pssh-settings.php';
-require_once dirname( __DIR__ ) . '/includes/class-pssh-server-delivery.php';
-require_once dirname( __DIR__ ) . '/includes/class-pssh-reports.php';
-require_once dirname( __DIR__ ) . '/includes/class-pssh-admin.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-settings.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-server-delivery.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-reports.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php';
 
 use PlayfulSparkle\SecurityHeaders\Settings;
 use PlayfulSparkle\SecurityHeaders\Server_Delivery;
@@ -374,15 +380,15 @@ $assert( true === $stripped_block['ok'] && true === $stripped_block['found'], 'r
 
 $backup_snapshot = array(
     'contents'  => $original_htaccess,
-    'path_hash' => hash( 'sha256', '/tmp/pssh-test/.htaccess' ),
+    'path_hash' => hash( 'sha256', '/tmp/playful-sparkle-security-headers-test/.htaccess' ),
 );
-$restored_snapshot = Server_Delivery::get_safe_removal_contents( $updated_htaccess, $stripped_block, $backup_snapshot, '/tmp/pssh-test/.htaccess' );
+$restored_snapshot = Server_Delivery::get_safe_removal_contents( $updated_htaccess, $stripped_block, $backup_snapshot, '/tmp/playful-sparkle-security-headers-test/.htaccess' );
 
 $assert( $original_htaccess === $restored_snapshot, 'removal restores the exact original .htaccess snapshot when outside content is unchanged' );
 
 $edited_htaccess = $updated_htaccess . "# Added later by the hosting administrator\n";
 $edited_stripped = Server_Delivery::strip_managed_block( $edited_htaccess );
-$preserved_edits = Server_Delivery::get_safe_removal_contents( $edited_htaccess, $edited_stripped, $backup_snapshot, '/tmp/pssh-test/.htaccess' );
+$preserved_edits = Server_Delivery::get_safe_removal_contents( $edited_htaccess, $edited_stripped, $backup_snapshot, '/tmp/playful-sparkle-security-headers-test/.htaccess' );
 
 $assert( false !== strpos( $preserved_edits, '# Added later by the hosting administrator' ), 'removal preserves external edits made after the backup was created' );
 
@@ -391,7 +397,7 @@ $wrong_path_contents = Server_Delivery::get_safe_removal_contents( $updated_htac
 $assert( $stripped_block['contents'] === $wrong_path_contents, 'backup from a different site path is never restored over the current file' );
 
 // Verify that PHP delivery is suppressed only while the exact managed block remains.
-$temp_directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-delivery-' . uniqid();
+$temp_directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'playful-sparkle-security-headers-delivery-' . uniqid();
 
 mkdir( $temp_directory );
 
@@ -400,13 +406,13 @@ $test_managed_block = Server_Delivery::build_htaccess_block( array( 'X-Content-T
 
 file_put_contents( $temp_htaccess, "# Host rules\n" . $test_managed_block );
 
-$GLOBALS['pssh_test_home_path'] = $temp_directory;
+$GLOBALS['playful_sparkle_security_headers_test_home_path'] = $temp_directory;
 $_SERVER['SERVER_SOFTWARE'] = 'Apache/2.4.62';
 $delivery_test_settings = Settings::defaults();
 $delivery_test_settings['enable_referrer_policy'] = false;
 $delivery_test_settings['enable_hsts'] = false;
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $delivery_test_settings;
-$GLOBALS['pssh_test_options'][ Server_Delivery::STATE_OPTION ] = array(
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $delivery_test_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Server_Delivery::STATE_OPTION ] = array(
     'active'                  => true,
     'server'                  => 'apache',
     'managed_headers'         => array( 'X-Content-Type-Options' ),
@@ -424,24 +430,24 @@ $managed_block_cache = new ReflectionProperty( Server_Delivery::class, 'managed_
 $managed_block_cache->setAccessible( true );
 $changed_delivery_settings = $delivery_test_settings;
 $changed_delivery_settings['enable_referrer_policy'] = true;
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $changed_delivery_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $changed_delivery_settings;
 $managed_block_cache->setValue( null, null );
 
 $assert( true === Server_Delivery::is_header_managed( 'X-Content-Type-Options' ), 'an intact server block continues to own its existing header while settings are stale, avoiding duplicate PHP values' );
 $assert( true === Server_Delivery::get_status()['stale'], 'delivery diagnostics separately report that saved settings differ from the intact server block' );
 
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $delivery_test_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $delivery_test_settings;
 $managed_block_cache->setValue( null, null );
 
 $assert( true === Server_Delivery::is_header_managed( 'X-Content-Type-Options' ), 'PHP suppression resumes only after settings match the verified server block again' );
 
 $managed_block_cache->setValue( null, null );
-$GLOBALS['pssh_test_options']['home'] = 'https://moved.example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://moved.example.test/';
 $managed_block_cache->setValue( null, null );
 
 $assert( false === Server_Delivery::is_header_managed( 'X-Content-Type-Options' ), 'PHP fallback resumes if the site URL changes after server delivery was installed' );
 
-$GLOBALS['pssh_test_options']['home'] = 'https://example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://example.test/';
 $managed_block_cache->setValue( null, null );
 $managed_block_cache->setValue( null, null );
 file_put_contents( $temp_htaccess, "# Host rules\n# Administrator removed the managed block\n" );
@@ -450,10 +456,10 @@ $assert( false === Server_Delivery::is_header_managed( 'X-Content-Type-Options' 
 
 unlink( $temp_htaccess );
 rmdir( $temp_directory );
-$GLOBALS['pssh_test_home_path'] = sys_get_temp_dir();
-$GLOBALS['pssh_test_options']['home'] = 'https://example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_home_path'] = sys_get_temp_dir();
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://example.test/';
 unset( $_SERVER['SERVER_SOFTWARE'] );
-$GLOBALS['pssh_test_options'][ Server_Delivery::STATE_OPTION ] = array();
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Server_Delivery::STATE_OPTION ] = array();
 
 $assert( "Options -Indexes\n# Existing host rules\n" === $stripped_block['contents'], 'remove helper preserves unrelated .htaccess contents' );
 
@@ -475,18 +481,18 @@ $assert( false !== strpos( $iis_snippet, '<add name="Cross-Origin-Opener-Policy"
 
 // Exercise the complete apply/verify/remove lifecycle against a temporary file
 // and a deterministic WordPress Filesystem/HTTP response test double.
-$integration_directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-apply-' . uniqid();
+$integration_directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'playful-sparkle-security-headers-apply-' . uniqid();
 mkdir( $integration_directory );
 $integration_file = $integration_directory . DIRECTORY_SEPARATOR . '.htaccess';
 $integration_original = "Options -Indexes\n# Host-owned rule\n";
 file_put_contents( $integration_file, $integration_original );
-$GLOBALS['pssh_test_home_path'] = $integration_directory;
-$GLOBALS['pssh_test_options']['home'] = 'https://example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_home_path'] = $integration_directory;
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://example.test/';
 $_SERVER['SERVER_SOFTWARE'] = 'Apache/2.4.62';
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = Settings::defaults();
-$GLOBALS['pssh_probe_fail'] = false;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = Settings::defaults();
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = false;
 $integration_initial_settings = Settings::defaults();
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $integration_initial_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $integration_initial_settings;
 $apply_result = Server_Delivery::apply();
 
 $assert( true === $apply_result, 'hybrid apply writes and verifies the managed Apache block' );
@@ -496,12 +502,12 @@ $applied_contents = file_get_contents( $integration_file );
 $assert( false !== strpos( $applied_contents, '# BEGIN PLAYFUL_SPARKLE_SECURITY_HEADERS' ), 'successful apply writes the stable marker block to .htaccess' );
 $assert( true === Server_Delivery::is_header_managed( 'X-Content-Type-Options' ), 'successful apply switches the configured header to server ownership' );
 
-// A real update_option_pssh_settings callback should refresh the active block
+// A real update_option_playful_sparkle_security_headers_settings callback should refresh the active block
 // when a server-managed setting changes, while leaving it untouched for CSP-only changes.
 $integration_updated_settings = $integration_initial_settings;
 $integration_updated_settings['enable_permissions_policy'] = true;
 $integration_updated_settings['permissions_policy'] = 'camera=(), microphone=()';
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $integration_updated_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $integration_updated_settings;
 Server_Delivery::settings_updated( $integration_initial_settings, $integration_updated_settings );
 $updated_server_contents = file_get_contents( $integration_file );
 
@@ -518,14 +524,14 @@ $integration_php_only_settings = $integration_updated_settings;
 $integration_php_only_settings['csp_mode'] = 'report-only';
 $integration_php_only_settings['csp_policy'] = "default-src 'self'";
 $before_php_only_change = file_get_contents( $integration_file );
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $integration_php_only_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $integration_php_only_settings;
 Server_Delivery::settings_updated( $integration_updated_settings, $integration_php_only_settings );
 
 $assert( $before_php_only_change === file_get_contents( $integration_file ), 'CSP-only settings changes do not rewrite the server block' );
 
 $integration_disabled_settings = $integration_php_only_settings;
 $integration_disabled_settings['enable_permissions_policy'] = false;
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $integration_disabled_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $integration_disabled_settings;
 Server_Delivery::settings_updated( $integration_php_only_settings, $integration_disabled_settings );
 $disabled_server_contents = file_get_contents( $integration_file );
 
@@ -536,16 +542,16 @@ $assert( false === strpos( $disabled_server_contents, 'Header always set Permiss
 // expose the stale settings state instead of claiming the new value is active.
 $failed_refresh_settings = $integration_disabled_settings;
 $failed_refresh_settings['referrer_policy'] = 'no-referrer';
-$GLOBALS['pssh_probe_fail'] = true;
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $failed_refresh_settings;
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = true;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $failed_refresh_settings;
 Server_Delivery::settings_updated( $integration_disabled_settings, $failed_refresh_settings );
-$GLOBALS['pssh_probe_fail'] = false;
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = false;
 
 $assert( true === Server_Delivery::is_header_managed( 'Referrer-Policy' ), 'failed settings refresh keeps an intact previous block as owner to avoid conflicting PHP duplicates' );
 $assert( true === Server_Delivery::get_status()['stale'], 'failed settings refresh is exposed as stale in delivery diagnostics' );
 $assert( false !== strpos( file_get_contents( $integration_file ), 'Header always set Referrer-Policy "strict-origin-when-cross-origin"' ), 'failed settings refresh rolls back to the previously verified server policy' );
 
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = $integration_initial_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = $integration_initial_settings;
 $remove_result = Server_Delivery::remove();
 
 $assert( true === $remove_result, 'hybrid removal succeeds after a verified apply' );
@@ -572,7 +578,7 @@ $assert( false === strpos( $after_external_edit, 'PLAYFUL_SPARKLE_SECURITY_HEADE
 
 // A failed HTTP probe must restore the file and retain no false active state.
 file_put_contents( $integration_file, $integration_original );
-$GLOBALS['pssh_probe_fail'] = true;
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = true;
 $failed_apply = Server_Delivery::apply();
 
 $assert( $failed_apply instanceof WP_Error, 'server delivery returns an error when the HTTP header probe fails' );
@@ -580,37 +586,37 @@ $assert( $integration_original === file_get_contents( $integration_file ), 'fail
 $assert( false === get_option( Server_Delivery::STATE_OPTION, false ), 'failed verification never records server delivery as active' );
 $assert( false === get_option( Server_Delivery::BACKUP_OPTION, false ), 'successful rollback clears a newly-created backup' );
 
-$GLOBALS['pssh_probe_fail'] = false;
+$GLOBALS['playful_sparkle_security_headers_probe_fail'] = false;
 
 unlink( $integration_file );
 rmdir( $integration_directory );
 
-$GLOBALS['pssh_test_home_path'] = sys_get_temp_dir();
-$GLOBALS['pssh_test_options']['home'] = 'https://example.test/';
+$GLOBALS['playful_sparkle_security_headers_test_home_path'] = sys_get_temp_dir();
+$GLOBALS['playful_sparkle_security_headers_test_options']['home'] = 'https://example.test/';
 
 unset( $_SERVER['SERVER_SOFTWARE'] );
 
 Admin::register_menu();
 
-$assert( 'Playful Sparkle Security Headers' === $GLOBALS['pssh_registered_options_page']['page_title'], 'WordPress settings page title consistently uses the full Playful Sparkle product name' );
-$assert( 'Playful Sparkle Security Headers' === $GLOBALS['pssh_registered_options_page']['menu_title'], 'WordPress Settings submenu consistently uses the full Playful Sparkle product name' );
-$assert( 'manage_options' === $GLOBALS['pssh_registered_options_page']['capability'], 'administration menu remains restricted to users who can manage options' );
-$assert( 'ps-security-headers' === $GLOBALS['pssh_registered_options_page']['menu_slug'], 'administration menu slug remains stable' );
+$assert( 'Playful Sparkle Security Headers' === $GLOBALS['playful_sparkle_security_headers_registered_options_page']['page_title'], 'WordPress settings page title consistently uses the full Playful Sparkle product name' );
+$assert( 'Playful Sparkle Security Headers' === $GLOBALS['playful_sparkle_security_headers_registered_options_page']['menu_title'], 'WordPress Settings submenu consistently uses the full Playful Sparkle product name' );
+$assert( 'manage_options' === $GLOBALS['playful_sparkle_security_headers_registered_options_page']['capability'], 'administration menu remains restricted to users who can manage options' );
+$assert( 'playful-sparkle-security-headers' === $GLOBALS['playful_sparkle_security_headers_registered_options_page']['menu_slug'], 'administration menu slug remains stable' );
 
-$admin_source = file_get_contents( dirname( __DIR__ ) . '/includes/class-pssh-admin.php' );
+$admin_source = file_get_contents( dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php' );
 
 $assert( false !== strpos( $admin_source, "'delivery'      => __( 'Delivery'" ), 'admin navigation includes a Delivery section' );
 $assert( false !== strpos( $admin_source, "aria-label=\"<?php esc_attr_e( 'Playful Sparkle Security Headers sections'" ), 'admin navigation landmark has a branded accessible name' );
-$assert( false !== strpos( $admin_source, 'aria-labelledby="pssh-nginx-heading"' ), 'read-only Nginx snippet textarea has an accessible name' );
-$assert( false !== strpos( $admin_source, 'aria-labelledby="pssh-iis-heading"' ), 'read-only IIS snippet textarea has an accessible name' );
+$assert( false !== strpos( $admin_source, 'aria-labelledby="playful-sparkle-security-headers-nginx-heading"' ), 'read-only Nginx snippet textarea has an accessible name' );
+$assert( false !== strpos( $admin_source, 'aria-labelledby="playful-sparkle-security-headers-iis-heading"' ), 'read-only IIS snippet textarea has an accessible name' );
 $assert( false !== strpos( $admin_source, 'Enable verified server-level delivery' ), 'Delivery UI requires an explicit administrator action before writing .htaccess' );
 $assert( false !== strpos( $admin_source, 'nginx.org/en/docs/http/ngx_http_headers_module.html' ), 'Nginx manual configuration links to official documentation' );
 
 // Verify the public CSP reporting route supports GET diagnostics and POST reports.
 Reports::register_route();
-$registered_route = end( $GLOBALS['pssh_registered_routes'] );
+$registered_route = end( $GLOBALS['playful_sparkle_security_headers_registered_routes'] );
 
-$assert( 'ps-security-headers/v1' === $registered_route['namespace'], 'CSP report route uses the expected REST namespace' );
+$assert( 'playful-sparkle-security-headers/v1' === $registered_route['namespace'], 'CSP report route uses the expected REST namespace' );
 $assert( '/csp-report' === $registered_route['route'], 'CSP report route uses the expected path' );
 $assert( 2 === count( $registered_route['endpoints'] ), 'CSP report route registers separate GET and POST endpoints' );
 $assert( WP_REST_Server::READABLE === $registered_route['endpoints'][0]['methods'], 'CSP report status endpoint is read-only GET' );
@@ -623,7 +629,7 @@ $assert( false === $disabled_status->data['enabled'], 'GET endpoint status repor
 $assert( 'POST' === $disabled_status->data['report_method'], 'GET endpoint status explains that actual reports use POST' );
 $assert( 'no-store, no-cache, must-revalidate, max-age=0' === $disabled_status->headers['Cache-Control'], 'GET endpoint status is not cached' );
 
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = array(
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = array(
 	'csp_mode'   => 'report-only',
 	'csp_policy' => "default-src 'self'",
 );
@@ -632,17 +638,17 @@ $enabled_status = Reports::endpoint_status();
 $assert( true === $enabled_status->data['enabled'], 'GET endpoint status reports configured CSP reporting as enabled' );
 $assert( 'ready' === $enabled_status->data['status'], 'GET endpoint status uses a ready status when configured' );
 
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = array();
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = array();
 $disabled_post = Reports::receive_report( new WP_REST_Request() );
 
 $assert( $disabled_post instanceof WP_Error, 'POST report receiver rejects submissions while CSP is disabled' );
-$assert( 'pssh_reporting_disabled' === $disabled_post->get_error_code(), 'disabled POST response uses a specific error code' );
+$assert( 'playful_sparkle_security_headers_reporting_disabled' === $disabled_post->get_error_code(), 'disabled POST response uses a specific error code' );
 $assert( 410 === $disabled_post->get_error_data()['status'], 'disabled POST response uses HTTP 410' );
 
 $csp_cases = array(
 	array( "default-src 'self'; object-src 'none'; base-uri 'self'", true, 'basic CSP directives' ),
 	array( 'script-src https://cdn.example.com; img-src data: https:', true, 'scheme and origin sources' ),
-	array( "default-src 'self'; report-to pssh-csp", false, 'plugin-managed report-to directive' ),
+	array( "default-src 'self'; report-to playful-sparkle-security-headers-csp", false, 'plugin-managed report-to directive' ),
 	array( "default-src 'self'\r\nX-Test: bad", false, 'CSP header injection' ),
 	array( "default-src 'self'; <script>", false, 'invalid CSP token' ),
 	array( "default-src 'self'; default-src https:", false, 'duplicate CSP directive' ),
@@ -700,7 +706,7 @@ foreach ( $permissions_cases as $case ) {
 }
 
 // Validate that database values are normalized on read, not only on save.
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = array(
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = array(
 	'enable_hsts'             => '1',
 	'hsts_max_age'            => '-1',
 	'hsts_include_subdomains' => '1',
@@ -726,7 +732,7 @@ $assert( 'admin@example.test' === $stored['notification_email'], 'invalid stored
 $assert( 'unsafe-none' === $stored['coep'], 'invalid or missing COEP mode uses a safe default' );
 $assert( ! array_key_exists( 'unknown_option', $stored ), 'unknown stored options are ignored' );
 
-$GLOBALS['pssh_test_options'][ Settings::OPTION_NAME ] = array(
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = array(
 	'hsts_max_age' => 0,
 	'enable_hsts'  => true,
 );
@@ -824,7 +830,7 @@ $assert( Reports::MAX_REPORTS_PER_REQUEST === count( $bounded_reports ), 'batch 
 
 $rate_method = new ReflectionMethod( Reports::class, 'allow_request' );
 $rate_method->setAccessible( true );
-$GLOBALS['pssh_test_transients'] = array();
+$GLOBALS['playful_sparkle_security_headers_test_transients'] = array();
 $_SERVER['REMOTE_ADDR'] = '192.0.2.25';
 $accepted_requests = 0;
 for ( $index = 0; $index < 30; ++$index ) {
@@ -832,12 +838,12 @@ for ( $index = 0; $index < 30; ++$index ) {
 		++$accepted_requests;
 	}
 }
-$global_before_reject = get_transient( 'pssh_csp_global_rate' );
+$global_before_reject = get_transient( 'playful_sparkle_security_headers_csp_global_rate' );
 
 $assert( 30 === $accepted_requests, 'per-client rate limit accepts the configured request allowance' );
 $assert( false === $rate_method->invoke( null ), 'per-client rate limit rejects the next request' );
-$assert( 30 === get_transient( 'pssh_csp_global_rate' ), 'a rate-limited client does not consume the shared site quota' );
-$assert( $global_before_reject === get_transient( 'pssh_csp_global_rate' ), 'rejected requests do not increment the global request counter' );
+$assert( 30 === get_transient( 'playful_sparkle_security_headers_csp_global_rate' ), 'a rate-limited client does not consume the shared site quota' );
+$assert( $global_before_reject === get_transient( 'playful_sparkle_security_headers_csp_global_rate' ), 'rejected requests do not increment the global request counter' );
 
 unset( $_SERVER['REMOTE_ADDR'] );
 
@@ -860,9 +866,9 @@ $assert( false === strpos( implode( ' ', $normalized ), 'secret' ), 'normalized 
 $assert( 'script-src' === $normalized['directive'], 'normalized report keeps directive identifier' );
 $assert( 'enforce' === $normalized['disposition'], 'normalized report keeps valid disposition' );
 
-$admin_source = file_get_contents( dirname( __DIR__ ) . '/includes/class-pssh-admin.php' );
+$admin_source = file_get_contents( dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php' );
 $admin_script = file_get_contents( dirname( __DIR__ ) . '/assets/js/admin-settings.js' );
-$plugin_entry = file_get_contents( dirname( __DIR__ ) . '/ps-security-headers.php' );
+$plugin_entry = file_get_contents( dirname( __DIR__ ) . '/playful-sparkle-security-headers.php' );
 
 $assert( false !== strpos( $plugin_entry, '* Domain Path: /languages' ), 'plugin declares the bundled languages directory' );
 $assert( false !== strpos( $plugin_entry, 'load_textdomain(' ), 'plugin registers the bundled translation directory' );
@@ -871,14 +877,14 @@ $assert( false === strpos( $admin_source, 'Why do cached pages or static files n
 $assert( false !== strpos( $admin_source, 'Do I need to update server rules after changing settings?' ), 'administration FAQ explains automatic server-rule synchronization' );
 $assert( false !== strpos( $admin_source, 'If cleanup fails, the server directive may remain' ), 'HSTS deactivation FAQ explains failed server cleanup' );
 $assert( false !== strpos( $admin_source, 'Prevent browsers from guessing file types' ), 'X-Content-Type-Options uses a user-friendly setting label' );
-$assert( false !== strpos( $admin_source, 'pssh-csp-preset' ) && false !== strpos( $admin_source, 'value="optimal"' ) && false !== strpos( $admin_source, 'value="reset"' ), 'CSP settings expose safe, optimal and reset presets' );
-$assert( false !== strpos( $admin_source, 'data-pssh-permission-feature' ) && false !== strpos( $admin_source, 'pssh-permissions-policy' ), 'Permissions-Policy feature controls are connected to the policy field' );
+$assert( false !== strpos( $admin_source, 'playful-sparkle-security-headers-csp-preset' ) && false !== strpos( $admin_source, 'value="optimal"' ) && false !== strpos( $admin_source, 'value="reset"' ), 'CSP settings expose safe, optimal and reset presets' );
+$assert( false !== strpos( $admin_source, 'data-playful-sparkle-security-headers-permission-feature' ) && false !== strpos( $admin_source, 'playful-sparkle-security-headers-permissions-policy' ), 'Permissions-Policy feature controls are connected to the policy field' );
 $assert( false !== strpos( $admin_source, 'Enable Permissions-Policy' ) && false !== strpos( $admin_source, 'The checkboxes add or remove feature=() directives' ), 'Permissions-Policy UI explains that the header must be enabled and how the feature controls work' );
 $assert( false !== strpos( $admin_script, 'feature + \'=()\'' ), 'Permissions-Policy checkboxes add explicit feature block directives' );
 $assert( false !== strpos( $admin_script, 'presets[ selectedPreset ]' ), 'CSP preset helper applies the selected policy' );
 $assert( false !== strpos( $admin_script, "modeSelect.value = 'report-only'" ), 'CSP presets use Report-Only rather than immediate enforcement' );
 $assert( false === strpos( $admin_script, 'textContent' ) && false === strpos( $admin_script, 'innerHTML' ), 'admin JavaScript contains no dynamic untranslatable interface messages' );
-$assert( false === strpos( $admin_source, 'pssh-permissions-status' ), 'redundant empty Permissions-Policy live status element is removed' );
+$assert( false === strpos( $admin_source, 'playful-sparkle-security-headers-permissions-status' ), 'redundant empty Permissions-Policy live status element is removed' );
 
 $admin_label_cases = array(
 	array( "'strict-origin-when-cross-origin'", 'Recommended balance', 'Recommended Referrer-Policy option has a human-readable label' ),
@@ -913,6 +919,45 @@ $blocked_method->setAccessible( true );
 $assert( true === $blocked_method->invoke( null, 'camera=(), microphone=()', 'camera' ), 'feature helper detects an empty blocked allowlist' );
 $assert( false === $blocked_method->invoke( null, 'camera=(self)', 'camera' ), 'feature helper does not mislabel a custom allowlist as fully blocked' );
 $assert( false === $blocked_method->invoke( null, 'microphone=()', 'camera' ), 'feature helper does not match another feature' );
+
+$origin_method = new ReflectionMethod( Server_Delivery::class, 'is_same_origin' );
+$origin_method->setAccessible( true );
+$assert( true === $origin_method->invoke( null, 'https://example.test/wp-includes/jquery.js?probe=1', 'https://example.test/' ), 'server verification permits a same-origin HTTPS WordPress asset' );
+$assert( true === $origin_method->invoke( null, 'http://example.test:8080/wp-includes/jquery.js', 'http://example.test:8080/' ), 'server verification compares explicit same-origin ports correctly' );
+$assert( false === $origin_method->invoke( null, 'https://cdn.example.test/jquery.js', 'https://example.test/' ), 'server verification rejects a CDN or other cross-origin asset URL' );
+$assert( false === $origin_method->invoke( null, 'http://example.test/jquery.js', 'https://example.test/' ), 'server verification rejects a scheme change' );
+$assert( false === $origin_method->invoke( null, 'https://user@example.test/jquery.js', 'https://example.test/' ), 'server verification rejects credential-bearing URLs' );
+$verify_method = new ReflectionMethod( Server_Delivery::class, 'verify_headers' );
+$verify_method->setAccessible( true );
+$GLOBALS['playful_sparkle_security_headers_test_includes_url'] = 'https://cdn.example.test/wp-includes/';
+$probe_count_before = $GLOBALS['playful_sparkle_security_headers_probe_requests'];
+$cross_origin_result = $verify_method->invoke( null, array( 'X-Content-Type-Options' => 'nosniff' ) );
+$assert( is_wp_error( $cross_origin_result ) && 'playful_sparkle_security_headers_probe_cross_origin' === $cross_origin_result->get_error_code(), 'server verification returns a clear error for a CDN asset URL' );
+$assert( $probe_count_before === $GLOBALS['playful_sparkle_security_headers_probe_requests'], 'server verification does not send an HTTP request to a cross-origin asset URL' );
+unset( $GLOBALS['playful_sparkle_security_headers_test_includes_url'] );
+
+$legacy_settings = array(
+	'csp_mode'   => 'report-only',
+	'csp_policy' => "default-src 'self'",
+);
+unset( $GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] );
+$GLOBALS['playful_sparkle_security_headers_test_options']['pssh_settings'] = $legacy_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options']['pssh_csp_reports'] = array( array( 'directive' => 'script-src' ) );
+$GLOBALS['playful_sparkle_security_headers_test_options']['pssh_server_delivery_state'] = array( 'active' => true );
+$GLOBALS['playful_sparkle_security_headers_test_options']['pssh_server_delivery_backup'] = array( 'contents' => 'original htaccess contents' );
+Settings::migrate_legacy_options();
+$assert( $legacy_settings === get_option( Settings::OPTION_NAME ), 'plugin rename migration preserves existing settings' );
+$assert( array( array( 'directive' => 'script-src' ) ) === get_option( 'playful_sparkle_security_headers_csp_reports' ), 'plugin rename migration preserves stored CSP reports' );
+$assert( array( 'active' => true ) === get_option( 'playful_sparkle_security_headers_server_delivery_state' ), 'plugin rename migration preserves server-delivery state' );
+$assert( array( 'contents' => 'original htaccess contents' ) === get_option( 'playful_sparkle_security_headers_server_delivery_backup' ), 'plugin rename migration preserves the server-delivery rollback backup' );
+$assert( null === get_option( 'pssh_settings', null ) && null === get_option( 'pssh_csp_reports', null ), 'plugin rename migration removes legacy options after successful migration' );
+$GLOBALS['playful_sparkle_security_headers_test_options']['pssh_settings'] = $legacy_settings;
+$GLOBALS['playful_sparkle_security_headers_test_options'][ Settings::OPTION_NAME ] = array( 'csp_mode' => 'enforce' );
+Settings::migrate_legacy_options();
+$assert( 'enforce' === get_option( Settings::OPTION_NAME )['csp_mode'], 'plugin rename migration does not overwrite settings already stored under the new option name' );
+
+$assert( false !== strpos( $plugin_entry, 'Text Domain: playful-sparkle-security-headers' ), 'plugin text domain matches the renamed slug' );
+$assert( false !== strpos( $plugin_entry, 'Plugin Name: Playful Sparkle Security Headers' ), 'plugin display name matches the full product identity' );
 
 if ( 0 !== $failed ) {
 	fwrite( STDERR, sprintf( "%d of %d validation assertions failed.\n", $failed, $assertions ) );

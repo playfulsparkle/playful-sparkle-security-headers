@@ -3,7 +3,7 @@
 A free WordPress plugin for configuring HTTP security headers, HSTS and Content Security Policy through a familiar, native WordPress administration interface.
 
 **Developer:** [Playful Sparkle](https://playfulsparkle.com/)
-**Plugin slug / text domain:** `ps-security-headers`
+**Plugin slug / text domain:** `playful-sparkle-security-headers`
 **Source repository:** [github.com/playfulsparkle/ps-security-headers](https://github.com/playfulsparkle/ps-security-headers)
 **License:** GPL-2.0-or-later
 
@@ -32,7 +32,7 @@ The plugin does not require Node.js, npm, Composer, JavaScript frameworks or ext
 
 ## Installation
 
-1. Download `ps-security-headers.zip` from the [GitHub Releases](https://github.com/playfulsparkle/ps-security-headers/releases) page or obtain it from the WordPress Plugin Directory when published.
+1. Download `playful-sparkle-security-headers.zip` from the [GitHub Releases](https://github.com/playfulsparkle/ps-security-headers/releases) page or obtain it from the WordPress Plugin Directory when published.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
 3. Select the ZIP, install it and activate **Playful Sparkle Security Headers**.
 4. Open **Settings → Playful Sparkle Security Headers**.
@@ -65,7 +65,7 @@ On supported single-site installations, an administrator can explicitly apply a 
 - Uses the WordPress Filesystem API and requires direct filesystem access.
 - Preserves content outside its unique begin/end markers.
 - Stores the original file contents for rollback.
-- Verifies delivery against one cache-busted static WordPress asset before considering server delivery active.
+- Verifies delivery against one cache-busted static WordPress asset on the configured WordPress site origin only before considering server delivery active. A filtered CDN or other cross-origin asset URL is rejected to avoid third-party verification requests.
 - Synchronizes supported server-managed header settings after server-level delivery has been enabled.
 - Falls back to PHP when the managed block is missing or no longer matches its verified state.
 - Retains the backup if cleanup fails.
@@ -102,20 +102,22 @@ The CSP reporting endpoint accepts browser reports only when CSP is configured i
 
 ## Translations
 
-The text domain is `ps-security-headers`. The source translation template is `languages/ps-security-headers.pot`.
+The text domain is `playful-sparkle-security-headers`. The source translation template is `languages/playful-sparkle-security-headers.pot`.
 
 To add a bundled translation:
 
 1. Generate or refresh the POT template after changing translatable source strings.
-2. Create or update a PO file using the locale suffix, for example `languages/ps-security-headers-sk_SK.po` for Slovak.
-3. Compile it to `languages/ps-security-headers-sk_SK.mo`.
+2. Create or update a PO file using the locale suffix, for example `languages/playful-sparkle-security-headers-sk_SK.po` for Slovak.
+3. Compile it to `languages/playful-sparkle-security-headers-sk_SK.mo`.
 4. Commit both PO and MO files. The installation packaging script includes `.po` and `.mo` files from `languages/`.
 
-With WP-CLI installed, run these commands from the plugin root:
+With WP-CLI installed, run these commands from the plugin root. Update each locale catalog after regenerating the POT template:
 
 ```bash
 npm run make-pot
-npm run update-po
+wp i18n update-po languages/playful-sparkle-security-headers.pot languages/playful-sparkle-security-headers-de_DE.po
+wp i18n update-po languages/playful-sparkle-security-headers.pot languages/playful-sparkle-security-headers-hu_HU.po
+wp i18n update-po languages/playful-sparkle-security-headers.pot languages/playful-sparkle-security-headers-sk_SK.po
 npm run make-mo
 ```
 
@@ -159,7 +161,7 @@ composer phpcs
 npm run zip
 ```
 
-The packaging script uses the `adm-zip` Node.js library. It stages the runtime PHP files, administration assets, `readme.txt`, the license and bundled PO/MO translations, then creates `dist/ps-security-headers.zip` with the `ps-security-headers/` plugin folder at the archive root. It verifies the required archive entries, enforces the 10 MB limit and writes a SHA-256 checksum. Development dependencies and test tooling are excluded from the installation ZIP.
+The packaging script uses the `adm-zip` Node.js library. It stages the runtime PHP files, administration assets, `readme.txt`, the license and bundled PO/MO translations, then creates `dist/playful-sparkle-security-headers.zip` with the `playful-sparkle-security-headers/` plugin folder at the archive root. It verifies the required archive entries, enforces the 10 MB limit and writes a SHA-256 checksum. Development dependencies and test tooling are excluded from the installation ZIP.
 
 ## Support
 

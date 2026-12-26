@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Reports {
 
-	const OPTION_NAME = 'pssh_csp_reports';
+	const OPTION_NAME = 'playful_sparkle_security_headers_csp_reports';
 
 	const MAX_BODY_BYTES = 16384;
 
@@ -40,8 +40,8 @@ final class Reports {
 	 */
 	public static function init(): void {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_route' ) );
-		add_action( 'admin_post_pssh_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
-		add_action( 'admin_post_pssh_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
+		add_action( 'admin_post_playful_sparkle_security_headers_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
+		add_action( 'admin_post_playful_sparkle_security_headers_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
 	}
 
 	/**
@@ -54,7 +54,7 @@ final class Reports {
 		// can open the URL in a browser to verify REST routing. Reports are accepted
 		// only while CSP reporting is enabled, as checked by receive_report().
 		register_rest_route(
-			'ps-security-headers/v1',
+			'playful-sparkle-security-headers/v1',
 			'/csp-report',
 			array(
 				array(
@@ -91,8 +91,8 @@ final class Reports {
 				'report_method'         => 'POST',
 				'accepted_content_types' => array( 'application/reports+json', 'application/csp-report', 'application/json' ),
 				'message'               => $enabled
-					? __( 'The CSP reporting endpoint is ready to receive browser reports using POST.', 'ps-security-headers' )
-					: __( 'The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports.', 'ps-security-headers' ),
+					? __( 'The CSP reporting endpoint is ready to receive browser reports using POST.', 'playful-sparkle-security-headers' )
+					: __( 'The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports.', 'playful-sparkle-security-headers' ),
 			),
 			200,
 			array( 'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0' )
@@ -110,8 +110,8 @@ final class Reports {
 
 		if ( ! in_array( $settings['csp_mode'], array( 'report-only', 'enforce' ), true ) || '' === $settings['csp_policy'] ) {
 			return new WP_Error(
-				'pssh_reporting_disabled',
-				__( 'CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_reporting_disabled',
+				__( 'CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 410 )
 			);
 		}
@@ -122,8 +122,8 @@ final class Reports {
 
 		if ( ! in_array( $content_type, $allowed_types, true ) ) {
 			return new WP_Error(
-				'pssh_invalid_report_content_type',
-				__( 'The report content type is not supported.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_invalid_report_content_type',
+				__( 'The report content type is not supported.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 415 )
 			);
 		}
@@ -132,8 +132,8 @@ final class Reports {
 
 		if ( ! is_string( $body ) || '' === $body || strlen( $body ) > self::MAX_BODY_BYTES ) {
 			return new WP_Error(
-				'pssh_invalid_report_size',
-				__( 'The report payload is empty or too large.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_invalid_report_size',
+				__( 'The report payload is empty or too large.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 413 )
 			);
 		}
@@ -142,8 +142,8 @@ final class Reports {
 
 		if ( ! is_array( $decoded ) ) {
 			return new WP_Error(
-				'pssh_invalid_report',
-				__( 'The report body must contain valid JSON.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_invalid_report',
+				__( 'The report body must contain valid JSON.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -152,8 +152,8 @@ final class Reports {
 
 		if ( empty( $raw_reports ) ) {
 			return new WP_Error(
-				'pssh_unsupported_report',
-				__( 'The report format is not a supported CSP violation report.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_unsupported_report',
+				__( 'The report format is not a supported CSP violation report.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -172,16 +172,16 @@ final class Reports {
 
 		if ( empty( $reports ) ) {
 			return new WP_Error(
-				'pssh_missing_report_data',
-				__( 'The report does not contain recognizable violation information.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_missing_report_data',
+				__( 'The report does not contain recognizable violation information.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 400 )
 			);
 		}
 
 		if ( ! self::allow_request() ) {
 			return new WP_Error(
-				'pssh_report_rate_limited',
-				__( 'Too many reports were received. Try again later.', 'ps-security-headers' ),
+				'playful_sparkle_security_headers_report_rate_limited',
+				__( 'Too many reports were received. Try again later.', 'playful-sparkle-security-headers' ),
 				array( 'status' => 429 )
 			);
 		}
@@ -339,7 +339,7 @@ final class Reports {
 
 		if ( filter_var( $address, FILTER_VALIDATE_IP ) ) {
 			$secret = wp_salt( 'nonce' );
-			$key    = 'pssh_csp_ip_' . substr( hash_hmac( 'sha256', $address, $secret ), 0, 32 );
+			$key    = 'playful_sparkle_security_headers_csp_ip_' . substr( hash_hmac( 'sha256', $address, $secret ), 0, 32 );
 			$count  = (int) get_transient( $key );
 
 			if ( $count >= 30 ) {
@@ -349,7 +349,7 @@ final class Reports {
 
 		// Check both limits before incrementing either counter. A client already
 		// over its own limit must not consume the site's shared request budget.
-		$global_count = (int) get_transient( 'pssh_csp_global_rate' );
+		$global_count = (int) get_transient( 'playful_sparkle_security_headers_csp_global_rate' );
 
 		if ( $global_count >= 300 ) {
 			return false;
@@ -359,7 +359,7 @@ final class Reports {
 			set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
 		}
 
-		set_transient( 'pssh_csp_global_rate', $global_count + 1, MINUTE_IN_SECONDS );
+		set_transient( 'playful_sparkle_security_headers_csp_global_rate', $global_count + 1, MINUTE_IN_SECONDS );
 
 		return true;
 	}
@@ -392,7 +392,7 @@ final class Reports {
 	private static function maybe_send_notification( array $report ): void {
 		$settings = Settings::get();
 
-		if ( empty( $settings['notifications_enabled'] ) || get_transient( 'pssh_notification_attempt' ) ) {
+		if ( empty( $settings['notifications_enabled'] ) || get_transient( 'playful_sparkle_security_headers_notification_attempt' ) ) {
 			return;
 		}
 
@@ -404,43 +404,43 @@ final class Reports {
 
 		$subject = sprintf(
 			/* translators: %s: site name. */
-			__( '[%s] Content Security Policy report received', 'ps-security-headers' ),
+			__( '[%s] Content Security Policy report received', 'playful-sparkle-security-headers' ),
 			sanitize_text_field( get_bloginfo( 'name' ) )
 		);
 
 		$message = implode(
 			"\n",
 			array(
-				__( 'A Content Security Policy violation report was received.', 'ps-security-headers' ),
+				__( 'A Content Security Policy violation report was received.', 'playful-sparkle-security-headers' ),
 				'',
 				sprintf(
 					/* translators: %s: Content Security Policy directive name. */
-					__( 'Directive: %s', 'ps-security-headers' ),
-					$report['directive'] ? $report['directive'] : __( 'Not supplied', 'ps-security-headers' )
+					__( 'Directive: %s', 'playful-sparkle-security-headers' ),
+					$report['directive'] ? $report['directive'] : __( 'Not supplied', 'playful-sparkle-security-headers' )
 				),
 				sprintf(
 					/* translators: %s: Origin of the resource blocked by the Content Security Policy. */
-					__( 'Blocked origin: %s', 'ps-security-headers' ),
-					$report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'ps-security-headers' )
+					__( 'Blocked origin: %s', 'playful-sparkle-security-headers' ),
+					$report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'playful-sparkle-security-headers' )
 				),
 				sprintf(
 					/* translators: %s: Origin of the document that reported the Content Security Policy violation. */
-					__( 'Document origin: %s', 'ps-security-headers' ),
-					$report['document_origin'] ? $report['document_origin'] : __( 'Not supplied', 'ps-security-headers' )
+					__( 'Document origin: %s', 'playful-sparkle-security-headers' ),
+					$report['document_origin'] ? $report['document_origin'] : __( 'Not supplied', 'playful-sparkle-security-headers' )
 				),
 				sprintf(
 					/* translators: %s: Content Security Policy report disposition, such as report or enforce. */
-					__( 'Disposition: %s', 'ps-security-headers' ),
+					__( 'Disposition: %s', 'playful-sparkle-security-headers' ),
 					$report['disposition']
 				),
 				'',
-				admin_url( 'options-general.php?page=ps-security-headers&tab=notifications' ),
+				admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=notifications' ),
 			)
 		);
 
 		// Set the throttle before calling wp_mail() so a mail transport failure
 		// cannot cause every incoming report to trigger another send attempt.
-		set_transient( 'pssh_notification_attempt', 1, HOUR_IN_SECONDS );
+		set_transient( 'playful_sparkle_security_headers_notification_attempt', 1, HOUR_IN_SECONDS );
 
 		wp_mail( $recipient, $subject, $message );
 	}
@@ -490,15 +490,15 @@ final class Reports {
 	 */
 	public static function clear_reports_action(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to perform this action.', 'ps-security-headers' ) );
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'playful-sparkle-security-headers' ) );
 		}
 
-		check_admin_referer( 'pssh_clear_reports' );
+		check_admin_referer( 'playful_sparkle_security_headers_clear_reports' );
 
 		delete_option( self::OPTION_NAME );
 
-		$redirect = admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&reports-cleared=1' );
-		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+		$redirect = admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=notifications&reports-cleared=1' );
+		$redirect = add_query_arg( 'playful_sparkle_security_headers_notice_nonce', wp_create_nonce( 'playful_sparkle_security_headers_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 
@@ -512,10 +512,10 @@ final class Reports {
 	 */
 	public static function send_test_email_action(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to perform this action.', 'ps-security-headers' ) );
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'playful-sparkle-security-headers' ) );
 		}
 
-		check_admin_referer( 'pssh_send_test_email' );
+		check_admin_referer( 'playful_sparkle_security_headers_send_test_email' );
 
 		$settings  = Settings::get();
 
@@ -523,14 +523,14 @@ final class Reports {
 
 		$sent      = is_email( $recipient ) && wp_mail(
 			$recipient,
-			__( 'Playful Sparkle Security Headers: test notification', 'ps-security-headers' ),
-			__( 'Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers.', 'ps-security-headers' )
+			__( 'Playful Sparkle Security Headers: test notification', 'playful-sparkle-security-headers' ),
+			__( 'Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers.', 'playful-sparkle-security-headers' )
 		);
 
 		$flag = $sent ? 'test-sent' : 'test-failed';
 
-		$redirect = admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&' . $flag . '=1' );
-		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+		$redirect = admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=notifications&' . $flag . '=1' );
+		$redirect = add_query_arg( 'playful_sparkle_security_headers_notice_nonce', wp_create_nonce( 'playful_sparkle_security_headers_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 

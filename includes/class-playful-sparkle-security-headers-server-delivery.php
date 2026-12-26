@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Server_Delivery {
 
-	const STATE_OPTION  = 'pssh_server_delivery_state';
+	const STATE_OPTION  = 'playful_sparkle_security_headers_server_delivery_state';
 
-	const BACKUP_OPTION = 'pssh_server_delivery_backup';
+	const BACKUP_OPTION = 'playful_sparkle_security_headers_server_delivery_backup';
 
 	const MARKER        = 'PLAYFUL_SPARKLE_SECURITY_HEADERS';
 
@@ -42,9 +42,9 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function init(): void {
-		add_action( 'admin_post_pssh_apply_server_delivery', array( __CLASS__, 'apply_action' ) );
-		add_action( 'admin_post_pssh_remove_server_delivery', array( __CLASS__, 'remove_action' ) );
-		add_action( 'admin_post_pssh_verify_server_delivery', array( __CLASS__, 'verify_action' ) );
+		add_action( 'admin_post_playful_sparkle_security_headers_apply_server_delivery', array( __CLASS__, 'apply_action' ) );
+		add_action( 'admin_post_playful_sparkle_security_headers_remove_server_delivery', array( __CLASS__, 'remove_action' ) );
+		add_action( 'admin_post_playful_sparkle_security_headers_verify_server_delivery', array( __CLASS__, 'verify_action' ) );
 		add_action( 'update_option_' . Settings::OPTION_NAME, array( __CLASS__, 'settings_updated' ), 10, 2 );
 	}
 
@@ -94,7 +94,7 @@ final class Server_Delivery {
 			'litespeed' => 'LiteSpeed',
 			'nginx'     => 'Nginx',
 			'iis'       => 'Microsoft IIS',
-			'unknown'   => __( 'Unknown web server', 'ps-security-headers' ),
+			'unknown'   => __( 'Unknown web server', 'playful-sparkle-security-headers' ),
 		);
 
 		return array(
@@ -578,13 +578,13 @@ final class Server_Delivery {
 	public static function apply() {
 		$environment = self::get_environment();
 		if ( empty( $environment['automatic_supported'] ) ) {
-			return new \WP_Error( 'pssh_server_unsupported', __( 'Automatic .htaccess delivery is available only on detected Apache or LiteSpeed single-site installations. Use the generated Nginx/IIS instructions where applicable.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_server_unsupported', __( 'Automatic .htaccess delivery is available only on detected Apache or LiteSpeed single-site installations. Use the generated Nginx/IIS instructions where applicable.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$headers = self::get_server_managed_headers();
 
 		if ( empty( $headers ) ) {
-			return new \WP_Error( 'pssh_no_server_headers', __( 'Enable at least one server-managed header in Settings before applying server-level delivery.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_no_server_headers', __( 'Enable at least one server-managed header in Settings before applying server-level delivery.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$path = self::get_htaccess_path();
@@ -598,11 +598,11 @@ final class Server_Delivery {
 		$path_hash = hash( 'sha256', $path );
 
 		if ( is_array( $state ) && ! empty( $state['path_hash'] ) && ( ! is_string( $state['path_hash'] ) || ! hash_equals( $state['path_hash'], $path_hash ) ) ) {
-			return new \WP_Error( 'pssh_htaccess_path_changed', __( 'The website root path has changed since server delivery was installed. Automatic updates were stopped to avoid modifying a different .htaccess file. Review the previous installation path and remove its managed block manually if it still exists.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_path_changed', __( 'The website root path has changed since server delivery was installed. Automatic updates were stopped to avoid modifying a different .htaccess file. Review the previous installation path and remove its managed block manually if it still exists.', 'playful-sparkle-security-headers' ) );
 		}
 
 		if ( is_array( $backup ) && ! empty( $backup['path_hash'] ) && ( ! is_string( $backup['path_hash'] ) || ! hash_equals( $backup['path_hash'], $path_hash ) ) ) {
-			return new \WP_Error( 'pssh_backup_path_changed', __( 'The stored .htaccess backup belongs to a different website root. Automatic updates were stopped so the original backup is not applied to the wrong file. Resolve the previous installation manually before retrying.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_backup_path_changed', __( 'The stored .htaccess backup belongs to a different website root. Automatic updates were stopped so the original backup is not applied to the wrong file. Resolve the previous installation manually before retrying.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$filesystem = self::get_filesystem( $path );
@@ -614,18 +614,18 @@ final class Server_Delivery {
 		$current = $filesystem->get_contents( $path );
 
 		if ( ! is_string( $current ) ) {
-			return new \WP_Error( 'pssh_htaccess_read_failed', __( 'The root .htaccess file could not be read. No changes were made.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_read_failed', __( 'The root .htaccess file could not be read. No changes were made.', 'playful-sparkle-security-headers' ) );
 		}
 
 		if ( strlen( $current ) > self::MAX_FILE_SIZE ) {
-			return new \WP_Error( 'pssh_htaccess_too_large', __( 'The .htaccess file is larger than 1 MB. Automatic editing was stopped to avoid unsafe file handling.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_too_large', __( 'The .htaccess file is larger than 1 MB. Automatic editing was stopped to avoid unsafe file handling.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$block   = self::build_htaccess_block( $headers );
 		$updated = self::replace_managed_block( $current, $block );
 
 		if ( false === $updated ) {
-			return new \WP_Error( 'pssh_htaccess_markers_invalid', __( 'The existing Playful Sparkle marker block is incomplete or duplicated. No changes were made. Inspect the .htaccess file manually before retrying.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_markers_invalid', __( 'The existing Playful Sparkle marker block is incomplete or duplicated. No changes were made. Inspect the .htaccess file manually before retrying.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$existing_backup = $backup;
@@ -651,7 +651,7 @@ final class Server_Delivery {
 				delete_option( self::BACKUP_OPTION );
 			}
 
-			return new \WP_Error( 'pssh_htaccess_write_failed', __( 'WordPress could not write and verify the .htaccess file. The original backup has been retained if the file may have changed; inspect the file before retrying.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_write_failed', __( 'WordPress could not write and verify the .htaccess file. The original backup has been retained if the file may have changed; inspect the file before retrying.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$verification = self::verify_headers( $headers );
@@ -671,12 +671,12 @@ final class Server_Delivery {
 			self::$managed_block_current = null;
 
 			return new \WP_Error(
-				'pssh_server_verification_failed',
+				'playful_sparkle_security_headers_server_verification_failed',
 				sprintf(
 					/* translators: 1: verification error, 2: rollback status. */
-					__( 'The server configuration could not be verified. %1$s. %2$s PHP delivery remains enabled for headers not already managed by a previously verified block.', 'ps-security-headers' ),
+					__( 'The server configuration could not be verified. %1$s. %2$s PHP delivery remains enabled for headers not already managed by a previously verified block.', 'playful-sparkle-security-headers' ),
 					$verification->get_error_message(),
-					$rollback_ok ? __( 'The previous file contents were restored.', 'ps-security-headers' ) : __( 'Automatic rollback could not be confirmed. The backup has been retained for manual recovery.', 'ps-security-headers' )
+					$rollback_ok ? __( 'The previous file contents were restored.', 'playful-sparkle-security-headers' ) : __( 'Automatic rollback could not be confirmed. The backup has been retained for manual recovery.', 'playful-sparkle-security-headers' )
 				)
 			);
 		}
@@ -684,7 +684,7 @@ final class Server_Delivery {
 		$managed_block = self::extract_managed_block( $updated );
 
 		if ( false === $managed_block ) {
-			return new \WP_Error( 'pssh_managed_block_hash_failed', __( 'The managed server block could not be extracted for integrity tracking. PHP delivery remains enabled.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_managed_block_hash_failed', __( 'The managed server block could not be extracted for integrity tracking. PHP delivery remains enabled.', 'playful-sparkle-security-headers' ) );
 		}
 
 		self::$managed_block_current = null;
@@ -719,7 +719,7 @@ final class Server_Delivery {
 		$headers = self::get_server_managed_headers();
 
 		if ( empty( $headers ) ) {
-			return new \WP_Error( 'pssh_no_server_headers', __( 'No server-managed headers are currently enabled.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_no_server_headers', __( 'No server-managed headers are currently enabled.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$result = self::verify_headers( $headers );
@@ -760,11 +760,11 @@ final class Server_Delivery {
 		$path_hash = hash( 'sha256', $path );
 
 		if ( is_array( $state ) && ! empty( $state['path_hash'] ) && ( ! is_string( $state['path_hash'] ) || ! hash_equals( $state['path_hash'], $path_hash ) ) ) {
-			return new \WP_Error( 'pssh_htaccess_path_changed', __( 'The website root path has changed since server delivery was installed. The plugin did not modify the new .htaccess file. Review the previous installation path and remove its managed block manually if it still exists.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_path_changed', __( 'The website root path has changed since server delivery was installed. The plugin did not modify the new .htaccess file. Review the previous installation path and remove its managed block manually if it still exists.', 'playful-sparkle-security-headers' ) );
 		}
 
 		if ( is_array( $backup ) && ! empty( $backup['path_hash'] ) && ( ! is_string( $backup['path_hash'] ) || ! hash_equals( $backup['path_hash'], $path_hash ) ) ) {
-			return new \WP_Error( 'pssh_backup_path_changed', __( 'The stored .htaccess backup belongs to a different website root. The plugin left the current file untouched. Resolve the previous installation manually before retrying.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_backup_path_changed', __( 'The stored .htaccess backup belongs to a different website root. The plugin left the current file untouched. Resolve the previous installation manually before retrying.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$filesystem = self::get_filesystem( $path );
@@ -783,20 +783,20 @@ final class Server_Delivery {
 		$current = $filesystem->get_contents( $path );
 
 		if ( ! is_string( $current ) ) {
-			return new \WP_Error( 'pssh_htaccess_read_failed', __( 'The .htaccess file could not be read. No changes were made.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_read_failed', __( 'The .htaccess file could not be read. No changes were made.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$stripped = self::strip_managed_block( $current );
 
 		if ( ! $stripped['ok'] ) {
-			return new \WP_Error( 'pssh_htaccess_markers_invalid', __( 'The Playful Sparkle marker block is incomplete or duplicated. The file was left untouched.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_markers_invalid', __( 'The Playful Sparkle marker block is incomplete or duplicated. The file was left untouched.', 'playful-sparkle-security-headers' ) );
 		}
 
 		if ( $stripped['found'] ) {
 			$removal_contents = self::get_safe_removal_contents( $current, $stripped, $backup, $path );
 
 			if ( ! self::write_file( $filesystem, $path, $removal_contents ) ) {
-				return new \WP_Error( 'pssh_htaccess_remove_failed', __( 'The managed block could not be removed and verified. The backup has been retained for manual recovery.', 'ps-security-headers' ) );
+				return new \WP_Error( 'playful_sparkle_security_headers_htaccess_remove_failed', __( 'The managed block could not be removed and verified. The backup has been retained for manual recovery.', 'playful-sparkle-security-headers' ) );
 			}
 		}
 
@@ -869,9 +869,9 @@ final class Server_Delivery {
 
 				update_option( self::STATE_OPTION, $state, false );
 
-				set_transient( 'pssh_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
+				set_transient( 'playful_sparkle_security_headers_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
 			} else {
-				set_transient( 'pssh_delivery_notice', array( 'type' => 'success', 'message' => __( 'Server-level rules were removed because all server-managed headers are now disabled.', 'ps-security-headers' ) ), 5 * MINUTE_IN_SECONDS );
+				set_transient( 'playful_sparkle_security_headers_delivery_notice', array( 'type' => 'success', 'message' => __( 'Server-level rules were removed because all server-managed headers are now disabled.', 'playful-sparkle-security-headers' ) ), 5 * MINUTE_IN_SECONDS );
 			}
 
 			return;
@@ -884,16 +884,16 @@ final class Server_Delivery {
 
 			update_option( self::STATE_OPTION, $state, false );
 
-			set_transient( 'pssh_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
+			set_transient( 'playful_sparkle_security_headers_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
 
 			return;
 		}
 
 		set_transient(
-			'pssh_delivery_notice',
+			'playful_sparkle_security_headers_delivery_notice',
 			array(
 				'type'    => 'success',
-				'message' => __( 'The server-level header rules were updated and verified after saving your settings.', 'ps-security-headers' ),
+				'message' => __( 'The server-level header rules were updated and verified after saving your settings.', 'playful-sparkle-security-headers' ),
 			),
 			5 * MINUTE_IN_SECONDS
 		);
@@ -905,21 +905,21 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function apply_action(): void {
-		self::check_admin_action( 'pssh_apply_server_delivery' );
+		self::check_admin_action( 'playful_sparkle_security_headers_apply_server_delivery' );
 
 		$result = self::apply();
 
 		$redirect = add_query_arg(
-			'pssh-delivery',
+			'playful-sparkle-security-headers-delivery',
 			is_wp_error( $result ) ? rawurlencode( 'failed' ) : rawurlencode( 'applied' ),
-			admin_url( 'options-general.php?page=ps-security-headers&tab=delivery' )
+			admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=delivery' )
 		);
 
 		if ( is_wp_error( $result ) ) {
-			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
+			set_transient( 'playful_sparkle_security_headers_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
 
-		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+		$redirect = add_query_arg( 'playful_sparkle_security_headers_notice_nonce', wp_create_nonce( 'playful_sparkle_security_headers_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 		exit;
@@ -931,21 +931,21 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function remove_action(): void {
-		self::check_admin_action( 'pssh_remove_server_delivery' );
+		self::check_admin_action( 'playful_sparkle_security_headers_remove_server_delivery' );
 
 		$result = self::remove();
 
 		$redirect = add_query_arg(
-			'pssh-delivery',
+			'playful-sparkle-security-headers-delivery',
 			is_wp_error( $result ) ? rawurlencode( 'failed' ) : rawurlencode( 'removed' ),
-			admin_url( 'options-general.php?page=ps-security-headers&tab=delivery' )
+			admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=delivery' )
 		);
 
 		if ( is_wp_error( $result ) ) {
-			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
+			set_transient( 'playful_sparkle_security_headers_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
 
-		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+		$redirect = add_query_arg( 'playful_sparkle_security_headers_notice_nonce', wp_create_nonce( 'playful_sparkle_security_headers_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 
@@ -958,25 +958,72 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function verify_action(): void {
-		self::check_admin_action( 'pssh_verify_server_delivery' );
+		self::check_admin_action( 'playful_sparkle_security_headers_verify_server_delivery' );
 
 		$result = self::verify();
 
 		$redirect = add_query_arg(
-			'pssh-delivery',
+			'playful-sparkle-security-headers-delivery',
 			is_wp_error( $result ) ? rawurlencode( 'failed' ) : rawurlencode( 'verified' ),
-			admin_url( 'options-general.php?page=ps-security-headers&tab=delivery' )
+			admin_url( 'options-general.php?page=playful-sparkle-security-headers&tab=delivery' )
 		);
 
 		if ( is_wp_error( $result ) ) {
-			set_transient( 'pssh_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
+			set_transient( 'playful_sparkle_security_headers_delivery_action_error', $result->get_error_message(), 5 * MINUTE_IN_SECONDS );
 		}
 
-		$redirect = add_query_arg( 'pssh_notice_nonce', wp_create_nonce( 'pssh_admin_notice' ), $redirect );
+		$redirect = add_query_arg( 'playful_sparkle_security_headers_notice_nonce', wp_create_nonce( 'playful_sparkle_security_headers_admin_notice' ), $redirect );
 
 		wp_safe_redirect( $redirect );
 
 		exit;
+	}
+
+	/**
+	 * Confirm that a verification target has the configured WordPress site origin.
+	 *
+	 * The WordPress includes_url() filter can point assets at a CDN or another
+	 * host. Do not send an administrative loopback verification request there.
+	 * Origin comparison includes scheme, hostname and effective port.
+	 *
+	 * @param string $candidate_url URL returned by includes_url().
+	 * @param string $site_url      Configured WordPress site URL.
+	 * @return bool
+	 */
+	private static function is_same_origin( string $candidate_url, string $site_url ): bool {
+		$candidate = wp_parse_url( $candidate_url );
+		$site      = wp_parse_url( $site_url );
+
+		if ( ! is_array( $candidate ) || ! is_array( $site ) ) {
+			return false;
+		}
+
+		if (
+			! isset( $candidate['scheme'], $candidate['host'], $site['scheme'], $site['host'] ) ||
+			isset( $candidate['user'] ) ||
+			isset( $candidate['pass'] ) ||
+			isset( $candidate['fragment'] ) ||
+			isset( $site['user'] ) ||
+			isset( $site['pass'] )
+		) {
+			return false;
+		}
+
+		$candidate_scheme = strtolower( $candidate['scheme'] );
+		$site_scheme      = strtolower( $site['scheme'] );
+
+		if ( ! in_array( $candidate_scheme, array( 'http', 'https' ), true ) || $candidate_scheme !== $site_scheme ) {
+			return false;
+		}
+
+		$candidate_port = isset( $candidate['port'] )
+			? (int) $candidate['port']
+			: ( 'https' === $candidate_scheme ? 443 : 80 );
+		$site_port      = isset( $site['port'] )
+			? (int) $site['port']
+			: ( 'https' === $site_scheme ? 443 : 80 );
+
+		return strtolower( $candidate['host'] ) === strtolower( $site['host'] ) && $candidate_port === $site_port;
 	}
 
 	/**
@@ -987,10 +1034,19 @@ final class Server_Delivery {
 	 */
 	private static function verify_headers( array $expected ) {
 		if ( ! function_exists( 'wp_remote_get' ) || ! function_exists( 'includes_url' ) ) {
-			return new \WP_Error( 'pssh_probe_unavailable', __( 'WordPress HTTP functions are unavailable.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_probe_unavailable', __( 'WordPress HTTP functions are unavailable.', 'playful-sparkle-security-headers' ) );
 		}
 
-		$url = add_query_arg( 'pssh_verify', (string) time() . '-' . (string) wp_rand( 100000, 999999 ), includes_url( 'js/jquery/jquery.min.js' ) );
+		$url       = add_query_arg( 'playful_sparkle_security_headers_verify', (string) time() . '-' . (string) wp_rand( 100000, 999999 ), includes_url( 'js/jquery/jquery.min.js' ) );
+		$site_url = get_option( 'siteurl', '' );
+
+		if ( ! is_string( $site_url ) || ! self::is_same_origin( $url, $site_url ) ) {
+			return new \WP_Error(
+				'playful_sparkle_security_headers_probe_cross_origin',
+				__( 'The static asset verification URL does not use the configured WordPress site origin. To prevent third-party requests, the verification request was not sent.', 'playful-sparkle-security-headers' )
+			);
+		}
+
 		$url_parts = wp_parse_url( $url );
 
 		if ( ! is_array( $url_parts ) || ! isset( $url_parts['scheme'] ) || 'https' !== strtolower( $url_parts['scheme'] ) ) {
@@ -1001,7 +1057,7 @@ final class Server_Delivery {
 		}
 
 		if ( empty( $expected ) ) {
-			return new \WP_Error( 'pssh_probe_no_verifiable_headers', __( 'No enabled server header can be verified over the current connection. Open WordPress administration over HTTPS to verify HSTS, or enable another server-managed header.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_probe_no_verifiable_headers', __( 'No enabled server header can be verified over the current connection. Open WordPress administration over HTTPS to verify HSTS, or enable another server-managed header.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$response = wp_remote_get(
@@ -1018,10 +1074,10 @@ final class Server_Delivery {
 
 		if ( is_wp_error( $response ) ) {
 			return new \WP_Error(
-				'pssh_probe_request_failed',
+				'playful_sparkle_security_headers_probe_request_failed',
 				sprintf(
 					/* translators: %s: WordPress HTTP error. */
-					__( 'The loopback verification request failed: %s', 'ps-security-headers' ),
+					__( 'The loopback verification request failed: %s', 'playful-sparkle-security-headers' ),
 					$response->get_error_message()
 				)
 			);
@@ -1031,10 +1087,10 @@ final class Server_Delivery {
 
 		if ( $status < 200 || $status >= 400 ) {
 			return new \WP_Error(
-				'pssh_probe_bad_status',
+				'playful_sparkle_security_headers_probe_bad_status',
 				sprintf(
 					/* translators: %d: HTTP response status code returned by the verification request. */
-					__( 'The static asset verification request returned HTTP %d.', 'ps-security-headers' ),
+					__( 'The static asset verification request returned HTTP %d.', 'playful-sparkle-security-headers' ),
 					$status
 				)
 			);
@@ -1046,10 +1102,10 @@ final class Server_Delivery {
 			if ( is_array( $observed ) ) {
 				if ( 1 !== count( $observed ) ) {
 					return new \WP_Error(
-						'pssh_probe_duplicate_header',
+						'playful_sparkle_security_headers_probe_duplicate_header',
 						sprintf(
 							/* translators: %s: HTTP response header name. */
-							__( 'The server returned more than one %s header. Server-level delivery was not enabled.', 'ps-security-headers' ),
+							__( 'The server returned more than one %s header. Server-level delivery was not enabled.', 'playful-sparkle-security-headers' ),
 							$name
 						)
 					);
@@ -1060,12 +1116,12 @@ final class Server_Delivery {
 
 			if ( ! is_string( $observed ) || trim( $observed ) !== $value ) {
 				return new \WP_Error(
-					'pssh_probe_header_mismatch',
+					'playful_sparkle_security_headers_probe_header_mismatch',
 					sprintf(
 						/* translators: 1: header name, 2: observed value. */
-					__( 'The static asset response did not contain the expected %1$s value. Observed: %2$s. The server configuration was not accepted.', 'ps-security-headers' ),
+					__( 'The static asset response did not contain the expected %1$s value. Observed: %2$s. The server configuration was not accepted.', 'playful-sparkle-security-headers' ),
 					$name,
-					is_scalar( $observed ) ? (string) $observed : __( '(not present)', 'ps-security-headers' )
+					is_scalar( $observed ) ? (string) $observed : __( '(not present)', 'playful-sparkle-security-headers' )
 					)
 				);
 			}
@@ -1085,7 +1141,7 @@ final class Server_Delivery {
 		}
 
 		if ( ! function_exists( 'get_home_path' ) ) {
-			return new \WP_Error( 'pssh_home_path_unavailable', __( 'WordPress could not determine the website root directory.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_home_path_unavailable', __( 'WordPress could not determine the website root directory.', 'playful-sparkle-security-headers' ) );
 		}
 
 		$root = trailingslashit( get_home_path() );
@@ -1108,17 +1164,17 @@ final class Server_Delivery {
 		}
 
 		if ( ! function_exists( 'get_filesystem_method' ) || 'direct' !== get_filesystem_method( array(), dirname( $path ) ) ) {
-			return new \WP_Error( 'pssh_filesystem_credentials_required', __( 'WordPress does not have direct filesystem access to the site root. For safety, automatic editing was not attempted. Use the generated manual server configuration or configure WordPress filesystem access first.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_filesystem_credentials_required', __( 'WordPress does not have direct filesystem access to the site root. For safety, automatic editing was not attempted. Use the generated manual server configuration or configure WordPress filesystem access first.', 'playful-sparkle-security-headers' ) );
 		}
 
 		if ( ! WP_Filesystem() ) {
-			return new \WP_Error( 'pssh_filesystem_unavailable', __( 'The WordPress Filesystem API could not be initialized. No file was changed.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_filesystem_unavailable', __( 'The WordPress Filesystem API could not be initialized. No file was changed.', 'playful-sparkle-security-headers' ) );
 		}
 
 		global $wp_filesystem;
 
 		if ( ! is_object( $wp_filesystem ) || ! method_exists( $wp_filesystem, 'get_contents' ) || ! method_exists( $wp_filesystem, 'put_contents' ) ) {
-			return new \WP_Error( 'pssh_filesystem_incomplete', __( 'The active WordPress filesystem transport does not support the required operations.', 'ps-security-headers' ) );
+			return new \WP_Error( 'playful_sparkle_security_headers_filesystem_incomplete', __( 'The active WordPress filesystem transport does not support the required operations.', 'playful-sparkle-security-headers' ) );
 		}
 
 		return $wp_filesystem;
@@ -1179,7 +1235,7 @@ final class Server_Delivery {
 	 */
 	private static function check_admin_action( string $action ): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to change server delivery settings.', 'ps-security-headers' ) );
+			wp_die( esc_html__( 'You do not have permission to change server delivery settings.', 'playful-sparkle-security-headers' ) );
 		}
 
 		check_admin_referer( $action );

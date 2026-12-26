@@ -4,17 +4,19 @@ const fs = require( 'fs' );
 const path = require( 'path' );
 
 const root = path.resolve( __dirname, '..' );
+const pluginSlug = 'playful-sparkle-security-headers';
+const pluginName = 'Playful Sparkle Security Headers';
 const requiredFiles = [
-	'ps-security-headers.php',
-	'includes/class-pssh-settings.php',
-	'includes/class-pssh-headers.php',
-	'includes/class-pssh-server-delivery.php',
-	'includes/class-pssh-reports.php',
-	'includes/class-pssh-admin.php',
+	`${ pluginSlug }.php`,
+	`includes/class-${ pluginSlug }-settings.php`,
+	`includes/class-${ pluginSlug }-headers.php`,
+	`includes/class-${ pluginSlug }-server-delivery.php`,
+	`includes/class-${ pluginSlug }-reports.php`,
+	`includes/class-${ pluginSlug }-admin.php`,
 	'uninstall.php',
 	'readme.txt',
 	'README.md',
-	'languages/ps-security-headers.pot',
+	`languages/${ pluginSlug }.pot`,
 	'LICENSE',
 	'tests/smoke-validation.php',
 	'tests/admin-settings.test.js',
@@ -39,15 +41,32 @@ const packageJson = JSON.parse(
 	fs.readFileSync( path.join( root, 'package.json' ), 'utf8' )
 );
 const pluginHeader = fs.readFileSync(
-	path.join( root, 'ps-security-headers.php' ),
+	path.join( root, 'playful-sparkle-security-headers.php' ),
 	'utf8'
 );
 const readme = fs.readFileSync( path.join( root, 'readme.txt' ), 'utf8' );
 const githubReadme = fs.readFileSync( path.join( root, 'README.md' ), 'utf8' );
+const pluginNameHeader = pluginHeader
+	.match( /^ \* Plugin Name: (.+)$/m )?.[ 1 ]
+	?.trim();
+const textDomain = pluginHeader
+	.match( /^ \* Text Domain: (.+)$/m )?.[ 1 ]
+	?.trim();
 const pluginVersion = pluginHeader
 	.match( /^ \* Version: (.+)$/m )?.[ 1 ]
 	?.trim();
 const stableTag = readme.match( /^Stable tag: (.+)$/m )?.[ 1 ]?.trim();
+
+if (
+	pluginNameHeader !== pluginName ||
+	textDomain !== pluginSlug ||
+	packageJson.name !== pluginSlug
+) {
+	process.stderr.write(
+		'Plugin Name, main file slug, Text Domain and package.json name must remain aligned.\n'
+	);
+	process.exit( 1 );
+}
 
 if (
 	! pluginVersion ||

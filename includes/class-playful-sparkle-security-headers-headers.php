@@ -130,7 +130,7 @@ final class Headers {
 			return;
 		}
 
-		$endpoint = esc_url_raw( rest_url( 'ps-security-headers/v1/csp-report' ) );
+		$endpoint = esc_url_raw( rest_url( 'playful-sparkle-security-headers/v1/csp-report' ) );
 		
 		if ( '' === $endpoint || preg_match( '/[\x00-\x20\x22\x5c\x7f]/', $endpoint ) ) {
 			return;
@@ -139,10 +139,10 @@ final class Headers {
 		// Reporting-Endpoints/report-to is the modern Reporting API path.
 		// report-uri remains as a compatibility fallback for browsers that have
 		// not implemented the newer Reporting API.
-		$policy      .= '; report-to pssh-csp; report-uri ' . $endpoint;
+		$policy      .= '; report-to playful-sparkle-security-headers-csp; report-uri ' . $endpoint;
 		$header_name  = 'report-only' === $mode ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
 
-		header( 'Reporting-Endpoints: pssh-csp="' . $endpoint . '"', true );
+		header( 'Reporting-Endpoints: playful-sparkle-security-headers-csp="' . $endpoint . '"', true );
 		header( $header_name . ': ' . $policy, true );
 	}
 

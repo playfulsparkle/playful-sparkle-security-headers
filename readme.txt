@@ -38,7 +38,7 @@ CSP is disabled by default. Start in Report-Only, review reports and test critic
 
 Permissions-Policy, COOP, CORP and COEP can affect browser features, third-party resources, authentication pop-ups and embeds. Test them before enforcement, especially with server-level delivery, which can affect administration documents and static responses.
 
-Headers are sent by PHP by default. On supported Apache/LiteSpeed single-site installations, administrators can explicitly apply a managed .htaccess block for enabled server-compatible headers. Activation does not modify the file. The plugin uses the WordPress Filesystem API, requires direct filesystem access, preserves content outside its markers, stores the original file for rollback and verifies one cache-busted static WordPress asset. If the managed block is missing or changed, PHP fallback resumes.
+Headers are sent by PHP by default. On supported Apache/LiteSpeed single-site installations, administrators can explicitly apply a managed .htaccess block for enabled server-compatible headers. Activation does not modify the file. The plugin uses the WordPress Filesystem API, requires direct filesystem access, preserves content outside its markers, stores the original file for rollback and verifies one cache-busted static WordPress asset on the configured WordPress site origin only. If the managed block is missing or changed, PHP fallback resumes.
 
 After server delivery is enabled, supported setting changes automatically regenerate and verify the block. If an update fails, previous verified rules are retained where possible and the Delivery tab marks settings as stale. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode. HSTS uses an HTTPS-only Apache environment condition. Nginx/IIS samples must be applied manually; CDN, proxy and hosting-panel configuration is not changed. Verification is a limited capability check, not a full-site scan.
 
@@ -46,7 +46,7 @@ CSP reports are normalized before storage. Up to 100 summaries are retained; old
 
 == Installation ==
 
-1. Upload the ps-security-headers folder to the /wp-content/plugins/ directory, or install the ZIP through Plugins > Add New Plugin > Upload Plugin.
+1. Upload the playful-sparkle-security-headers folder to the /wp-content/plugins/ directory, or install the ZIP through Plugins > Add New Plugin > Upload Plugin.
 2. Activate Playful Sparkle Security Headers through the Plugins screen.
 3. Open Settings > Playful Sparkle Security Headers.
 4. Review the Dashboard and Settings tabs. HSTS and CSP are disabled by default; read their warnings before enabling them.

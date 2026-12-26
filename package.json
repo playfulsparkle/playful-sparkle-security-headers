@@ -1,5 +1,5 @@
 {
-	"name": "ps-security-headers",
+	"name": "playful-sparkle-security-headers",
 	"version": "1.0.0",
 	"description": "Free WordPress security headers, HSTS and Content Security Policy manager.",
 	"license": "GPL-2.0-or-later",
@@ -10,7 +10,7 @@
 		"test": "npm run test:php && npm run test:js",
 		"build": "npm run lint:php && npm run lint:js && npm test && node scripts/build.js",
 		"zip": "node scripts/package-plugin.js",
-		"make-pot": "wp i18n make-pot . languages/ps-security-headers.pot --exclude=node_modules,vendor,dist,.git",
+		"make-pot": "wp i18n make-pot . languages/playful-sparkle-security-headers.pot --exclude=node_modules,vendor,dist,.git",
 		"make-mo": "wp i18n make-mo languages",
 		"lint:js": "node --check assets/js/admin-settings.js && node --check tests/admin-settings.test.js && node --check scripts/build.js && node --check scripts/lint-php.js && node --check scripts/package-plugin.js",
 		"test:js": "node tests/admin-settings.test.js",

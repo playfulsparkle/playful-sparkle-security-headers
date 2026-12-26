@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Settings {
 
-	const OPTION_NAME = 'pssh_settings';
+	const OPTION_NAME = 'playful_sparkle_security_headers_settings';
 
-	const OPTION_GROUP = 'pssh_settings_group';
+	const OPTION_GROUP = 'playful_sparkle_security_headers_settings_group';
 
 	/**
 	 * Return the conservative first-install defaults.
@@ -60,7 +60,42 @@ final class Settings {
 	 * @return void
 	 */
 	public static function activate(): void {
+		self::migrate_legacy_options();
 		add_option( self::OPTION_NAME, self::defaults(), '', false );
+	}
+
+	/**
+	 * Migrate persistent data created by the original abbreviated plugin prefix.
+	 *
+	 * The old option names are retained here only for upgrade compatibility.
+	 * Existing values are copied without overwriting data already stored under
+	 * the new names, and the old option is removed after the copy is confirmed.
+	 *
+	 * @return void
+	 */
+	public static function migrate_legacy_options(): void {
+		$option_map = array(
+			'pssh_settings'                => self::OPTION_NAME,
+			'pssh_csp_reports'              => 'playful_sparkle_security_headers_csp_reports',
+			'pssh_server_delivery_state'    => 'playful_sparkle_security_headers_server_delivery_state',
+			'pssh_server_delivery_backup'   => 'playful_sparkle_security_headers_server_delivery_backup',
+		);
+
+		foreach ( $option_map as $legacy_name => $new_name ) {
+			$legacy_value = get_option( $legacy_name, null );
+
+			if ( null === $legacy_value ) {
+				continue;
+			}
+
+			if ( null === get_option( $new_name, null ) ) {
+				update_option( $new_name, $legacy_value, false );
+			}
+
+			if ( null !== get_option( $new_name, null ) ) {
+				delete_option( $legacy_name );
+			}
+		}
 	}
 
 	/**

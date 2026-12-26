@@ -7,8 +7,8 @@
 	 * All explanatory text is rendered and translated in PHP, not JavaScript.
 	 */
 	function initPermissionsPolicyControls() {
-		const policyField = document.getElementById( 'pssh-permissions-policy' );
-		const featureToggles = document.querySelectorAll( '[data-pssh-permission-feature]' );
+		const policyField = document.getElementById( 'playful-sparkle-security-headers-permissions-policy' );
+		const featureToggles = document.querySelectorAll( '[data-playful-sparkle-security-headers-permission-feature]' );
 
 		if ( ! policyField || ! featureToggles.length ) {
 			return;
@@ -34,7 +34,7 @@
 			const directives = parseDirectives();
 
 			featureToggles.forEach( ( toggle ) => {
-				const feature = toggle.dataset.psshPermissionFeature;
+				const feature = toggle.dataset.playfulSparkleSecurityHeadersPermissionFeature;
 				const directive = directives.find( ( item ) => item.feature === feature );
 
 				if ( directive && directive.allowlist !== '' ) {
@@ -50,7 +50,7 @@
 
 		featureToggles.forEach( ( toggle ) => {
 			toggle.addEventListener( 'change', () => {
-				const feature = toggle.dataset.psshPermissionFeature;
+				const feature = toggle.dataset.playfulSparkleSecurityHeadersPermissionFeature;
 				const directives = parseDirectives().filter( ( item ) => item.feature !== feature );
 
 				// Preserve all other known, custom and unrecognized directives.
@@ -80,11 +80,11 @@
 	 * administrator can review violations before considering enforcement.
 	 */
 	function initCspPresets() {
-		const presetSelect = document.getElementById( 'pssh-csp-preset' );
-		const applyButton = document.getElementById( 'pssh-apply-csp-preset' );
-		const policyField = document.getElementById( 'pssh-csp-policy' );
-		const modeSelect = document.getElementById( 'pssh-csp-mode' );
-		const enforceConfirmation = document.getElementById( 'pssh-csp-enforce-confirm' );
+		const presetSelect = document.getElementById( 'playful-sparkle-security-headers-csp-preset' );
+		const applyButton = document.getElementById( 'playful-sparkle-security-headers-apply-csp-preset' );
+		const policyField = document.getElementById( 'playful-sparkle-security-headers-csp-policy' );
+		const modeSelect = document.getElementById( 'playful-sparkle-security-headers-csp-mode' );
+		const enforceConfirmation = document.getElementById( 'playful-sparkle-security-headers-csp-enforce-confirm' );
 
 		if ( ! presetSelect || ! applyButton || ! policyField || ! modeSelect ) {
 			return;

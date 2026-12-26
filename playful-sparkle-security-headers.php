@@ -9,7 +9,7 @@
  * Author URI: https://playfulsparkle.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
- * Text Domain: ps-security-headers
+ * Text Domain: playful-sparkle-security-headers
  * Domain Path: /languages
  *
  * @package PlayfulSparkle\SecurityHeaders
@@ -32,15 +32,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSSH_VERSION', '1.0.0' );
-define( 'PSSH_FILE', __FILE__ );
-define( 'PSSH_DIR', plugin_dir_path( __FILE__ ) );
+define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.0' );
+define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE', __FILE__ );
+define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR', plugin_dir_path( __FILE__ ) );
 
-require_once PSSH_DIR . 'includes/class-pssh-settings.php';
-require_once PSSH_DIR . 'includes/class-pssh-headers.php';
-require_once PSSH_DIR . 'includes/class-pssh-server-delivery.php';
-require_once PSSH_DIR . 'includes/class-pssh-reports.php';
-require_once PSSH_DIR . 'includes/class-pssh-admin.php';
+require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-settings.php';
+require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-headers.php';
+require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-server-delivery.php';
+require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-reports.php';
+require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-admin.php';
 
 /**
  * Load bundled translations on older WordPress versions when no language pack exists.
@@ -53,21 +53,21 @@ require_once PSSH_DIR . 'includes/class-pssh-admin.php';
  * @return void
  */
 function maybe_load_bundled_translations(): void {
-	if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || is_textdomain_loaded( 'ps-security-headers' ) ) {
+	if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || is_textdomain_loaded( 'playful-sparkle-security-headers' ) ) {
 		return;
 	}
 
 	$locale = determine_locale();
-	$wp_language_file = trailingslashit( WP_LANG_DIR ) . 'plugins/ps-security-headers-' . $locale . '.mo';
+	$wp_language_file = trailingslashit( WP_LANG_DIR ) . 'plugins/playful-sparkle-security-headers-' . $locale . '.mo';
 
 	if ( is_readable( $wp_language_file ) ) {
 		return;
 	}
 
-	$bundled_language_file = PSSH_DIR . 'languages/ps-security-headers-' . $locale . '.mo';
+	$bundled_language_file = PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'languages/playful-sparkle-security-headers-' . $locale . '.mo';
 
 	if ( is_readable( $bundled_language_file ) ) {
-		load_textdomain( 'ps-security-headers', $bundled_language_file );
+		load_textdomain( 'playful-sparkle-security-headers', $bundled_language_file );
 	}
 }
 
@@ -79,6 +79,7 @@ add_action( 'init', __NAMESPACE__ . '\\maybe_load_bundled_translations', 0 );
  * @return void
  */
 function init(): void {
+	Settings::migrate_legacy_options();
 	Headers::init();
 	Server_Delivery::init();
 	Reports::init();

@@ -1,21 +1,21 @@
 /* Scoped layout helpers for the native WordPress admin interface. */
-.pssh-delivery-status-table {
+.playful-sparkle-security-headers-delivery-status-table {
 	max-width: 900px;
 }
 
-.pssh-delivery-status-table th {
+.playful-sparkle-security-headers-delivery-status-table th {
 	width: 220px;
 }
 
-.pssh-delivery-warning {
+.playful-sparkle-security-headers-delivery-warning {
 	max-width: 900px;
 }
 
-.pssh-delivery-action {
+.playful-sparkle-security-headers-delivery-action {
 	display: inline-block;
 	margin: 0 8px 8px 0;
 }
 
-.pssh-delivery-snippet {
+.playful-sparkle-security-headers-delivery-snippet {
 	max-width: 900px;
 }

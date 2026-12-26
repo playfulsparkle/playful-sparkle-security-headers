@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="${RELEASE_TAG#v}"
-          version="$(sed -n 's/^ \* Version: //p' ps-security-headers.php | head -n1)"
+          version="$(sed -n 's/^ \* Version: //p' playful-sparkle-security-headers.php | head -n1)"
           stable="$(sed -n 's/^Stable tag: //p' readme.txt | head -n1)"
           tested="$(sed -n 's/^Tested up to: //p' readme.txt | head -n1)"
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -65,8 +65,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${RELEASE_TAG}" \
-            dist/ps-security-headers.zip \
-            dist/ps-security-headers.zip.sha256 \
+            dist/playful-sparkle-security-headers.zip \
+            dist/playful-sparkle-security-headers.zip.sha256 \
             --draft \
             --title "Playful Sparkle Security Headers ${RELEASE_TAG}" \
             --notes "Draft release. Review the installation package and test it on a clean WordPress installation before publishing."

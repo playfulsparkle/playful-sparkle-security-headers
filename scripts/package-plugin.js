@@ -6,7 +6,8 @@ const path = require( 'node:path' );
 const AdmZip = require( 'adm-zip' );
 
 const root = path.resolve( __dirname, '..' );
-const pluginSlug = 'ps-security-headers';
+const pluginSlug = 'playful-sparkle-security-headers';
+const pluginName = 'Playful Sparkle Security Headers';
 const distDirectory = path.join( root, 'dist' );
 const stagingDirectory = path.join( distDirectory, '.staging' );
 const pluginDirectory = path.join( stagingDirectory, pluginSlug );
@@ -15,12 +16,12 @@ const checksumPath = `${ archivePath }.sha256`;
 const maxSizeBytes = 10 * 1024 * 1024;
 
 const requiredFiles = [
-	'ps-security-headers.php',
-	'includes/class-pssh-settings.php',
-	'includes/class-pssh-headers.php',
-	'includes/class-pssh-server-delivery.php',
-	'includes/class-pssh-reports.php',
-	'includes/class-pssh-admin.php',
+	`${ pluginSlug }.php`,
+	'includes/class-playful-sparkle-security-headers-settings.php',
+	'includes/class-playful-sparkle-security-headers-headers.php',
+	'includes/class-playful-sparkle-security-headers-server-delivery.php',
+	'includes/class-playful-sparkle-security-headers-reports.php',
+	'includes/class-playful-sparkle-security-headers-admin.php',
 	'uninstall.php',
 	'assets/js/admin-settings.js',
 	'assets/css/admin.css',
@@ -34,24 +35,37 @@ function fail( message ) {
 
 function validateMetadata() {
 	const pluginHeader = fs.readFileSync(
-		path.join( root, 'ps-security-headers.php' ),
+		path.join( root, 'playful-sparkle-security-headers.php' ),
 		'utf8'
 	);
 	const readme = fs.readFileSync( path.join( root, 'readme.txt' ), 'utf8' );
 	const packageJson = JSON.parse(
 		fs.readFileSync( path.join( root, 'package.json' ), 'utf8' )
 	);
+	const pluginNameMatch = pluginHeader.match(
+		/^\s*\*\s*Plugin Name:\s*(.+?)\s*$/m
+	);
 	const textDomainMatch = pluginHeader.match(
 		/^\s*\*\s*Text Domain:\s*(\S+)\s*$/m
 	);
-	const versionMatch = pluginHeader.match(
-		/^\s*\*\s*Version:\s*(\S+)\s*$/m
-	);
+	const versionMatch = pluginHeader.match( /^\s*\*\s*Version:\s*(\S+)\s*$/m );
 	const stableTagMatch = readme.match( /^Stable tag:\s*(\S+)\s*$/m );
 
-	if ( ! textDomainMatch || textDomainMatch[ 1 ] !== pluginSlug ) {
+	if (
+		! pluginNameMatch ||
+		pluginNameMatch[ 1 ] !== pluginName ||
+		! textDomainMatch ||
+		textDomainMatch[ 1 ] !== pluginSlug ||
+		packageJson.name !== pluginSlug
+	) {
 		fail(
-			'The plugin Text Domain must match the installation folder and plugin slug.'
+			'Plugin Name, main file, Text Domain and package.json name must match the plugin slug.'
+		);
+	}
+
+	if ( Buffer.byteLength( readme, 'utf8' ) >= 10000 ) {
+		fail(
+			'readme.txt must remain below 10,000 bytes for reliable WordPress.org parsing.'
 		);
 	}
 
@@ -110,7 +124,10 @@ function createZip() {
 	zip.addLocalFolder( pluginDirectory, pluginSlug );
 	zip.writeZip( archivePath );
 
-	if ( ! fs.existsSync( archivePath ) || fs.statSync( archivePath ).size === 0 ) {
+	if (
+		! fs.existsSync( archivePath ) ||
+		fs.statSync( archivePath ).size === 0
+	) {
 		fail( 'The installation ZIP was not created or is empty.' );
 	}
 
@@ -147,8 +164,13 @@ function createZip() {
 try {
 	for ( const relativePath of requiredFiles ) {
 		const absolutePath = path.join( root, relativePath );
-		if ( ! fs.existsSync( absolutePath ) || ! fs.statSync( absolutePath ).isFile() ) {
-			fail( `Cannot create the installation ZIP. Required file is missing: ${ relativePath }` );
+		if (
+			! fs.existsSync( absolutePath ) ||
+			! fs.statSync( absolutePath ).isFile()
+		) {
+			fail(
+				`Cannot create the installation ZIP. Required file is missing: ${ relativePath }`
+			);
 		}
 	}
 
@@ -163,7 +185,9 @@ try {
 } catch ( error ) {
 	fs.rmSync( archivePath, { force: true } );
 	fs.rmSync( checksumPath, { force: true } );
-	process.stderr.write( `Unable to create the plugin ZIP: ${ error.message }\n` );
+	process.stderr.write(
+		`Unable to create the plugin ZIP: ${ error.message }\n`
+	);
 	process.exitCode = 1;
 } finally {
 	fs.rmSync( stagingDirectory, { recursive: true, force: true } );
