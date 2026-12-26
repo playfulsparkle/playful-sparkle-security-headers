@@ -92,7 +92,7 @@ No. All features included in Playful Sparkle Security Headers are free. The plug
 
 == Source Code ==
 
-The complete development source, including the PHP files, tests, Composer and npm manifests, packaging script and GitHub Actions workflows, is maintained at https://github.com/playfulsparkle/ps-security-headers. Download installation packages from the project releases at https://github.com/playfulsparkle/ps-security-headers/releases.
+The complete development source, including the PHP files, tests, Composer and npm manifests, packaging script and GitHub Actions workflows, is maintained at https://github.com/playfulsparkle/playful-sparkle-security-headers. Download installation packages from the project releases at https://github.com/playfulsparkle/playful-sparkle-security-headers/releases.
 
 == Changelog ==
 

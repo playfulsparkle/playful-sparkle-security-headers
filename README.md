@@ -4,7 +4,7 @@ A free WordPress plugin for configuring HTTP security headers, HSTS and Content 
 
 **Developer:** [Playful Sparkle](https://playfulsparkle.com/)
 **Plugin slug / text domain:** `playful-sparkle-security-headers`
-**Source repository:** [github.com/playfulsparkle/ps-security-headers](https://github.com/playfulsparkle/ps-security-headers)
+**Source repository:** [github.com/playfulsparkle/playful-sparkle-security-headers](https://github.com/playfulsparkle/playful-sparkle-security-headers)
 **License:** GPL-2.0-or-later
 
 All features are free. The plugin has no paid tier, activation key, license server, advertising, telemetry or mandatory external service.
@@ -32,7 +32,7 @@ The plugin does not require Node.js, npm, Composer, JavaScript frameworks or ext
 
 ## Installation
 
-1. Download `playful-sparkle-security-headers.zip` from the [GitHub Releases](https://github.com/playfulsparkle/ps-security-headers/releases) page or obtain it from the WordPress Plugin Directory when published.
+1. Download `playful-sparkle-security-headers.zip` from the [GitHub Releases](https://github.com/playfulsparkle/playful-sparkle-security-headers/releases) page or obtain it from the WordPress Plugin Directory when published.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
 3. Select the ZIP, install it and activate **Playful Sparkle Security Headers**.
 4. Open **Settings → Playful Sparkle Security Headers**.
