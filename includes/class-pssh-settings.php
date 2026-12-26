@@ -1,0 +1,543 @@
+<?php
+/**
+ * Settings registration, defaults, validation, and admin forms.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
+ */
+
+namespace PlayfulSparkle\SecurityHeaders;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Handles the plugin's single settings option.
+ */
+final class Settings {
+
+	const OPTION_NAME = 'pssh_settings';
+
+	const OPTION_GROUP = 'pssh_settings_group';
+
+	/**
+	 * Return the conservative first-install defaults.
+	 *
+	 * HSTS and CSP are intentionally disabled until the administrator
+	 * explicitly configures and enables them.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function defaults(): array {
+		return array(
+			'enable_x_content_type_options' => true,
+			'enable_referrer_policy'       => true,
+			'referrer_policy'              => 'strict-origin-when-cross-origin',
+			'enable_x_frame_options'       => true,
+			'x_frame_options'              => 'SAMEORIGIN',
+			'enable_hsts'                  => false,
+			'hsts_max_age'                 => 300,
+			'hsts_include_subdomains'      => false,
+			'hsts_preload'                 => false,
+			'enable_permissions_policy'    => false,
+			'permissions_policy'           => 'camera=(), microphone=(), geolocation=()',
+			'enable_coop'                  => false,
+			'coop'                         => 'same-origin-allow-popups',
+			'enable_corp'                  => false,
+			'corp'                         => 'same-site',
+			'enable_coep'                  => false,
+			'coep'                         => 'unsafe-none',
+			'csp_mode'                     => 'off',
+			'csp_policy'                   => '',
+			'notifications_enabled'        => false,
+			'notification_email'           => get_option( 'admin_email', '' ),
+		);
+	}
+
+	/**
+	 * Add default settings on activation without overwriting existing values.
+	 *
+	 * @return void
+	 */
+	public static function activate(): void {
+		add_option( self::OPTION_NAME, self::defaults(), '', false );
+	}
+
+	/**
+	 * Register the setting with WordPress.
+	 *
+	 * @return void
+	 */
+	public static function register(): void {
+		register_setting(
+			self::OPTION_GROUP,
+			self::OPTION_NAME,
+			array(
+				'type'              => 'array',
+				'default'           => self::defaults(),
+				'sanitize_callback' => array( __CLASS__, 'sanitize' ),
+			)
+		);
+	}
+
+	/**
+	 * Get stored settings merged with defaults.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function get(): array {
+		$defaults = self::defaults();
+		$stored   = get_option( self::OPTION_NAME, array() );
+
+		if ( ! is_array( $stored ) ) {
+			$stored = array();
+		}
+
+		// Ignore unknown keys and revalidate the database value at runtime. Options
+		// may have been written by an older version, an import, or another plugin.
+		$settings = array_merge( $defaults, array_intersect_key( $stored, $defaults ) );
+
+		$boolean_keys = array(
+			'enable_x_content_type_options',
+			'enable_referrer_policy',
+			'enable_x_frame_options',
+			'enable_hsts',
+			'hsts_include_subdomains',
+			'hsts_preload',
+			'enable_permissions_policy',
+			'enable_coop',
+			'enable_corp',
+			'enable_coep',
+			'notifications_enabled',
+		);
+
+		foreach ( $boolean_keys as $key ) {
+			$settings[ $key ] = self::to_bool( $settings[ $key ] );
+		}
+
+		$referrer_policies = array(
+			'no-referrer',
+			'same-origin',
+			'strict-origin',
+			'strict-origin-when-cross-origin',
+			'origin',
+			'origin-when-cross-origin',
+			'no-referrer-when-downgrade',
+		);
+
+		if ( ! is_string( $settings['referrer_policy'] ) || ! in_array( $settings['referrer_policy'], $referrer_policies, true ) ) {
+			$settings['referrer_policy'] = $defaults['referrer_policy'];
+		}
+
+		if ( ! is_string( $settings['x_frame_options'] ) || ! in_array( $settings['x_frame_options'], array( 'DENY', 'SAMEORIGIN' ), true ) ) {
+			$settings['x_frame_options'] = $defaults['x_frame_options'];
+		}
+
+		$allowed_ages = array( 0, 300, 86400, 604800, 2592000, 31536000, 63072000 );
+		$max_age      = self::strict_integer( $settings['hsts_max_age'] );
+		$settings['hsts_max_age'] = in_array( $max_age, $allowed_ages, true ) ? $max_age : $defaults['hsts_max_age'];
+
+		$settings['permissions_policy'] = self::sanitize_permissions_policy( $settings['permissions_policy'] );
+
+		if ( ! is_string( $settings['coop'] ) || ! in_array( $settings['coop'], array( 'same-origin', 'same-origin-allow-popups', 'unsafe-none' ), true ) ) {
+			$settings['coop'] = $defaults['coop'];
+		}
+
+		if ( ! is_string( $settings['corp'] ) || ! in_array( $settings['corp'], array( 'same-origin', 'same-site', 'cross-origin' ), true ) ) {
+			$settings['corp'] = $defaults['corp'];
+		}
+
+		if ( ! is_string( $settings['coep'] ) || ! in_array( $settings['coep'], array( 'unsafe-none', 'require-corp', 'credentialless' ), true ) ) {
+			$settings['coep'] = $defaults['coep'];
+		}
+
+		$settings['csp_policy'] = self::sanitize_csp_policy( $settings['csp_policy'] );
+
+		if ( ! is_string( $settings['csp_mode'] ) || ! in_array( $settings['csp_mode'], array( 'off', 'report-only', 'enforce' ), true ) ) {
+			$settings['csp_mode'] = 'off';
+		}
+
+		if ( '' === $settings['csp_policy'] ) {
+			$settings['csp_mode'] = 'off';
+		}
+
+		$email = is_string( $settings['notification_email'] ) ? sanitize_email( $settings['notification_email'] ) : '';
+		$settings['notification_email'] = is_email( $email ) ? $email : sanitize_email( get_option( 'admin_email', '' ) );
+
+		if ( 0 === $settings['hsts_max_age'] ) {
+			// A zero max-age is an explicit removal signal for this host. Do not
+			// append subdomain or preload directives to the removal response.
+			$settings['hsts_include_subdomains'] = false;
+			$settings['hsts_preload'] = false;
+		} elseif ( ! $settings['hsts_include_subdomains'] || $settings['hsts_max_age'] < 31536000 ) {
+			$settings['hsts_preload'] = false;
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Sanitize a partial settings form submission.
+	 *
+	 * Each tab submits only its own fields, so existing values from other tabs
+	 * must be preserved. Only known keys are accepted.
+	 *
+	 * @param mixed $input Submitted settings.
+	 * @return array<string,mixed>
+	 */
+	public static function sanitize( $input ): array {
+		$current = self::get();
+
+		if ( ! is_array( $input ) ) {
+			return $current;
+		}
+
+		$boolean_keys = array(
+			'enable_x_content_type_options',
+			'enable_referrer_policy',
+			'enable_x_frame_options',
+			'enable_hsts',
+			'hsts_include_subdomains',
+			'hsts_preload',
+			'enable_permissions_policy',
+			'enable_coop',
+			'enable_corp',
+			'enable_coep',
+			'notifications_enabled',
+		);
+
+		foreach ( $boolean_keys as $key ) {
+			if ( array_key_exists( $key, $input ) ) {
+				$current[ $key ] = self::to_bool( $input[ $key ] );
+			}
+		}
+
+		if ( array_key_exists( 'referrer_policy', $input ) ) {
+			$allowed = array(
+				'no-referrer',
+				'same-origin',
+				'strict-origin',
+				'strict-origin-when-cross-origin',
+				'origin',
+				'origin-when-cross-origin',
+				'no-referrer-when-downgrade',
+			);
+			$value = is_string( $input['referrer_policy'] ) ? $input['referrer_policy'] : '';
+			$current['referrer_policy'] = in_array( $value, $allowed, true ) ? $value : self::defaults()['referrer_policy'];
+		}
+
+		if ( array_key_exists( 'x_frame_options', $input ) ) {
+			$value = is_string( $input['x_frame_options'] ) ? strtoupper( trim( $input['x_frame_options'] ) ) : '';
+			$current['x_frame_options'] = in_array( $value, array( 'DENY', 'SAMEORIGIN' ), true ) ? $value : 'SAMEORIGIN';
+		}
+
+		if ( array_key_exists( 'hsts_max_age', $input ) ) {
+			$allowed_ages = array( 0, 300, 86400, 604800, 2592000, 31536000, 63072000 );
+			$value        = self::strict_integer( $input['hsts_max_age'] );
+			$current['hsts_max_age'] = in_array( $value, $allowed_ages, true ) ? $value : 300;
+		}
+
+		if ( array_key_exists( 'hsts_preload', $input ) ) {
+			$confirmed = isset( $input['hsts_preload_confirm'] ) && self::to_bool( $input['hsts_preload_confirm'] );
+			$valid_preload = $current['hsts_include_subdomains']
+				&& $current['hsts_max_age'] >= 31536000
+				&& $confirmed;
+			$current['hsts_preload'] = self::to_bool( $input['hsts_preload'] ) && $valid_preload;
+		}
+
+		if ( array_key_exists( 'permissions_policy', $input ) ) {
+			$current['permissions_policy'] = self::sanitize_permissions_policy( $input['permissions_policy'] );
+		}
+
+		if ( array_key_exists( 'coop', $input ) ) {
+			$value = is_string( $input['coop'] ) ? $input['coop'] : '';
+			$allowed = array( 'same-origin', 'same-origin-allow-popups', 'unsafe-none' );
+			$current['coop'] = in_array( $value, $allowed, true ) ? $value : 'same-origin-allow-popups';
+		}
+
+		if ( array_key_exists( 'corp', $input ) ) {
+			$value = is_string( $input['corp'] ) ? $input['corp'] : '';
+			$allowed = array( 'same-origin', 'same-site', 'cross-origin' );
+			$current['corp'] = in_array( $value, $allowed, true ) ? $value : 'same-site';
+		}
+
+		if ( array_key_exists( 'coep', $input ) ) {
+			$value = is_string( $input['coep'] ) ? $input['coep'] : '';
+			$allowed = array( 'unsafe-none', 'require-corp', 'credentialless' );
+			$current['coep'] = in_array( $value, $allowed, true ) ? $value : 'unsafe-none';
+		}
+
+		if ( array_key_exists( 'csp_policy', $input ) ) {
+			$current['csp_policy'] = self::sanitize_csp_policy( $input['csp_policy'] );
+		}
+
+		if ( array_key_exists( 'csp_mode', $input ) ) {
+			$value = is_string( $input['csp_mode'] ) ? $input['csp_mode'] : 'off';
+			if ( ! in_array( $value, array( 'off', 'report-only', 'enforce' ), true ) ) {
+				$value = 'off';
+			}
+
+			// Enforcing CSP requires an explicit confirmation on this submission.
+			if ( 'enforce' === $value && empty( $input['csp_enforce_confirm'] ) ) {
+				$value = 'report-only';
+			}
+
+			if ( '' === $current['csp_policy'] ) {
+				$value = 'off';
+			}
+
+			$current['csp_mode'] = $value;
+		}
+
+		if ( array_key_exists( 'notification_email', $input ) ) {
+			$email = is_string( $input['notification_email'] ) ? sanitize_email( $input['notification_email'] ) : '';
+			$current['notification_email'] = is_email( $email ) ? $email : get_option( 'admin_email', '' );
+		}
+
+		// Preload cannot remain enabled if its prerequisites are no longer met.
+		if ( 0 === $current['hsts_max_age'] ) {
+			$current['hsts_include_subdomains'] = false;
+			$current['hsts_preload'] = false;
+		} elseif ( ! $current['hsts_include_subdomains'] || $current['hsts_max_age'] < 31536000 ) {
+			$current['hsts_preload'] = false;
+		}
+
+		return $current;
+	}
+
+	/**
+	 * Convert common checkbox representations to a boolean.
+	 *
+	 * @param mixed $value Input value.
+	 * @return bool
+	 */
+	private static function to_bool( $value ): bool {
+		return in_array( $value, array( true, 1, '1', 'yes', 'on' ), true );
+	}
+
+	/**
+	 * Accept an integer without coercing negative or malformed values.
+	 *
+	 * @param mixed $value Input value.
+	 * @return int
+	 */
+	private static function strict_integer( $value ): int {
+		if ( is_int( $value ) ) {
+			return $value;
+		}
+
+		if ( is_string( $value ) && preg_match( '/^\d+$/D', $value ) ) {
+			return (int) $value;
+		}
+
+		return -1;
+	}
+
+	/**
+	 * Validate a single-line HTTP header value.
+	 *
+	 * @param mixed $value Input value.
+	 * @param int   $max_length Maximum length.
+	 * @return string
+	 */
+	public static function sanitize_header_value( $value, int $max_length ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+
+		$value = trim( $value );
+
+		if ( strlen( $value ) > $max_length || preg_match( '/[\x00-\x1F\x7F]/', $value ) ) {
+			return '';
+		}
+
+		// Header values are deliberately restricted to printable ASCII.
+		if ( preg_match( '/[^\x20-\x7E]/', $value ) ) {
+			return '';
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Validate and normalize a Permissions-Policy header value.
+	 *
+	 * The accepted grammar is intentionally limited to feature allowlists. It
+	 * rejects control characters, unknown syntax, duplicate features and values
+	 * that could escape the HTTP header context.
+	 *
+	 * @param mixed $policy Submitted policy.
+	 * @return string
+	 */
+	public static function sanitize_permissions_policy( $policy ): string {
+		if ( ! is_string( $policy ) ) {
+			return '';
+		}
+
+		$policy = trim( $policy );
+
+		if ( '' === $policy || strlen( $policy ) > 4096 || preg_match( '/[\x00-\x1F\x7F]/', $policy ) || preg_match( '/[^\x20-\x7E]/', $policy ) ) {
+			return '';
+		}
+
+		$directives = array();
+		$seen       = array();
+
+		foreach ( explode( ',', $policy ) as $part ) {
+			$part = trim( $part );
+
+			if ( ! preg_match( '/^([a-z][a-z0-9-]*)\s*=\s*\(([^()]*)\)$/iD', $part, $matches ) ) {
+				return '';
+			}
+
+			$feature = strtolower( $matches[1] );
+
+			if ( isset( $seen[ $feature ] ) ) {
+				return '';
+			}
+
+			$allowlist = trim( $matches[2] );
+
+			if ( '' !== $allowlist ) {
+				$tokens = preg_split( '/\s+/', $allowlist );
+
+				foreach ( $tokens as $token ) {
+					$is_keyword = in_array( $token, array( '*', 'self' ), true );
+					$is_origin  = self::is_valid_permissions_origin_token( $token );
+
+					if ( ! $is_keyword && ! $is_origin ) {
+						return '';
+					}
+				}
+			}
+
+			$seen[ $feature ] = true;
+			$directives[] = $feature . '=(' . $allowlist . ')';
+		}
+
+		return implode( ', ', $directives );
+	}
+
+	/**
+	 * Validate a quoted HTTP(S) origin in a Permissions-Policy allowlist.
+	 *
+	 * Only an origin is accepted. Paths, credentials, query strings, fragments,
+	 * malformed hosts and out-of-range ports are rejected.
+	 *
+	 * @param string $token Quoted origin token.
+	 * @return bool
+	 */
+	private static function is_valid_permissions_origin_token( string $token ): bool {
+		if ( strlen( $token ) < 10 || '"' !== $token[0] || '"' !== substr( $token, -1 ) ) {
+			return false;
+		}
+
+		$origin = substr( $token, 1, -1 );
+
+		if ( preg_match( '/[\x00-\x20\x7f"<>]/', $origin ) ) {
+			return false;
+		}
+
+		$parts = wp_parse_url( $origin );
+
+		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+			return false;
+		}
+
+		if ( ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+			return false;
+		}
+
+		foreach ( array( 'user', 'pass', 'path', 'query', 'fragment' ) as $disallowed_part ) {
+			if ( isset( $parts[ $disallowed_part ] ) && '' !== $parts[ $disallowed_part ] ) {
+				return false;
+			}
+		}
+
+		$host = strtolower( $parts['host'] );
+
+		if ( '[' === substr( $host, 0, 1 ) && ']' === substr( $host, -1 ) ) {
+			$host = substr( $host, 1, -1 );
+
+			if ( false === filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+				return false;
+			}
+		} elseif ( false === filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			if ( strlen( $host ) > 253 || ! preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/D', $host ) ) {
+				return false;
+			}
+		}
+
+		if ( isset( $parts['port'] ) && ( $parts['port'] < 1 || $parts['port'] > 65535 ) ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Validate and normalize a Content Security Policy.
+	 *
+	 * This validates header safety and a conservative token grammar. It does
+	 * not prove that the policy is logically safe or compatible with a site.
+	 *
+	 * @param mixed $policy Submitted policy.
+	 * @return string
+	 */
+	public static function sanitize_csp_policy( $policy ): string {
+		if ( ! is_string( $policy ) ) {
+			return '';
+		}
+
+		$policy = trim( $policy );
+
+		if ( '' === $policy || strlen( $policy ) > 8192 || preg_match( '/[\x00-\x1F\x7F]/', $policy ) ) {
+			return '';
+		}
+
+		if ( preg_match( '/[^\x20-\x7E]/', $policy ) ) {
+			return '';
+		}
+
+		$directives = array();
+		$seen       = array();
+		$parts      = explode( ';', $policy );
+		$token_pattern = '/^[A-Za-z0-9*\'"\:\/\?=+._%#\[\]\(\),@!$~-]+$/D';
+
+		foreach ( $parts as $part ) {
+			$part = trim( $part );
+
+			if ( '' === $part ) {
+				continue;
+			}
+
+			$tokens = preg_split( '/\s+/', $part );
+
+			if ( empty( $tokens ) || ! preg_match( '/^[a-z][a-z0-9-]*$/iD', $tokens[0] ) ) {
+				return '';
+			}
+
+			$name = strtolower( $tokens[0] );
+
+			if ( in_array( $name, array( 'report-to', 'report-uri', 'reporting-endpoints' ), true ) ) {
+				// Reporting is managed by this plugin's local endpoint.
+				return '';
+			}
+			
+			if ( isset( $seen[ $name ] ) ) {
+				return '';
+			}
+
+			foreach ( array_slice( $tokens, 1 ) as $token ) {
+				if ( ! preg_match( $token_pattern, $token ) ) {
+					return '';
+				}
+			}
+
+			$seen[ $name ] = true;
+			$directives[] = implode( ' ', $tokens );
+		}
+
+		return implode( '; ', $directives );
+	}
+}

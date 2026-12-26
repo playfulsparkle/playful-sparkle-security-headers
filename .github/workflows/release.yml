@@ -1,0 +1,72 @@
+name: Build plugin release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing version tag to build (for example v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install project scripts
+        run: npm ci
+
+      - name: Run build validation and tests
+        run: npm run build
+
+      - name: Validate release tag and plugin version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${RELEASE_TAG#v}"
+          version="$(sed -n 's/^ \* Version: //p' ps-security-headers.php | head -n1)"
+          stable="$(sed -n 's/^Stable tag: //p' readme.txt | head -n1)"
+          tested="$(sed -n 's/^Tested up to: //p' readme.txt | head -n1)"
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$tested" =~ ^[0-9]+\.[0-9]+$ ]] || { echo "Set Tested up to only after testing the plugin on that WordPress release." >&2; exit 1; }
+          test -n "$tag"
+          test "$tag" = "$version"
+          test "$tag" = "$stable"
+
+      - name: Create and verify installation ZIP
+        run: npm run zip
+
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${RELEASE_TAG}" \
+            dist/ps-security-headers.zip \
+            dist/ps-security-headers.zip.sha256 \
+            --draft \
+            --title "Playful Sparkle Security Headers ${RELEASE_TAG}" \
+            --notes "Draft release. Review the installation package and test it on a clean WordPress installation before publishing."

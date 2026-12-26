@@ -1,0 +1,21 @@
+{
+	"name": "ps-security-headers",
+	"version": "1.0.0",
+	"description": "Free WordPress security headers, HSTS and Content Security Policy manager.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"lint:php": "node scripts/lint-php.js",
+		"test:php": "php tests/smoke-validation.php",
+		"test": "npm run test:php && npm run test:js",
+		"build": "npm run lint:php && npm run lint:js && npm test && node scripts/build.js",
+		"zip": "node scripts/package-plugin.js",
+		"make-pot": "wp i18n make-pot . languages/ps-security-headers.pot --exclude=node_modules,vendor,dist,.git",
+		"lint:js": "node --check assets/js/admin-settings.js && node --check tests/admin-settings.test.js && node --check scripts/build.js && node --check scripts/lint-php.js && node --check scripts/package-plugin.js",
+		"test:js": "node tests/admin-settings.test.js"
+	},
+	"engines": {
+		"node": ">=20.0.0",
+		"npm": ">=10.0.0"
+	}
+}

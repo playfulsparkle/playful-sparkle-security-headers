@@ -1,0 +1,21 @@
+/* Scoped layout helpers for the native WordPress admin interface. */
+.pssh-delivery-status-table {
+	max-width: 900px;
+}
+
+.pssh-delivery-status-table th {
+	width: 220px;
+}
+
+.pssh-delivery-warning {
+	max-width: 900px;
+}
+
+.pssh-delivery-action {
+	display: inline-block;
+	margin: 0 8px 8px 0;
+}
+
+.pssh-delivery-snippet {
+	max-width: 900px;
+}

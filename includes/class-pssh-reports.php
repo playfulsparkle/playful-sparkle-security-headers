@@ -1,0 +1,517 @@
+<?php
+/**
+ * Local Content Security Policy violation reporting.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
+ */
+
+namespace PlayfulSparkle\SecurityHeaders;
+
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+use WP_REST_Server;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Receives, normalizes, stores and optionally emails CSP violation summaries.
+ *
+ * The public endpoint is intentionally unauthenticated because browsers send
+ * reports without a WordPress login. Payload size, accepted fields, retention,
+ * and request rates are therefore strictly limited.
+ */
+final class Reports {
+
+	const OPTION_NAME = 'pssh_csp_reports';
+
+	const MAX_BODY_BYTES = 16384;
+
+	const MAX_REPORTS = 100;
+
+	const MAX_REPORTS_PER_REQUEST = 10;
+
+	/**
+	 * Register the public reporting route and admin actions.
+	 *
+	 * @return void
+	 */
+	public static function init(): void {
+		add_action( 'rest_api_init', array( __CLASS__, 'register_route' ) );
+		add_action( 'admin_post_pssh_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
+		add_action( 'admin_post_pssh_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
+	}
+
+	/**
+	 * Register a local endpoint compatible with Reporting API CSP reports.
+	 *
+	 * @return void
+	 */
+	public static function register_route(): void {
+		// Register the read-only status endpoint unconditionally so administrators
+		// can open the URL in a browser to verify REST routing. Reports are accepted
+		// only while CSP reporting is enabled, as checked by receive_report().
+		register_rest_route(
+			'ps-security-headers/v1',
+			'/csp-report',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'endpoint_status' ),
+					'permission_callback' => '__return_true',
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'receive_report' ),
+					'permission_callback' => '__return_true',
+				),
+			)
+		);
+	}
+
+	/**
+	 * Return a non-sensitive status response for browser-based endpoint checks.
+	 *
+	 * Browsers submit CSP reports using POST. GET is intentionally read-only and
+	 * returns status information rather than attempting to accept a report.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function endpoint_status(): WP_REST_Response {
+		$settings = Settings::get();
+		$enabled  = in_array( $settings['csp_mode'], array( 'report-only', 'enforce' ), true ) && '' !== $settings['csp_policy'];
+
+		return new WP_REST_Response(
+			array(
+				'name'                  => 'Playful Sparkle Security Headers CSP reporting endpoint',
+				'status'                => $enabled ? 'ready' : 'disabled',
+				'enabled'               => $enabled,
+				'report_method'         => 'POST',
+				'accepted_content_types' => array( 'application/reports+json', 'application/csp-report', 'application/json' ),
+				'message'               => $enabled
+					? __( 'The CSP reporting endpoint is ready to receive browser reports using POST.', 'ps-security-headers' )
+					: __( 'The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports.', 'ps-security-headers' ),
+			),
+			200,
+			array( 'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0' )
+		);
+	}
+
+	/**
+	 * Receive a CSP report without storing its raw payload or client IP address.
+	 *
+	 * @param WP_REST_Request $request REST request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function receive_report( WP_REST_Request $request ) {
+		$settings = Settings::get();
+
+		if ( ! in_array( $settings['csp_mode'], array( 'report-only', 'enforce' ), true ) || '' === $settings['csp_policy'] ) {
+			return new WP_Error(
+				'pssh_reporting_disabled',
+				__( 'CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports.', 'ps-security-headers' ),
+				array( 'status' => 410 )
+			);
+		}
+
+		$content_type = $request->get_header( 'content-type' );
+		$content_type = is_string( $content_type ) ? strtolower( trim( explode( ';', $content_type, 2 )[0] ) ) : '';
+		$allowed_types = array( 'application/reports+json', 'application/csp-report', 'application/json' );
+
+		if ( ! in_array( $content_type, $allowed_types, true ) ) {
+			return new WP_Error(
+				'pssh_invalid_report_content_type',
+				__( 'The report content type is not supported.', 'ps-security-headers' ),
+				array( 'status' => 415 )
+			);
+		}
+
+		$body = $request->get_body();
+
+		if ( ! is_string( $body ) || '' === $body || strlen( $body ) > self::MAX_BODY_BYTES ) {
+			return new WP_Error(
+				'pssh_invalid_report_size',
+				__( 'The report payload is empty or too large.', 'ps-security-headers' ),
+				array( 'status' => 413 )
+			);
+		}
+
+		$decoded = json_decode( $body, true );
+
+		if ( ! is_array( $decoded ) ) {
+			return new WP_Error(
+				'pssh_invalid_report',
+				__( 'The report body must contain valid JSON.', 'ps-security-headers' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$raw_reports = self::extract_reports( $decoded );
+
+		if ( empty( $raw_reports ) ) {
+			return new WP_Error(
+				'pssh_unsupported_report',
+				__( 'The report format is not a supported CSP violation report.', 'ps-security-headers' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$reports = array();
+
+		foreach ( $raw_reports as $raw_report ) {
+			$report = self::normalize_report( $raw_report );
+
+			if ( empty( $report['directive'] ) && empty( $report['document_origin'] ) ) {
+				continue;
+			}
+
+			$reports[] = $report;
+		}
+
+		if ( empty( $reports ) ) {
+			return new WP_Error(
+				'pssh_missing_report_data',
+				__( 'The report does not contain recognizable violation information.', 'ps-security-headers' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		if ( ! self::allow_request() ) {
+			return new WP_Error(
+				'pssh_report_rate_limited',
+				__( 'Too many reports were received. Try again later.', 'ps-security-headers' ),
+				array( 'status' => 429 )
+			);
+		}
+
+		self::store_reports( $reports );
+
+		foreach ( $reports as $report ) {
+			self::maybe_send_notification( $report );
+		}
+
+		return new WP_REST_Response(
+			array(
+				'received' => true,
+				'stored'   => count( $reports ),
+			),
+			202
+		);
+	}
+
+	/**
+	 * Extract supported reports from legacy and Reporting API payloads.
+	 *
+	 * The Reporting API may batch multiple reports in one request. Process a
+	 * bounded number so a single request cannot create unbounded work.
+	 *
+	 * @param array $decoded Decoded JSON.
+	 * @return array<int,array>
+	 */
+	private static function extract_reports( array $decoded ): array {
+		if ( isset( $decoded['csp-report'] ) && is_array( $decoded['csp-report'] ) ) {
+			return array( $decoded['csp-report'] );
+		}
+
+		if ( isset( $decoded['type'] ) && 'csp-violation' === $decoded['type'] && isset( $decoded['body'] ) && is_array( $decoded['body'] ) ) {
+			return array( $decoded['body'] );
+		}
+
+		$reports = array();
+
+		foreach ( $decoded as $item ) {
+			if ( ! is_array( $item ) || ! isset( $item['type'], $item['body'] ) || 'csp-violation' !== $item['type'] || ! is_array( $item['body'] ) ) {
+				continue;
+			}
+
+			$reports[] = $item['body'];
+
+			if ( count( $reports ) >= self::MAX_REPORTS_PER_REQUEST ) {
+				break;
+			}
+		}
+
+		return $reports;
+	}
+
+	/**
+	 * Normalize a report to a small, privacy-conscious record.
+	 *
+	 * Full URLs, query strings, fragments, IP addresses and raw JSON are not
+	 * retained. Origins and directive identifiers are sufficient for triage.
+	 *
+	 * @param array $raw Raw report data.
+	 * @return array<string,string>
+	 */
+	private static function normalize_report( array $raw ): array {
+		$document = self::first_value( $raw, array( 'document-uri', 'documentURL', 'documentUrl' ) );
+		$blocked  = self::first_value( $raw, array( 'blocked-uri', 'blockedURL', 'blockedUrl' ) );
+		$directive = self::first_value( $raw, array( 'effective-directive', 'effectiveDirective', 'violated-directive', 'violatedDirective' ) );
+		$disposition = self::first_value( $raw, array( 'disposition' ) );
+		$status = self::first_value( $raw, array( 'status-code', 'statusCode' ) );
+
+		$directive = strtolower( sanitize_key( $directive ) );
+		$disposition = in_array( $disposition, array( 'enforce', 'report' ), true ) ? $disposition : 'report';
+		$status_code = absint( $status );
+
+		return array(
+			'time'            => gmdate( 'Y-m-d H:i:s' ),
+			'document_origin' => self::origin_only( $document ),
+			'blocked_origin'  => self::origin_only( $blocked ),
+			'directive'       => substr( $directive, 0, 100 ),
+			'disposition'     => $disposition,
+			'status_code'     => (string) ( $status_code >= 100 && $status_code <= 599 ? $status_code : 0 ),
+		);
+	}
+
+	/**
+	 * Find the first present string value in a report.
+	 *
+	 * @param array  $data Source array.
+	 * @param array  $keys Candidate keys.
+	 * @return string
+	 */
+	private static function first_value( array $data, array $keys ): string {
+		foreach ( $keys as $key ) {
+			if ( isset( $data[ $key ] ) && is_scalar( $data[ $key ] ) ) {
+				return substr( sanitize_text_field( (string) $data[ $key ] ), 0, 2048 );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Reduce a URL to its origin, or retain a safe non-URL CSP source label.
+	 *
+	 * @param string $value URL or CSP source label.
+	 * @return string
+	 */
+	private static function origin_only( string $value ): string {
+		$value = trim( $value );
+
+		if ( '' === $value ) {
+			return '';
+		}
+
+		if ( in_array( $value, array( 'inline', 'eval', 'data', 'blob', 'filesystem', 'self' ), true ) ) {
+			return $value;
+		}
+
+		$parts = wp_parse_url( $value );
+
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] ) ) {
+			// Unknown values may contain paths or query strings. Do not retain them.
+			return '';
+		}
+
+		$scheme = strtolower( $parts['scheme'] );
+
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
+			return '';
+		}
+
+		$host = strtolower( $parts['host'] );
+
+		if ( preg_match( '/[^a-z0-9.\-:\[\]]/', $host ) ) {
+			return '';
+		}
+
+		$port = isset( $parts['port'] ) ? ':' . absint( $parts['port'] ) : '';
+
+		return $scheme . '://' . $host . $port;
+	}
+
+	/**
+	 * Apply per-client and site-wide transient rate limits.
+	 *
+	 * The client address is hashed with a site secret and is never stored in
+	 * the report record or as a transient value.
+	 *
+	 * @return bool
+	 */
+	private static function allow_request(): bool {
+		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$key     = '';
+		$count   = 0;
+
+		if ( filter_var( $address, FILTER_VALIDATE_IP ) ) {
+			$secret = wp_salt( 'nonce' );
+			$key    = 'pssh_csp_ip_' . substr( hash_hmac( 'sha256', $address, $secret ), 0, 32 );
+			$count  = (int) get_transient( $key );
+
+			if ( $count >= 30 ) {
+				return false;
+			}
+		}
+
+		// Check both limits before incrementing either counter. A client already
+		// over its own limit must not consume the site's shared request budget.
+		$global_count = (int) get_transient( 'pssh_csp_global_rate' );
+
+		if ( $global_count >= 300 ) {
+			return false;
+		}
+
+		if ( '' !== $key ) {
+			set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+		}
+
+		set_transient( 'pssh_csp_global_rate', $global_count + 1, MINUTE_IN_SECONDS );
+
+		return true;
+	}
+
+	/**
+	 * Store normalized reports in one option update with bounded retention.
+	 *
+	 * @param array<int,array<string,string>> $new_reports Normalized reports.
+	 * @return void
+	 */
+	private static function store_reports( array $new_reports ): void {
+		$stored = get_option( self::OPTION_NAME, array() );
+
+		if ( ! is_array( $stored ) ) {
+			$stored = array();
+		}
+
+		$stored = array_values( array_filter( $stored, 'is_array' ) );
+		$reports = array_slice( array_merge( $new_reports, $stored ), 0, self::MAX_REPORTS );
+
+		update_option( self::OPTION_NAME, $reports, false );
+	}
+
+	/**
+	 * Send at most one notification per hour when notifications are enabled.
+	 *
+	 * @param array $report Normalized report.
+	 * @return void
+	 */
+	private static function maybe_send_notification( array $report ): void {
+		$settings = Settings::get();
+
+		if ( empty( $settings['notifications_enabled'] ) || get_transient( 'pssh_notification_attempt' ) ) {
+			return;
+		}
+
+		$recipient = isset( $settings['notification_email'] ) ? sanitize_email( $settings['notification_email'] ) : '';
+
+		if ( ! is_email( $recipient ) ) {
+			return;
+		}
+
+		$subject = sprintf(
+			/* translators: %s: site name. */
+			__( '[%s] Content Security Policy report received', 'ps-security-headers' ),
+			sanitize_text_field( get_bloginfo( 'name' ) )
+		);
+
+		$message = implode(
+			"\n",
+			array(
+				__( 'A Content Security Policy violation report was received.', 'ps-security-headers' ),
+				'',
+				sprintf( __( 'Directive: %s', 'ps-security-headers' ), $report['directive'] ? $report['directive'] : __( 'Not supplied', 'ps-security-headers' ) ),
+				sprintf( __( 'Blocked origin: %s', 'ps-security-headers' ), $report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'ps-security-headers' ) ),
+				sprintf( __( 'Document origin: %s', 'ps-security-headers' ), $report['document_origin'] ? $report['document_origin'] : __( 'Not supplied', 'ps-security-headers' ) ),
+				sprintf( __( 'Disposition: %s', 'ps-security-headers' ), $report['disposition'] ),
+				'',
+				admin_url( 'options-general.php?page=ps-security-headers&tab=notifications' ),
+			)
+		);
+
+		// Set the throttle before calling wp_mail() so a mail transport failure
+		// cannot cause every incoming report to trigger another send attempt.
+		set_transient( 'pssh_notification_attempt', 1, HOUR_IN_SECONDS );
+
+		wp_mail( $recipient, $subject, $message );
+	}
+
+	/**
+	 * Return stored normalized reports.
+	 *
+	 * @return array<int,array<string,string>>
+	 */
+	public static function get_reports(): array {
+		$stored = get_option( self::OPTION_NAME, array() );
+
+		if ( ! is_array( $stored ) ) {
+			return array();
+		}
+
+		$reports = array();
+
+		foreach ( array_slice( $stored, 0, self::MAX_REPORTS ) as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			$disposition = isset( $item['disposition'] ) && is_string( $item['disposition'] ) ? $item['disposition'] : 'report';
+
+			if ( ! in_array( $disposition, array( 'enforce', 'report' ), true ) ) {
+				$disposition = 'report';
+			}
+
+			$reports[] = array(
+				'time'            => isset( $item['time'] ) && is_string( $item['time'] ) ? sanitize_text_field( $item['time'] ) : '',
+				'document_origin' => isset( $item['document_origin'] ) && is_string( $item['document_origin'] ) ? self::origin_only( $item['document_origin'] ) : '',
+				'blocked_origin'  => isset( $item['blocked_origin'] ) && is_string( $item['blocked_origin'] ) ? self::origin_only( $item['blocked_origin'] ) : '',
+				'directive'       => isset( $item['directive'] ) && is_string( $item['directive'] ) ? substr( sanitize_key( $item['directive'] ), 0, 100 ) : '',
+				'disposition'     => $disposition,
+				'status_code'     => isset( $item['status_code'] ) && is_scalar( $item['status_code'] ) ? (string) min( 599, max( 0, absint( $item['status_code'] ) ) ) : '0',
+			);
+		}
+
+		return $reports;
+	}
+
+	/**
+	 * Delete stored reports after an authorized admin action.
+	 *
+	 * @return void
+	 */
+	public static function clear_reports_action(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'ps-security-headers' ) );
+		}
+
+		check_admin_referer( 'pssh_clear_reports' );
+
+		delete_option( self::OPTION_NAME );
+
+		wp_safe_redirect( admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&reports-cleared=1' ) );
+
+		exit;
+	}
+
+	/**
+	 * Send a test notification to the configured recipient.
+	 *
+	 * @return void
+	 */
+	public static function send_test_email_action(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'ps-security-headers' ) );
+		}
+
+		check_admin_referer( 'pssh_send_test_email' );
+
+		$settings  = Settings::get();
+		
+		$recipient = isset( $settings['notification_email'] ) ? sanitize_email( $settings['notification_email'] ) : '';
+
+		$sent      = is_email( $recipient ) && wp_mail(
+			$recipient,
+			__( 'Playful Sparkle Security Headers: test notification', 'ps-security-headers' ),
+			__( 'Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers.', 'ps-security-headers' )
+		);
+
+		$flag = $sent ? 'test-sent' : 'test-failed';
+
+		wp_safe_redirect( admin_url( 'options-general.php?page=ps-security-headers&tab=notifications&' . $flag . '=1' ) );
+
+		exit;
+	}
+}

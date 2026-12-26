@@ -1,0 +1,56 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-quality:
+    name: PHP ${{ matrix.php }} syntax and validation
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.4']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Install project scripts
+        run: npm ci
+
+      - name: Run build validation and tests
+        run: npm run build
+
+      - name: Check plugin metadata and required files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f ps-security-headers.php
+          test -f readme.txt
+          test -f README.md
+          test -f LICENSE
+          test -f includes/class-pssh-settings.php
+          test -f includes/class-pssh-headers.php
+          test -f includes/class-pssh-reports.php
+          test -f includes/class-pssh-admin.php
+          grep -q '^ \* Requires at least: 6.6$' ps-security-headers.php
+          grep -q '^ \* Requires PHP: 7.4$' ps-security-headers.php
+          grep -q '^Contributors: playfulsparkle$' readme.txt

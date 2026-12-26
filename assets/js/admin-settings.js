@@ -1,0 +1,123 @@
+( function () {
+	'use strict';
+
+	/**
+	 * Keep simple Permissions-Policy feature checkboxes synchronized with the
+	 * editable policy field. Custom allowlists are never overwritten by a toggle.
+	 * All explanatory text is rendered and translated in PHP, not JavaScript.
+	 */
+	function initPermissionsPolicyControls() {
+		const policyField = document.getElementById( 'pssh-permissions-policy' );
+		const featureToggles = document.querySelectorAll( '[data-pssh-permission-feature]' );
+
+		if ( ! policyField || ! featureToggles.length ) {
+			return;
+		}
+
+		function parseDirectives() {
+			return policyField.value
+				.split( ',' )
+				.map( ( raw ) => {
+					const trimmed = raw.trim();
+					const match = trimmed.match( /^([a-z][a-z0-9-]*)\s*=\s*\((.*)\)$/i );
+
+					return {
+						raw: trimmed,
+						feature: match ? match[ 1 ].toLowerCase() : null,
+						allowlist: match ? match[ 2 ].trim() : null,
+					};
+				} )
+				.filter( ( directive ) => directive.raw !== '' );
+		}
+
+		function updateToggleStates() {
+			const directives = parseDirectives();
+
+			featureToggles.forEach( ( toggle ) => {
+				const feature = toggle.dataset.psshPermissionFeature;
+				const directive = directives.find( ( item ) => item.feature === feature );
+
+				if ( directive && directive.allowlist !== '' ) {
+					toggle.checked = false;
+					toggle.disabled = true;
+					return;
+				}
+
+				toggle.disabled = false;
+				toggle.checked = Boolean( directive );
+			} );
+		}
+
+		featureToggles.forEach( ( toggle ) => {
+			toggle.addEventListener( 'change', () => {
+				const feature = toggle.dataset.psshPermissionFeature;
+				const directives = parseDirectives().filter( ( item ) => item.feature !== feature );
+
+				// Preserve all other known, custom and unrecognized directives.
+				if ( toggle.checked ) {
+					directives.push( {
+						raw: feature + '=()',
+						feature,
+						allowlist: '',
+					} );
+				}
+
+				policyField.value = directives
+					.map( ( item ) => item.raw )
+					.filter( Boolean )
+					.join( ', ' );
+
+				updateToggleStates();
+			} );
+		} );
+
+		policyField.addEventListener( 'input', updateToggleStates );
+		updateToggleStates();
+	}
+
+	/**
+	 * Apply a CSP starter policy. Presets always switch to Report-Only so the
+	 * administrator can review violations before considering enforcement.
+	 */
+	function initCspPresets() {
+		const presetSelect = document.getElementById( 'pssh-csp-preset' );
+		const applyButton = document.getElementById( 'pssh-apply-csp-preset' );
+		const policyField = document.getElementById( 'pssh-csp-policy' );
+		const modeSelect = document.getElementById( 'pssh-csp-mode' );
+		const enforceConfirmation = document.getElementById( 'pssh-csp-enforce-confirm' );
+
+		if ( ! presetSelect || ! applyButton || ! policyField || ! modeSelect ) {
+			return;
+		}
+
+		const presets = {
+			safe: "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+			optimal: "default-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests",
+		};
+
+		applyButton.addEventListener( 'click', () => {
+			const selectedPreset = presetSelect.value;
+
+			if ( 'reset' === selectedPreset ) {
+				policyField.value = '';
+				modeSelect.value = 'off';
+			} else if ( Object.prototype.hasOwnProperty.call( presets, selectedPreset ) ) {
+				policyField.value = presets[ selectedPreset ];
+				modeSelect.value = 'report-only';
+			} else {
+				return;
+			}
+
+			if ( enforceConfirmation ) {
+				enforceConfirmation.checked = false;
+			}
+
+			policyField.focus();
+		} );
+	}
+
+	document.addEventListener( 'DOMContentLoaded', function () {
+		initPermissionsPolicyControls();
+		initCspPresets();
+	} );
+} )();
