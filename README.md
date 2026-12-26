@@ -2,8 +2,9 @@
 
 A free WordPress plugin for configuring HTTP security headers, HSTS and Content Security Policy through a familiar, native WordPress administration interface.
 
-**Developer:** [Playful Sparkle](https://playfulsparkle.com/)  
-**Plugin slug / text domain:** `ps-security-headers`  
+**Developer:** [Playful Sparkle](https://playfulsparkle.com/)
+**Plugin slug / text domain:** `ps-security-headers`
+**Source repository:** [github.com/playfulsparkle/ps-security-headers](https://github.com/playfulsparkle/ps-security-headers)
 **License:** GPL-2.0-or-later
 
 All features are free. The plugin has no paid tier, activation key, license server, advertising, telemetry or mandatory external service.
@@ -31,7 +32,7 @@ The plugin does not require Node.js, npm, Composer, JavaScript frameworks or ext
 
 ## Installation
 
-1. Download the latest `ps-security-headers.zip` from the project's GitHub Release or obtain it from the WordPress Plugin Directory when published.
+1. Download `ps-security-headers.zip` from the [GitHub Releases](https://github.com/playfulsparkle/ps-security-headers/releases) page or obtain it from the WordPress Plugin Directory when published.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
 3. Select the ZIP, install it and activate **Playful Sparkle Security Headers**.
 4. Open **Settings → Playful Sparkle Security Headers**.
@@ -158,7 +159,7 @@ composer phpcs
 npm run zip
 ```
 
-The packaging script creates `dist/ps-security-headers.zip`, verifies the archive and writes a SHA-256 checksum. It includes runtime PHP, administration assets, `readme.txt`, the license and any bundled PO/MO translations. It excludes development dependencies and test tooling.
+The packaging script uses the `adm-zip` Node.js library. It stages the runtime PHP files, administration assets, `readme.txt`, the license and bundled PO/MO translations, then creates `dist/ps-security-headers.zip` with the `ps-security-headers/` plugin folder at the archive root. It verifies the required archive entries, enforces the 10 MB limit and writes a SHA-256 checksum. Development dependencies and test tooling are excluded from the installation ZIP.
 
 ## Support
 

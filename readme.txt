@@ -90,6 +90,10 @@ During deactivation, the plugin attempts to remove its managed .htaccess block. 
 
 No. All features included in Playful Sparkle Security Headers are free. The plugin has no paid tier, activation key, license server, advertising, tracking or external monitoring subscription.
 
+== Source Code ==
+
+The complete development source, including the PHP files, tests, Composer and npm manifests, packaging script and GitHub Actions workflows, is maintained at https://github.com/playfulsparkle/ps-security-headers. Download installation packages from the project releases at https://github.com/playfulsparkle/ps-security-headers/releases.
+
 == Changelog ==
 
 = 1.0.0 =
