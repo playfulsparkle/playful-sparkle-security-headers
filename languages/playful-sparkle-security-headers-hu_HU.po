@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Playful Sparkle Security Headers 1.0.0\n"
+"Project-Id-Version: Playful Sparkle Security Headers 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-security-headers\n"
 "POT-Creation-Date: 2026-12-26 16:41+0100\n"
 "PO-Revision-Date: 2026-12-26 16:49+0100\n"

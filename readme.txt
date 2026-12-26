@@ -4,7 +4,7 @@ Tags: security, http headers, content security policy, hsts, hardening
 Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ For plugin support, bug reports, or security concerns, contact Playful Sparkle a
 Please report exploitable security issues privately rather than posting them in a public forum.
 
 == Changelog ==
+
+= 1.0.1 =
+* Code cleanup
+* Fix WordPress naming conventions.
 
 = 1.0.0 =
 * Initial release.
