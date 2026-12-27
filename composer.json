@@ -4,19 +4,12 @@
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-		"phpunit/phpunit": "^9.6 || ^10.5",
-		"wp-coding-standards/wpcs": "^3.0"
+		"phpunit/phpunit": "^9.6 || ^10.5"
 	},
 	"config": {
-		"allow-plugins": {
-			"dealerdirect/phpcodesniffer-composer-installer": true
-		},
 		"sort-packages": true
 	},
 	"scripts": {
-		"phpcs": "phpcs .",
-		"phpcbf": "phpcbf .",
 		"test": "phpunit"
 	}
 }

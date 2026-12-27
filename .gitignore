@@ -9,4 +9,7 @@ desktop.ini
 /node_modules/
 /coverage/
 /dist/
+/.eslintcache
 /.phpunit.cache/
+/.idea/
+/.vscode/

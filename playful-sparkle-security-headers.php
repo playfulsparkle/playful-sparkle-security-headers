@@ -7,6 +7,7 @@
  * Requires PHP: 7.4
  * Author: Playful Sparkle
  * Author URI: https://playfulsparkle.com/
+ * Plugin URI: https://github.com/playfulsparkle/playful-sparkle-security-headers
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain: playful-sparkle-security-headers
