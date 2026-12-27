@@ -64,6 +64,12 @@ if ( ! function_exists( 'wp_unslash' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_parse_url' ) ) {
+	function wp_parse_url( $url ) {
+		return parse_url( (string) $url );
+	}
+}
+
 $GLOBALS['security_headers_test_options'] = array(
 	'admin_email' => 'admin@example.test',
 );

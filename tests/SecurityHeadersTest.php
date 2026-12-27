@@ -46,6 +46,24 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '', $stored['permissions_policy'] );
 	}
 
+	public function test_removes_duplicate_csp_source_tokens(): void {
+		$policy = "default-src 'self' https://cdn.example https://cdn.example; script-src 'self' 'self'";
+
+		$this->assertSame(
+			"default-src 'self' https://cdn.example; script-src 'self'",
+			Settings::sanitize_csp_policy( $policy )
+		);
+	}
+
+	public function test_removes_duplicate_permissions_policy_tokens(): void {
+		$policy = 'camera=("https://camera.example" "https://camera.example"), microphone=(*)';
+
+		$this->assertSame(
+			'camera=("https://camera.example"), microphone=(*)',
+			Settings::sanitize_permissions_policy( $policy )
+		);
+	}
+
 	public function test_managed_apache_block_preserves_and_replaces_host_rules(): void {
 		$block = Server_Delivery::build_htaccess_block(
 			array( 'X-Content-Type-Options' => 'nosniff' )

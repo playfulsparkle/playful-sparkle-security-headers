@@ -417,12 +417,21 @@ final class Server_Delivery {
 	public static function is_header_managed( string $name ): bool {
 		$state = get_option( self::STATE_OPTION, array() );
 
-		return is_array( $state )
+		if ( is_array( $state )
 			&& ! empty( $state['active'] )
 			&& isset( $state['managed_headers'] )
 			&& is_array( $state['managed_headers'] )
 			&& in_array( $name, $state['managed_headers'], true )
-			&& self::is_managed_block_current( $state );
+			&& self::is_managed_block_current( $state )
+		) {
+			$settings_hash = hash( 'sha256', wp_json_encode( self::get_server_managed_headers() ) );
+
+			return isset( $state['settings_hash'] )
+				&& is_string( $state['settings_hash'] )
+				&& hash_equals( $state['settings_hash'], $settings_hash );
+		}
+
+		return false;
 	}
 
 	/**
@@ -881,8 +890,15 @@ final class Server_Delivery {
 
 		if ( is_wp_error( $result ) ) {
 			$state['last_error'] = $result->get_error_message();
+			$state['cleanup_pending'] = true;
 
-			update_option( self::STATE_OPTION, $state, false );
+			$cleanup = self::remove();
+
+			if ( is_wp_error( $cleanup ) ) {
+				$state['cleanup_pending'] = true;
+				$state['last_error'] = $result->get_error_message() . ' ' . $cleanup->get_error_message();
+				update_option( self::STATE_OPTION, $state, false );
+			}
 
 			set_transient( 'playful_sparkle_security_headers_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
 

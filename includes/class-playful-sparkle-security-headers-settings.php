@@ -435,6 +435,8 @@ final class Settings {
 
 			if ( '' !== $allowlist ) {
 				$tokens = preg_split( '/\s+/', $allowlist );
+				$normalized_tokens = array();
+				$seen_tokens = array();
 
 				foreach ( $tokens as $token ) {
 					$is_keyword = in_array( $token, array( '*', 'self' ), true );
@@ -443,7 +445,16 @@ final class Settings {
 					if ( ! $is_keyword && ! $is_origin ) {
 						return '';
 					}
+
+					if ( isset( $seen_tokens[ $token ] ) ) {
+						continue;
+					}
+
+					$seen_tokens[ $token ] = true;
+					$normalized_tokens[] = $token;
 				}
+
+				$allowlist = implode( ' ', $normalized_tokens );
 			}
 
 			$seen[ $feature ] = true;
@@ -570,7 +581,19 @@ final class Settings {
 			}
 
 			$seen[ $name ] = true;
-			$directives[] = implode( ' ', $tokens );
+			$normalized_tokens = array( $tokens[0] );
+			$seen_tokens = array();
+
+			foreach ( array_slice( $tokens, 1 ) as $token ) {
+				if ( isset( $seen_tokens[ $token ] ) ) {
+					continue;
+				}
+
+				$seen_tokens[ $token ] = true;
+				$normalized_tokens[] = $token;
+			}
+
+			$directives[] = implode( ' ', $normalized_tokens );
 		}
 
 		return implode( '; ', $directives );
