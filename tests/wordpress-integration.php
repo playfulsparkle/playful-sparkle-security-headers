@@ -35,11 +35,11 @@ $assert(
 	'The reports service is loaded.'
 );
 $assert(
-	false !== has_action( 'plugins_loaded', '\PlayfulSparkle\SecurityHeaders\init' ),
+	false !== has_action( 'plugins_loaded', 'PlayfulSparkle\SecurityHeaders\init' ),
 	'The plugins_loaded bootstrap is registered.'
 );
 $assert(
-	false !== has_action( 'init', '\PlayfulSparkle\SecurityHeaders\maybe_load_bundled_translations' ),
+	false !== has_action( 'init', 'PlayfulSparkle\SecurityHeaders\maybe_load_bundled_translations' ),
 	'The bundled translation fallback is registered.'
 );
 $assert(
