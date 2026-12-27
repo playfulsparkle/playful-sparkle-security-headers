@@ -5,6 +5,7 @@
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpunit/phpunit": "^9.6 || ^10.5",
 		"wp-coding-standards/wpcs": "^3.0"
 	},
 	"config": {
@@ -15,6 +16,7 @@
 	},
 	"scripts": {
 		"phpcs": "phpcs .",
-		"phpcbf": "phpcbf ."
+		"phpcbf": "phpcbf .",
+		"test": "phpunit"
 	}
 }

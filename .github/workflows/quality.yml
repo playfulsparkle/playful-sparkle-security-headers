@@ -1,23 +1,62 @@
-name: Quality checks
+name: Quality
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  php-quality:
-    name: PHP ${{ matrix.php }} syntax and validation
+  php-unit:
+    name: PHPUnit on PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.4']
+        php:
+          - '7.4'
+          - '8.4'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Resolve PHP test dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Validate Composer configuration
+        run: composer validate --strict
+
+      - name: Run PHP lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+  assets:
+    name: JavaScript, CSS, build, and package
+    runs-on: ubuntu-latest
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -26,33 +65,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.19.0'
+          cache: npm
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
+          php-version: '8.4'
           coverage: none
+          tools: composer:v2
 
-      - name: Install project scripts
+      - name: Install Node dependencies
         run: npm ci
 
-      - name: Run build validation and tests
-        run: npm run build
+      - name: Resolve PHP test dependencies
+        run: composer update --no-interaction --prefer-dist
 
-      - name: Check plugin metadata and required files
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f playful-sparkle-security-headers.php
-          test -f readme.txt
-          test -f README.md
-          test -f languages/playful-sparkle-security-headers.pot
-          test -f LICENSE
-          test -f includes/class-playful-sparkle-security-headers-settings.php
-          test -f includes/class-playful-sparkle-security-headers-headers.php
-          test -f includes/class-playful-sparkle-security-headers-reports.php
-          test -f includes/class-playful-sparkle-security-headers-admin.php
-          grep -q '^ \* Requires at least: 6.6$' playful-sparkle-security-headers.php
-          grep -q '^ \* Requires PHP: 7.4$' playful-sparkle-security-headers.php
-          grep -q '^ \* Domain Path: /languages$' playful-sparkle-security-headers.php
-          grep -q '^Contributors: playfulsparkle$' readme.txt
+      - name: Run complete local build
+        run: npm run build

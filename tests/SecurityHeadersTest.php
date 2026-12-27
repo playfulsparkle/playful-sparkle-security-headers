@@ -1,0 +1,76 @@
+<?php
+
+use PHPUnit\Framework\TestCase;
+use PlayfulSparkle\SecurityHeaders\Server_Delivery;
+use PlayfulSparkle\SecurityHeaders\Settings;
+
+final class SecurityHeadersTest extends TestCase {
+	public function test_detects_supported_server_families(): void {
+		$this->assertSame( 'apache', Server_Delivery::detect_server( 'Apache/2.4.62' ) );
+		$this->assertSame( 'litespeed', Server_Delivery::detect_server( 'LiteSpeed' ) );
+		$this->assertSame( 'nginx', Server_Delivery::detect_server( 'nginx/1.26.0' ) );
+		$this->assertSame( 'iis', Server_Delivery::detect_server( 'Microsoft-IIS/10.0' ) );
+		$this->assertSame( 'unknown', Server_Delivery::detect_server( '' ) );
+	}
+
+	public function test_builds_only_static_safe_headers(): void {
+		$settings = Settings::defaults();
+		$settings['enable_hsts'] = true;
+		$settings['hsts_max_age'] = 31536000;
+		$settings['hsts_include_subdomains'] = true;
+		$settings['hsts_preload'] = true;
+		$settings['enable_permissions_policy'] = true;
+		$settings['permissions_policy'] = 'camera=(), microphone=()';
+
+		$headers = Server_Delivery::get_server_managed_headers( $settings );
+
+		$this->assertSame( 'nosniff', $headers['X-Content-Type-Options'] );
+		$this->assertSame( 'camera=(), microphone=()', $headers['Permissions-Policy'] );
+		$this->assertSame( 'max-age=31536000; includeSubDomains; preload', $headers['Strict-Transport-Security'] );
+		$this->assertArrayNotHasKey( 'Content-Security-Policy', $headers );
+	}
+
+	public function test_rejects_invalid_stored_security_values(): void {
+		$GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] = array(
+			'hsts_max_age'       => '-1',
+			'x_frame_options'    => 'ALLOW-FROM https://attacker.example',
+			'csp_policy'         => "default-src 'self'\r\nX-Test: injected",
+			'permissions_policy' => "camera=()\r\nX-Test: injected",
+		);
+
+		$stored = Settings::get();
+
+		$this->assertSame( 300, $stored['hsts_max_age'] );
+		$this->assertSame( 'SAMEORIGIN', $stored['x_frame_options'] );
+		$this->assertSame( '', $stored['csp_policy'] );
+		$this->assertSame( '', $stored['permissions_policy'] );
+	}
+
+	public function test_managed_apache_block_preserves_and_replaces_host_rules(): void {
+		$block = Server_Delivery::build_htaccess_block(
+			array( 'X-Content-Type-Options' => 'nosniff' )
+		);
+		$original = "Options -Indexes\n# Host-owned rule\n";
+		$updated = Server_Delivery::replace_managed_block( $original, $block );
+		$stripped = Server_Delivery::strip_managed_block( $updated );
+
+		$this->assertStringContainsString( '# BEGIN PLAYFUL_SPARKLE_SECURITY_HEADERS', $updated );
+		$this->assertStringContainsString( 'Header always set X-Content-Type-Options "nosniff"', $updated );
+		$this->assertStringContainsString( 'Options -Indexes', $updated );
+		$this->assertTrue( $stripped['ok'] );
+		$this->assertSame( $original, $stripped['contents'] );
+	}
+
+	public function test_migrates_legacy_settings_without_overwriting_current_settings(): void {
+		unset( $GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] );
+		$GLOBALS['security_headers_test_options']['pssh_settings'] = array(
+			'csp_mode'   => 'report-only',
+			'csp_policy' => "default-src 'self'",
+		);
+
+		Settings::migrate_legacy_options();
+
+		$this->assertSame( 'report-only', get_option( Settings::OPTION_NAME )['csp_mode'] );
+		$this->assertNull( get_option( 'pssh_settings', null ) );
+	}
+}

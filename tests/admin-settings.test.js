@@ -41,7 +41,10 @@ const elements = {
 
 const features = [ 'camera', 'microphone', 'geolocation', 'fullscreen' ];
 const toggles = features.map(
-	( feature ) => new FakeElement( { playfulSparkleSecurityHeadersPermissionFeature: feature } )
+	( feature ) =>
+		new FakeElement( {
+			playfulSparkleSecurityHeadersPermissionFeature: feature,
+		} )
 );
 
 const document = {
@@ -55,33 +58,71 @@ const document = {
 		return elements[ id ] || null;
 	},
 	querySelectorAll( selector ) {
-		return '[data-playful-sparkle-security-headers-permission-feature]' === selector ? toggles : [];
+		return '[data-playful-sparkle-security-headers-permission-feature]' ===
+			selector
+			? toggles
+			: [];
 	},
 };
 
-const sourcePath = path.join( __dirname, '..', 'assets', 'js', 'admin-settings.js' );
+const sourcePath = path.join(
+	__dirname,
+	'..',
+	'assets',
+	'js',
+	'admin-settings.js'
+);
 const source = fs.readFileSync( sourcePath, 'utf8' );
 
 vm.runInNewContext( source, { document } );
 
-assert.equal( typeof document.readyCallback, 'function', 'registers DOMContentLoaded initialization' );
-assert.equal( source.includes( 'textContent' ), false, 'does not contain hard-coded dynamic status text' );
-assert.equal( source.includes( 'innerHTML' ), false, 'does not inject HTML into the admin interface' );
+assert.equal(
+	typeof document.readyCallback,
+	'function',
+	'registers DOMContentLoaded initialization'
+);
+assert.equal(
+	source.includes( 'textContent' ),
+	false,
+	'does not contain hard-coded dynamic status text'
+);
+assert.equal(
+	source.includes( 'innerHTML' ),
+	false,
+	'does not inject HTML into the admin interface'
+);
 
-elements[ 'playful-sparkle-security-headers-permissions-policy' ].value = 'camera=(), microphone=(), geolocation=(), custom-feature=(self)';
+elements[ 'playful-sparkle-security-headers-permissions-policy' ].value =
+	'camera=(), microphone=(), geolocation=(), custom-feature=(self)';
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'safe';
 elements[ 'playful-sparkle-security-headers-csp-mode' ].value = 'enforce';
-elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked = true;
+elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked =
+	true;
 
 document.readyCallback();
 
-const toggle = ( feature ) => toggles.find(
-	( item ) => item.dataset.playfulSparkleSecurityHeadersPermissionFeature === feature
-);
+const toggle = ( feature ) =>
+	toggles.find(
+		( item ) =>
+			item.dataset.playfulSparkleSecurityHeadersPermissionFeature ===
+			feature
+	);
 
-assert.equal( toggle( 'camera' ).checked, true, 'empty allowlist initializes as blocked' );
-assert.equal( toggle( 'microphone' ).checked, true, 'second empty allowlist initializes as blocked' );
-assert.equal( toggle( 'fullscreen' ).checked, false, 'missing directive initializes unchecked' );
+assert.equal(
+	toggle( 'camera' ).checked,
+	true,
+	'empty allowlist initializes as blocked'
+);
+assert.equal(
+	toggle( 'microphone' ).checked,
+	true,
+	'second empty allowlist initializes as blocked'
+);
+assert.equal(
+	toggle( 'fullscreen' ).checked,
+	false,
+	'missing directive initializes unchecked'
+);
 
 // Removing a feature preserves all other known and custom directives.
 toggle( 'camera' ).checked = false;
@@ -104,43 +145,88 @@ assert.match(
 );
 
 // Custom allowlists disable the simple full-block checkbox without overwriting the text.
-elements[ 'playful-sparkle-security-headers-permissions-policy' ].value = 'geolocation=(self)';
-elements[ 'playful-sparkle-security-headers-permissions-policy' ].trigger( 'input' );
+elements[ 'playful-sparkle-security-headers-permissions-policy' ].value =
+	'geolocation=(self)';
+elements[ 'playful-sparkle-security-headers-permissions-policy' ].trigger(
+	'input'
+);
 
-assert.equal( toggle( 'geolocation' ).disabled, true, 'custom allowlists disable the simple full-block checkbox' );
-assert.equal( elements[ 'playful-sparkle-security-headers-permissions-policy' ].value, 'geolocation=(self)', 'custom allowlists remain unchanged' );
+assert.equal(
+	toggle( 'geolocation' ).disabled,
+	true,
+	'custom allowlists disable the simple full-block checkbox'
+);
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-permissions-policy' ].value,
+	'geolocation=(self)',
+	'custom allowlists remain unchanged'
+);
 
 // Applying a preset fills the policy, switches to Report-Only and focuses the policy field.
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'safe';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger( 'click' );
+elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
+	'click'
+);
 
 assert.match(
 	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
 	/default-src 'self'.*object-src 'none'/,
 	'safe CSP preset is applied'
 );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-mode' ].value, 'report-only', 'presets always switch CSP to Report-Only' );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked, false, 'preset clears enforcement confirmation' );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-policy' ].focused, true, 'preset moves focus to the changed policy field' );
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-mode' ].value,
+	'report-only',
+	'presets always switch CSP to Report-Only'
+);
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked,
+	false,
+	'preset clears enforcement confirmation'
+);
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-policy' ].focused,
+	true,
+	'preset moves focus to the changed policy field'
+);
 
 // The balanced preset is available and includes its documented HTTPS upgrade.
 elements[ 'playful-sparkle-security-headers-csp-policy' ].focused = false;
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'optimal';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger( 'click' );
+elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
+	'click'
+);
 
 assert.match(
 	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
 	/upgrade-insecure-requests/,
 	'balanced CSP preset includes its HTTPS upgrade directive'
 );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-mode' ].value, 'report-only', 'balanced preset remains Report-Only' );
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-mode' ].value,
+	'report-only',
+	'balanced preset remains Report-Only'
+);
 
 // Reset clears the text and turns CSP off.
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'reset';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger( 'click' );
+elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
+	'click'
+);
 
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-policy' ].value, '', 'reset clears the policy field' );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-mode' ].value, 'off', 'reset disables CSP' );
-assert.equal( elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked, false, 'reset clears enforcement confirmation' );
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
+	'',
+	'reset clears the policy field'
+);
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-mode' ].value,
+	'off',
+	'reset disables CSP'
+);
+assert.equal(
+	elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked,
+	false,
+	'reset clears enforcement confirmation'
+);
 
 process.stdout.write( 'All 18 admin settings JavaScript assertions passed.\n' );

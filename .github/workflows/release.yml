@@ -1,4 +1,4 @@
-name: Build plugin release
+name: Plugin release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: Existing version tag to build (for example v1.0.0)
+        description: Existing version tag to build, for example v1.0.1
         required: true
         type: string
 
@@ -15,10 +15,12 @@ permissions:
   contents: write
 
 jobs:
-  validate-and-package:
+  validate-and-release:
+    name: Validate and create draft release
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+
     steps:
       - name: Check out release source
         uses: actions/checkout@v4
@@ -30,43 +32,58 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.19.0'
+          cache: npm
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           coverage: none
+          tools: composer:v2
 
-      - name: Install project scripts
+      - name: Install Node dependencies
         run: npm ci
 
-      - name: Run build validation and tests
-        run: npm run build
+      - name: Resolve PHP test dependencies
+        run: composer update --no-interaction --prefer-dist
 
-      - name: Validate release tag and plugin version
+      - name: Validate Composer configuration
+        run: composer validate --strict
+
+      - name: Validate release metadata
         shell: bash
         run: |
           set -euo pipefail
-          tag="${RELEASE_TAG#v}"
-          version="$(sed -n 's/^ \* Version: //p' playful-sparkle-security-headers.php | head -n1)"
-          stable="$(sed -n 's/^Stable tag: //p' readme.txt | head -n1)"
-          tested="$(sed -n 's/^Tested up to: //p' readme.txt | head -n1)"
+
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          [[ "$tested" =~ ^[0-9]+\.[0-9]+$ ]] || { echo "Set Tested up to only after testing the plugin on that WordPress release." >&2; exit 1; }
-          test -n "$tag"
-          test "$tag" = "$version"
-          test "$tag" = "$stable"
+          tag="${RELEASE_TAG#v}"
 
-      - name: Create and verify installation ZIP
-        run: npm run zip
+          TAG="$tag" node -e '
+            const fs = require("node:fs");
+            const tag = process.env.TAG;
+            const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const pluginHeader = fs.readFileSync("playful-sparkle-security-headers.php", "utf8");
+            const readme = fs.readFileSync("readme.txt", "utf8");
+            const version = pluginHeader.match(/^\s*\*\s*Version:\s*(\S+)\s*$/m)?.[1];
+            const stable = readme.match(/^Stable tag:\s*(\S+)\s*$/m)?.[1];
 
-      - name: Create draft GitHub Release
+            if (tag !== packageJson.version || tag !== version || tag !== stable) {
+              throw new Error(
+                `Release tag ${tag} does not match package.json, plugin header, and readme versions`
+              );
+            }
+          '
+
+      - name: Run complete build and package
+        run: npm run build
+
+      - name: Create draft GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${RELEASE_TAG}" \
+          gh release create "$RELEASE_TAG" \
             dist/playful-sparkle-security-headers.zip \
             dist/playful-sparkle-security-headers.zip.sha256 \
             --draft \
-            --title "Playful Sparkle Security Headers ${RELEASE_TAG}" \
-            --notes "Draft release. Review the installation package and test it on a clean WordPress installation before publishing."
+            --title "Playful Sparkle Security Headers $RELEASE_TAG" \
+            --notes "Draft release. Review the package and validate security header delivery on a clean WordPress staging site before publishing."

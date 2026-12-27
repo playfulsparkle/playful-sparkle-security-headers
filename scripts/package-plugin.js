@@ -17,14 +17,14 @@ const maxSizeBytes = 10 * 1024 * 1024;
 
 const requiredFiles = [
 	`${ pluginSlug }.php`,
+	'uninstall.php',
 	'includes/class-playful-sparkle-security-headers-settings.php',
 	'includes/class-playful-sparkle-security-headers-headers.php',
 	'includes/class-playful-sparkle-security-headers-server-delivery.php',
 	'includes/class-playful-sparkle-security-headers-reports.php',
 	'includes/class-playful-sparkle-security-headers-admin.php',
-	'uninstall.php',
-	'assets/js/admin-settings.js',
 	'assets/css/admin.css',
+	'assets/js/admin-settings.js',
 	'readme.txt',
 	'LICENSE',
 ];
@@ -35,7 +35,7 @@ function fail( message ) {
 
 function validateMetadata() {
 	const pluginHeader = fs.readFileSync(
-		path.join( root, 'playful-sparkle-security-headers.php' ),
+		path.join( root, `${ pluginSlug }.php` ),
 		'utf8'
 	);
 	const readme = fs.readFileSync( path.join( root, 'readme.txt' ), 'utf8' );
@@ -96,6 +96,23 @@ function copyPluginFiles() {
 		fs.copyFileSync( source, destination );
 	}
 
+	for ( const relativeDirectory of [ 'includes', 'assets' ] ) {
+		const source = path.join( root, relativeDirectory );
+		if (
+			! fs.existsSync( source ) ||
+			! fs.statSync( source ).isDirectory()
+		) {
+			fail(
+				`Required installation directory is missing: ${ relativeDirectory }`
+			);
+		}
+
+		copyDirectory(
+			source,
+			path.join( pluginDirectory, relativeDirectory )
+		);
+	}
+
 	const languagesDirectory = path.join( root, 'languages' );
 	if ( fs.existsSync( languagesDirectory ) ) {
 		const languageFiles = fs
@@ -115,6 +132,21 @@ function copyPluginFiles() {
 					path.join( destinationDirectory, file )
 				);
 			}
+		}
+	}
+}
+
+function copyDirectory( source, destination ) {
+	fs.mkdirSync( destination, { recursive: true } );
+
+	for ( const entry of fs.readdirSync( source, { withFileTypes: true } ) ) {
+		const sourcePath = path.join( source, entry.name );
+		const destinationPath = path.join( destination, entry.name );
+
+		if ( entry.isDirectory() ) {
+			copyDirectory( sourcePath, destinationPath );
+		} else if ( entry.isFile() ) {
+			fs.copyFileSync( sourcePath, destinationPath );
 		}
 	}
 }

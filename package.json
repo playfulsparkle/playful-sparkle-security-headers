@@ -1,20 +1,17 @@
 {
 	"name": "playful-sparkle-security-headers",
 	"version": "1.0.1",
-	"description": "Free WordPress security headers, HSTS and Content Security Policy manager.",
+	"description": "Development tooling for Playful Sparkle Security Headers.",
 	"license": "GPL-2.0-or-later",
 	"private": true,
 	"scripts": {
-		"lint:php": "node scripts/lint-php.js",
-		"test:php": "php tests/smoke-validation.php",
-		"test": "npm run test:php && npm run test:js",
-		"build": "npm run lint:php && npm run lint:js && npm test && node scripts/build.js",
-		"zip": "node scripts/package-plugin.js",
-		"make-pot": "wp i18n make-pot . languages/playful-sparkle-security-headers.pot --exclude=node_modules,vendor,dist,.git",
+		"lint": "wp-scripts lint-js \"assets/js/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.js\" && wp-scripts lint-style \"assets/css/**/*.css\" && node scripts/lint-php.js",
+		"format": "wp-scripts format \"assets/js/**/*.js\" \"assets/css/**/*.css\" \"scripts/**/*.js\" \"tests/**/*.js\" package.json README.md",
+		"test": "node tests/admin-settings.test.js && composer test",
+		"build": "composer validate --strict && npm run lint && npm test && npm run zip",
+		"make-pot": "wp i18n make-pot . languages/playful-sparkle-security-headers.pot --exclude=node_modules,vendor,dist,.git,tests",
 		"make-mo": "wp i18n make-mo languages",
-		"lint:js": "node --check assets/js/admin-settings.js && node --check tests/admin-settings.test.js && node --check scripts/build.js && node --check scripts/lint-php.js && node --check scripts/package-plugin.js",
-		"test:js": "node tests/admin-settings.test.js",
-		"format": "wp-scripts format \"scripts/**/*.js\" package.json README.md"
+		"zip": "node scripts/package-plugin.js"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^35.0.0",
@@ -23,5 +20,13 @@
 	"engines": {
 		"node": ">=20.0.0",
 		"npm": ">=10.0.0"
+	},
+	"homepage": "https://github.com/playfulsparkle/playful-sparkle-security-headers",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/playfulsparkle/playful-sparkle-security-headers"
+	},
+	"bugs": {
+		"url": "https://github.com/playfulsparkle/playful-sparkle-security-headers/issues"
 	}
 }
