@@ -3,7 +3,7 @@
 Configure WordPress security headers, HSTS, and Content Security Policy from a native settings screen.
 
 **Requirements:** WordPress 6.6 or later · PHP 7.4 or later
-**Version:** 1.0.1
+**Version:** 1.0.2
 **License:** GPL-2.0-or-later
 
 ## Features
