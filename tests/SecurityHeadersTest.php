@@ -82,6 +82,9 @@ final class SecurityHeadersTest extends TestCase {
 
 	public function test_csp_delivery_comparison_ignores_appended_reporting_directives(): void {
 		$method = new \ReflectionMethod( Admin::class, 'normalize_csp_comparison_value' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
 		$configured = "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'";
 		$detected = "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; report-to playful-sparkle-security-headers-csp; report-uri http://127.0.0.1/wp-json/playful-sparkle-security-headers/v1/csp-report";
 
@@ -113,9 +116,13 @@ final class SecurityHeadersTest extends TestCase {
 
 		$method = new \ReflectionMethod( Server_Delivery::class, 'is_managed_block_current' );
 		$property = new \ReflectionProperty( Server_Delivery::class, 'managed_block_current' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+			$property->setAccessible( true );
+		}
 
-		$property->setValue( null, null );
 		$state = $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ];
+		$property->setValue( null, null );
 		$this->assertTrue( $method->invoke( null, $state ) );
 
 		$state = $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ];
