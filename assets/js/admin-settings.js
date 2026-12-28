@@ -2,7 +2,7 @@
 	'use strict';
 
 	/**
-	 * Keep simple Permissions-Policy feature checkboxes synchronized with the
+	 * Keep simple Permissions-Policy feature buttons synchronized with the
 	 * editable policy field. Custom allowlists are never overwritten by a toggle.
 	 * All explanatory text is rendered and translated in PHP, not JavaScript.
 	 */
@@ -46,29 +46,58 @@
 				const directive = directives.find(
 					( item ) => item.feature === feature
 				);
+				const label = toggle.dataset.label || feature;
 
 				if ( directive && directive.allowlist !== '' ) {
 					toggle.checked = false;
 					toggle.disabled = true;
+					toggle.setAttribute( 'aria-pressed', 'false' );
+					toggle.setAttribute(
+						'aria-label',
+						toggle.dataset.customLabel || label
+					);
+					toggle.className = toggle.className.replace(
+						/ active/g,
+						''
+					);
 					return;
 				}
 
 				toggle.disabled = false;
 				toggle.checked = Boolean( directive );
+				toggle.setAttribute(
+					'aria-pressed',
+					toggle.checked ? 'true' : 'false'
+				);
+				toggle.setAttribute(
+					'aria-label',
+					toggle.checked
+						? toggle.dataset.blockedLabel || label
+						: label
+				);
+				toggle.className = toggle.checked
+					? toggle.className.replace( / active/g, '' ) + ' active'
+					: toggle.className.replace( / active/g, '' );
 			} );
 		}
 
 		featureToggles.forEach( ( toggle ) => {
-			toggle.addEventListener( 'change', () => {
+			toggle.addEventListener( 'click', () => {
+				if ( toggle.disabled ) {
+					return;
+				}
+
 				const feature =
 					toggle.dataset
 						.playfulSparkleSecurityHeadersPermissionFeature;
 				const directives = parseDirectives().filter(
 					( item ) => item.feature !== feature
 				);
+				const isBlocked =
+					toggle.getAttribute( 'aria-pressed' ) === 'true';
 
 				// Preserve all other known, custom and unrecognized directives.
-				if ( toggle.checked ) {
+				if ( ! isBlocked ) {
 					directives.push( {
 						raw: feature + '=()',
 						feature,

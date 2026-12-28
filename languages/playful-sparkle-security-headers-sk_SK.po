@@ -9,7 +9,7 @@ msgstr ""
 "Language: sk_SK\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T09:00:01+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:35:17+00:00\n"
 "Project-Id-Version: Playful Sparkle Security Headers 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-security-headers\n"
 "X-Domain: playful-sparkle-security-headers\n"
@@ -22,1704 +22,1174 @@ msgstr ""
 #: includes/class-playful-sparkle-security-headers-admin.php:119
 #: includes/class-playful-sparkle-security-headers-admin.php:150
 msgid "Playful Sparkle Security Headers"
-msgstr ""
-"Playful Sparkle Security Headers"
+msgstr "Playful Sparkle Security Headers"
 
 #. Plugin URI of the plugin
 #: playful-sparkle-security-headers.php:10
 msgid "https://github.com/playfulsparkle/playful-sparkle-security-headers"
-msgstr ""
-"https://github.com/playfulsparkle/playful-sparkle-security-headers"
+msgstr "https://github.com/playfulsparkle/playful-sparkle-security-headers"
 
 #. Description of the plugin
 #: playful-sparkle-security-headers.php:4
 msgid "Manage modern HTTP security headers, HSTS and Content Security Policy with cautious defaults."
-msgstr ""
-"Spravujte moderné bezpečnostné hlavičky HTTP, HSTS a zásady Content Security "
-"Policy pomocou opatrných predvolených nastavení."
+msgstr "Spravujte moderné bezpečnostné hlavičky HTTP, HSTS a Content Security Policy s obozretnými predvolenými nastaveniami."
 
 #. Author of the plugin
 #: playful-sparkle-security-headers.php:8
 msgid "Playful Sparkle"
-msgstr ""
-"Playful Sparkle"
+msgstr "Playful Sparkle"
 
 #. Author URI of the plugin
 #: playful-sparkle-security-headers.php:9
 msgid "https://playfulsparkle.com/"
-msgstr ""
-"https://playfulsparkle.com/"
+msgstr "https://playfulsparkle.com/"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:100
 #: includes/class-playful-sparkle-security-headers-admin.php:136
 msgid "Settings"
-msgstr ""
-"Nastavenia"
+msgstr "Nastavenia"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:116
 msgid "Playful Sparkle Security Headers can receive Content Security Policy violation reports from visitors’ browsers when CSP reporting is enabled. The plugin stores a limited summary containing the document origin, blocked origin, directive, disposition and timestamp. It does not store the raw report payload or the visitor IP address in report records. A short-lived keyed hash derived from the remote address may be used for rate limiting. Reports remain on this WordPress site until an administrator clears them or newer reports displace them; the plugin stores no more than 100 records. If email notifications are enabled, a summary may be sent to the email address configured by the administrator using the site’s WordPress mail system. When an administrator explicitly enables Apache/LiteSpeed server-level delivery, the plugin stores the original .htaccess file contents in a non-autoloaded WordPress option so it can safely restore the file later. This backup remains until server-level delivery is removed or the plugin is uninstalled; if automatic cleanup fails, the backup is retained for manual recovery."
-msgstr ""
-"Bunka Playful Sparkle Security Headers dokáže pri zapnutom vykazovaní CSP "
-"prijímať hlásenia o porušení Content Security Policy z prehliadačov "
-"návštevníkov. Ukladá obmedzený súhrn obsahujúci pôvod dokumentu, blokovaný "
-"pôvod, direktívu, spôsob spracovania a časovú značku. Surový obsah hlásenia "
-"ani IP adresa návštevníka sa v záznamoch neukladajú. Na obmedzenie "
-"frekvencie požiadaviek sa môže použiť krátkodobý hash s kľúčom odvodeným zo "
-"vzdialenej adresy. Hlásenia zostávajú uložené na tejto lokalite WordPress, "
-"kým ich administrátor nevymaže alebo ich nenahradia novšie hlásenia. Doplnok "
-"uchováva najviac 100 záznamov. Ak sú zapnuté e-mailové upozornenia, súhrn "
-"možno odoslať na e-mailovú adresu nastavenú administrátorom prostredníctvom "
-"poštového systému WordPress danej lokality. Keď administrátor výslovne zapne "
-"doručovanie na úrovni servera Apache/LiteSpeed, doplnok uloží pôvodný obsah "
-"súboru .htaccess do možnosti WordPress, ktorá sa nenačítava automaticky, aby "
-"bolo možné súbor neskôr bezpečne obnoviť. Táto záloha zostane zachovaná až "
-"do odstránenia serverového doručovania alebo odinštalovania doplnku. Ak "
-"automatické čistenie zlyhá, záloha zostane k dispozícii na manuálne "
-"obnovenie."
+msgstr "Ak je povolené nahlasovanie CSP, Playful Sparkle Security Headers môže prijímať hlásenia o porušení pravidiel Content Security Policy z prehliadačov návštevníkov. Doplnok ukladá obmedzený súhrn obsahujúci pôvod dokumentu, blokovaný pôvod, direktívu, spôsob uplatnenia pravidla a časovú značku. V záznamoch hlásení neukladá nespracovaný obsah hlásenia ani IP adresu návštevníka. Na obmedzenie frekvencie požiadaviek sa môže použiť krátkodobý hash odvodený od vzdialenej adresy a vytvorený pomocou kľúča. Hlásenia zostávajú na tejto stránke WordPress, kým ich administrátor nevymaže alebo kým ich nenahradia novšie hlásenia. Doplnok uchováva najviac 100 záznamov. Ak sú povolené e-mailové upozornenia, súhrn sa môže odoslať na e-mailovú adresu nastavenú administrátorom prostredníctvom poštového systému WordPress danej stránky. Keď administrátor výslovne povolí doručovanie na úrovni servera Apache/LiteSpeed, doplnok uloží pôvodný obsah súboru .htaccess do automaticky nenačítavanej možnosti WordPress, aby ho neskôr mohol bezpečne obnoviť. Táto záloha zostane zachovaná, kým sa doručovanie na úrovni servera neodstráni alebo kým sa doplnok neodinštaluje. Ak automatické vyčistenie zlyhá, záloha zostane k dispozícii na manuálne obnovenie."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:131
 msgid "You do not have permission to access this page."
-msgstr ""
-"Nemáte oprávnenie na prístup k tejto stránke."
+msgstr "Nemáte oprávnenie na prístup k tejto stránke."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:135
 msgid "Dashboard"
-msgstr ""
-"Nástenka"
+msgstr "Nástenka"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:137
 msgid "Delivery"
-msgstr ""
-"Doručovanie"
+msgstr "Doručovanie"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:138
-#: includes/class-playful-sparkle-security-headers-admin.php:699
+#: includes/class-playful-sparkle-security-headers-admin.php:706
 msgid "Content Security Policy"
-msgstr ""
-"Content Security Policy"
+msgstr "Content Security Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:139
 msgid "Notifications"
-msgstr ""
-"Upozornenia"
+msgstr "Upozornenia"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:140
 msgid "FAQ"
-msgstr ""
-"Časté otázky"
+msgstr "Časté otázky"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:151
 msgid "Manage HTTP security headers with clear controls, cautious defaults and local Content Security Policy reporting."
-msgstr ""
-"Spravujte bezpečnostné hlavičky HTTP pomocou prehľadného ovládania, "
-"opatrných predvolených nastavení a lokálneho vykazovania Content Security "
-"Policy."
+msgstr "Spravujte bezpečnostné hlavičky HTTP pomocou prehľadných ovládacích prvkov, obozretných predvolených nastavení a lokálneho nahlasovania porušení Content Security Policy."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:153
 msgid "Playful Sparkle Security Headers sections"
-msgstr ""
-"Sekcie doplnku Playful Sparkle Security Headers"
+msgstr "Sekcie Playful Sparkle Security Headers"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:220
 msgid "Stored CSP reports were cleared."
-msgstr ""
-"Uložené hlásenia CSP boli vymazané."
+msgstr "Uložené hlásenia CSP boli vymazané."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:221
 msgid "The test email was sent successfully."
-msgstr ""
-"Testovací e-mail bol úspešne odoslaný."
+msgstr "Testovací e-mail bol úspešne odoslaný."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:222
 msgid "The test email could not be sent. Check the recipient address and your WordPress mail configuration."
-msgstr ""
-"Testovací e-mail sa nepodarilo odoslať. Skontrolujte adresu príjemcu a "
-"nastavenie pošty vo WordPress."
+msgstr "Testovací e-mail sa nepodarilo odoslať. Skontrolujte adresu príjemcu a nastavenie pošty vo WordPresse."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:237
 msgid "Server-level delivery was installed and verified."
-msgstr ""
-"Doručovanie na úrovni servera bolo nainštalované a overené."
+msgstr "Doručovanie na úrovni servera bolo nastavené a overené."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:238
 msgid "The Playful Sparkle server-level block was removed. PHP delivery is now used where applicable."
-msgstr ""
-"Serverový blok Playful Sparkle bol odstránený. Doručovanie teraz podľa "
-"potreby zabezpečuje PHP."
+msgstr "Blok Playful Sparkle na úrovni servera bol odstránený. Hlavičky sa teraz doručujú prostredníctvom PHP, kde je to potrebné."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:239
 msgid "The configured server-level headers were verified on a static WordPress asset."
-msgstr ""
-"Nakonfigurované hlavičky na úrovni servera boli overené na statickom "
-"prostriedku WordPress."
+msgstr "Nakonfigurované hlavičky na úrovni servera boli overené na statickom prostriedku WordPress."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:251
 msgid "Server-level delivery could not be completed."
-msgstr ""
-"Doručovanie na úrovni servera sa nepodarilo dokončiť."
+msgstr "Doručovanie na úrovni servera sa nepodarilo dokončiť."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:284
 msgid "Configuration overview"
-msgstr ""
-"Prehľad konfigurácie"
+msgstr "Prehľad konfigurácie"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:285
 msgid "This overview reflects the settings stored by this plugin. It is not a live external scan and does not prove that your server, CDN or cache sends the same headers to every visitor."
-msgstr ""
-"Tento prehľad zobrazuje nastavenia uložené v doplnku. Nejde o živú externú "
-"kontrolu a nepotvrdzuje, že váš server, CDN alebo vyrovnávacia pamäť "
-"odosiela všetkým návštevníkom rovnaké hlavičky."
+msgstr "Tento prehľad zobrazuje nastavenia uložené v doplnku. Nejde o živú externú kontrolu a nepotvrdzuje, že váš server, CDN alebo vyrovnávacia pamäť odosiela všetkým návštevníkom rovnaké hlavičky."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:288
 msgid "of the listed header policies are enabled in this plugin."
-msgstr ""
-"z uvedených pravidiel hlavičiek je v tomto doplnku zapnutých."
+msgstr "z uvedených pravidiel hlavičiek je v tomto doplnku povolených."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:293
 msgid "HTTPS was not detected for this request."
-msgstr ""
-"Pri tejto požiadavke sa nezistilo pripojenie HTTPS."
+msgstr "Pri tejto požiadavke sa nezistilo pripojenie HTTPS."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:293
 msgid "HSTS will not be sent unless WordPress recognizes the current request as HTTPS. If TLS terminates at a reverse proxy, configure WordPress and the trusted proxy correctly. Do not solve this by trusting arbitrary forwarded headers."
-msgstr ""
-"Hlavička HSTS sa odošle iba vtedy, keď WordPress rozpozná aktuálnu "
-"požiadavku ako HTTPS. Ak sa TLS ukončuje na reverznom proxy serveri, správne "
-"nakonfigurujte WordPress aj dôveryhodný proxy server. Problém neriešte "
-"dôverovaním ľubovoľným preposielaným hlavičkám."
+msgstr "Hlavička HSTS sa odošle iba vtedy, keď WordPress rozpozná aktuálnu požiadavku ako HTTPS. Ak sa TLS ukončuje na reverznom proxy serveri, správne nakonfigurujte WordPress a dôveryhodný proxy server. Problém neriešte dôverovaním ľubovoľným preposielaným hlavičkám."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:300
 msgid "Header or policy"
-msgstr ""
-"Hlavička alebo pravidlo"
+msgstr "Hlavička alebo pravidlo"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:301
 msgid "Plugin configuration"
-msgstr ""
-"Konfigurácia doplnku"
+msgstr "Konfigurácia doplnku"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:302
 msgid "Configured value"
-msgstr ""
-"Nakonfigurovaná hodnota"
+msgstr "Nakonfigurovaná hodnota"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:309
 msgid "Enabled"
-msgstr ""
-"Zapnuté"
+msgstr "Povolené"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:309
 msgid "Disabled"
-msgstr ""
-"Vypnuté"
+msgstr "Zakázané"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:316
 msgid "Important delivery limitations"
-msgstr ""
-"Dôležité obmedzenia doručovania"
+msgstr "Dôležité obmedzenia doručovania"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:318
 msgid "By default, headers are sent by WordPress PHP. On supported Apache and LiteSpeed single-site installations, you can explicitly enable a verified .htaccess delivery layer for selected static-safe headers. The plugin never edits Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration."
-msgstr ""
-"Predvolene odosiela hlavičky WordPress prostredníctvom PHP. Na podporovaných "
-"samostatných inštaláciách Apache a LiteSpeed môžete výslovne zapnúť overenú "
-"vrstvu doručovania cez .htaccess pre vybrané hlavičky bezpečné pre statický "
-"obsah. Doplnok nikdy neupravuje konfiguráciu Nginx, IIS, hostingových "
-"panelov, reverzných proxy serverov ani CDN."
+msgstr "Hlavičky sa predvolene odosielajú prostredníctvom PHP vo WordPresse. Na podporovaných samostatných inštaláciách Apache a LiteSpeed môžete výslovne povoliť overené doručovanie vybraných hlavičiek bezpečných pre statický obsah prostredníctvom súboru .htaccess. Doplnok nikdy neupravuje konfiguráciu Nginx, IIS, ovládacích panelov hostingu, reverzných proxy serverov ani CDN."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:319
 msgid "The optional server layer can cover compatible static and cached responses. A reverse proxy or CDN in front of Apache may still need its own configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
-msgstr ""
-"Voliteľná serverová vrstva môže pokrývať kompatibilné statické odpovede a "
-"odpovede z vyrovnávacej pamäte. Reverzný proxy server alebo CDN pred Apache "
-"môže vyžadovať vlastnú konfiguráciu. CSP a Reporting-Endpoints zostávajú "
-"spravované cez PHP. V automatickom režime zostáva cez PHP spravovaná aj "
-"hodnota X-Frame-Options DENY, aby sa nezmenilo správanie náhľadov WordPress "
-"v rámci celého servera."
+msgstr "Voliteľná serverová vrstva môže pokrývať kompatibilné statické odpovede a odpovede z vyrovnávacej pamäte. Reverzný proxy server alebo CDN pred Apache môže vyžadovať vlastnú konfiguráciu. CSP a Reporting-Endpoints zostávajú spravované prostredníctvom PHP. Aj X-Frame-Options DENY zostáva v automatickom režime spravované prostredníctvom PHP, aby sa nenarušilo správanie náhľadov WordPress na úrovni celého servera."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:320
 msgid "Other plugins, the web server or a CDN may send the same header. Multiple CSP policies are enforced together and can unexpectedly restrict a site. Avoid managing the same policy in multiple places."
-msgstr ""
-"Rovnakú hlavičku môžu odosielať aj iné doplnky, webový server alebo CDN. "
-"Viaceré pravidlá CSP sa uplatňujú súčasne a môžu neočakávane obmedziť "
-"fungovanie stránky. Rovnaké pravidlo nespravujte na viacerých miestach."
+msgstr "Rovnakú hlavičku môžu odosielať aj iné doplnky, webový server alebo CDN. Viaceré pravidlá CSP sa uplatňujú súčasne a môžu nečakane obmedziť fungovanie stránky. Nespravujte rovnaké pravidlo na viacerých miestach."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:321
 msgid "HSTS is deliberately disabled by default. Browsers remember an HSTS policy until its max-age expires, even after this plugin stops sending it."
-msgstr ""
-"HSTS je predvolene zámerne vypnuté. Prehliadače si zapamätajú pravidlo HSTS "
-"až do uplynutia hodnoty max-age, aj keď ho tento doplnok prestane odosielať."
+msgstr "HSTS je zámerne predvolene vypnuté. Prehliadače uchovávajú pravidlo HSTS až do uplynutia hodnoty max-age, aj keď ho tento doplnok prestane odosielať."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:325
 msgid "Review settings"
-msgstr ""
-"Skontrolovať nastavenia"
+msgstr "Skontrolovať nastavenia"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:326
 msgid "Configure CSP"
-msgstr ""
-"Nastaviť CSP"
+msgstr "Konfigurovať CSP"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:342
 msgid "Not configured"
-msgstr ""
-"Nenakonfigurované"
+msgstr "Nenakonfigurované"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:383
 msgid "Header delivery"
-msgstr ""
-"Doručovanie hlavičiek"
+msgstr "Doručovanie hlavičiek"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:384
 msgid "Choose where supported security headers are emitted. PHP delivery works for WordPress-generated responses. Server-level delivery can also cover compatible static files and responses served before WordPress loads."
-msgstr ""
-"Vyberte, kde sa majú odosielať podporované bezpečnostné hlavičky. "
-"Doručovanie cez PHP funguje pri odpovediach generovaných WordPress. "
-"Doručovanie na úrovni servera môže pokrývať aj kompatibilné statické súbory "
-"a odpovede poskytované ešte pred načítaním WordPress."
+msgstr "Vyberte, kde sa majú odosielať podporované bezpečnostné hlavičky. Doručovanie prostredníctvom PHP funguje pri odpovediach generovaných WordPressom. Doručovanie na úrovni servera môže pokrývať aj kompatibilné statické súbory a odpovede poskytované ešte pred načítaním WordPressu."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:389
 msgid "Detected web server"
-msgstr ""
-"Zistený webový server"
+msgstr "Zistený webový server"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:393
 msgid "Server-level delivery"
-msgstr ""
-"Doručovanie na úrovni servera"
+msgstr "Doručovanie na úrovni servera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:396
 msgid "Installed and previously verified"
-msgstr ""
-"Nainštalované a predtým overené"
+msgstr "Nainštalované a predtým overené"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:398
 msgid "Managed block missing or changed; PHP fallback is active"
-msgstr ""
-"Spravovaný blok chýba alebo bol zmenený; záložné doručovanie cez PHP je "
-"aktívne"
+msgstr "Spravovaný blok chýba alebo bol zmenený; náhradné doručovanie cez PHP je aktívne"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:399
 msgid "The managed .htaccess block no longer matches the version that was verified. PHP delivery has resumed for these headers. Review the file, then update or remove the managed block below."
-msgstr ""
-"Spravovaný blok .htaccess sa už nezhoduje s predtým overenou verziou. "
-"Doručovanie týchto hlavičiek sa obnovilo cez PHP. Skontrolujte súbor a potom "
-"aktualizujte alebo odstráňte spravovaný blok nižšie."
+msgstr "Spravovaný blok .htaccess sa už nezhoduje s predtým overenou verziou. Doručovanie týchto hlavičiek sa obnovilo prostredníctvom PHP. Skontrolujte súbor a následne aktualizujte alebo odstráňte spravovaný blok nižšie."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:401
 msgid "Not installed. WordPress PHP delivery remains active."
-msgstr ""
-"Nie je nainštalované. Doručovanie cez PHP vo WordPress zostáva aktívne."
+msgstr "Nie je nainštalované. Doručovanie prostredníctvom PHP vo WordPresse zostáva aktívne."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:404
 msgid "Your saved header settings differ from the installed server rules. Update the server rules below."
-msgstr ""
-"Uložené nastavenia hlavičiek sa líšia od nainštalovaných pravidiel servera. "
-"Aktualizujte pravidlá servera nižšie."
+msgstr "Uložené nastavenia hlavičiek sa líšia od nainštalovaných pravidiel servera. Aktualizujte pravidlá servera nižšie."
 
 #. translators: %s: Date and time when the server-level headers were last verified.
 #: includes/class-playful-sparkle-security-headers-admin.php:413
 #, php-format
 msgid "Last verified: %s"
-msgstr ""
-"Naposledy overené: %s"
+msgstr "Naposledy overené: %s"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:423
 msgid "Automatic delivery for Apache and LiteSpeed"
-msgstr ""
-"Automatické doručovanie pre Apache a LiteSpeed"
+msgstr "Automatické doručovanie pre Apache a LiteSpeed"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:424
 msgid "Automatic management is offered only when the detected front-facing server is Apache or LiteSpeed and the site is not multisite. The plugin edits only its own marked block in the website root .htaccess file. It uses the WordPress Filesystem API, requires direct filesystem access, keeps a pre-change backup, and verifies the headers on a static WordPress asset before enabling server delivery."
-msgstr ""
-"Automatická správa je dostupná iba vtedy, keď sa ako priamo vystavený server "
-"zistí Apache alebo LiteSpeed a stránka nie je súčasťou multisite siete. "
-"Doplnok upravuje iba vlastný označený blok v súbore .htaccess v koreňovom "
-"adresári webu. Používa WordPress Filesystem API, vyžaduje priamy prístup k "
-"súborovému systému, pred zmenou vytvorí zálohu a pred zapnutím doručovania "
-"na úrovni servera overí hlavičky na statickom prostriedku WordPress."
+msgstr "Automatická správa je dostupná iba vtedy, keď sa ako priamo vystavený server zistí Apache alebo LiteSpeed a stránka nie je multisite inštaláciou. Doplnok upravuje výhradne vlastný označený blok v súbore .htaccess v koreňovom adresári stránky. Používa WordPress Filesystem API, vyžaduje priamy prístup k súborovému systému, pred zmenou vytvorí zálohu a pred povolením doručovania na úrovni servera overí hlavičky na statickom prostriedku WordPress."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:425
 msgid "The managed server layer follows your saved settings for X-Content-Type-Options, Referrer-Policy, SAMEORIGIN framing, enabled Permissions-Policy and enabled cross-origin policies. HSTS is written with an HTTPS-only server condition. CSP and Reporting-Endpoints remain PHP-managed because they are tied to front-end HTML and per-response reporting. X-Frame-Options DENY remains PHP-managed automatically to avoid breaking WordPress Customizer previews."
-msgstr ""
-"Spravovaná serverová vrstva sa riadi uloženými nastaveniami "
-"X-Content-Type-Options, Referrer-Policy, rámcovania SAMEORIGIN, zapnutej "
-"Permissions-Policy a zapnutých pravidiel cross-origin. HSTS sa zapisuje s "
-"podmienkou servera platnou iba pre HTTPS. CSP a Reporting-Endpoints "
-"zostávajú spravované cez PHP, pretože sú viazané na HTML frontendu a "
-"vykazovanie jednotlivých odpovedí. X-Frame-Options DENY zostáva v "
-"automatickom režime spravované cez PHP, aby nenarušilo náhľady v nástroji "
-"Prispôsobenie WordPress."
+msgstr "Spravovaná serverová vrstva sa riadi uloženými nastaveniami pre X-Content-Type-Options, Referrer-Policy, rámcovanie SAMEORIGIN, povolenú Permissions-Policy a povolené pravidlá cross-origin. HSTS sa zapisuje s podmienkou servera, ktorá vyžaduje HTTPS. CSP a Reporting-Endpoints zostávajú spravované prostredníctvom PHP, pretože sú naviazané na HTML front-endu a nahlasovanie pre jednotlivé odpovede. X-Frame-Options DENY zostáva v automatickom režime spravované prostredníctvom PHP, aby nenarušilo náhľady v nástroji WordPress Customizer."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:426
 msgid "Server-level advanced policies apply to the server response scope, which can include wp-admin documents and static responses. Review their effects before enabling Permissions-Policy, COOP, CORP or COEP. The manual Nginx/IIS samples below show the currently saved enabled values; reload this page after saving Settings to refresh them."
-msgstr ""
-"Rozšírené pravidlá na úrovni servera sa vzťahujú na rozsah odpovedí servera, "
-"ktorý môže zahŕňať aj dokumenty wp-admin a statické odpovede. Pred zapnutím "
-"Permissions-Policy, COOP, CORP alebo COEP skontrolujte ich vplyv. Manuálne "
-"ukážky pre Nginx/IIS nižšie zobrazujú aktuálne uložené zapnuté hodnoty. Po "
-"uložení nastavení túto stránku znova načítajte, aby sa aktualizovali."
+msgstr "Rozšírené pravidlá na úrovni servera sa vzťahujú na rozsah odpovedí servera, ktorý môže zahŕňať aj dokumenty wp-admin a statické odpovede. Pred povolením Permissions-Policy, COOP, CORP alebo COEP zvážte ich vplyv. Manuálne ukážky konfigurácie Nginx/IIS nižšie zobrazujú aktuálne uložené povolené hodnoty. Ak ich chcete obnoviť, po uložení nastavení znovu načítajte túto stránku."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:433
 msgid "Rebuild server rules now"
-msgstr ""
-"Znova vytvoriť pravidlá servera"
+msgstr "Znova vytvoriť pravidlá servera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:438
 msgid "Verify current rules"
-msgstr ""
-"Overiť aktuálne pravidlá"
+msgstr "Overiť aktuálne pravidlá"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:443
 msgid "Remove server-level rules and use PHP delivery"
-msgstr ""
-"Odstrániť pravidlá servera a používať doručovanie cez PHP"
+msgstr "Odstrániť pravidlá servera a používať doručovanie cez PHP"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:446
 msgid "Applying this option changes the root .htaccess file. The plugin will preserve unrelated content and roll back if its verification request fails. Review your backup and hosting access before proceeding."
-msgstr ""
-"Táto možnosť zmení súbor .htaccess v koreňovom adresári. Doplnok zachová "
-"nesúvisiaci obsah a v prípade zlyhania overovacej požiadavky zmeny vráti "
-"späť. Pred pokračovaním skontrolujte zálohu a prístup k hostingu."
+msgstr "Táto možnosť upraví súbor .htaccess v koreňovom adresári. Doplnok zachová nesúvisiaci obsah a v prípade zlyhania overovacej požiadavky zmeny vráti späť. Pred pokračovaním skontrolujte zálohu a prístup k hostingu."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:450
 msgid "Enable verified server-level delivery"
-msgstr ""
-"Zapnúť overené doručovanie na úrovni servera"
+msgstr "Povoliť overené doručovanie na úrovni servera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:454
 msgid "Automatic .htaccess editing is not available for the detected server or multisite configuration. Use the manual configuration guidance below. PHP delivery remains active."
-msgstr ""
-"Automatická úprava súboru .htaccess nie je pre zistený server alebo "
-"konfiguráciu multisite dostupná. Použite nižšie uvedený návod na manuálnu "
-"konfiguráciu. Doručovanie cez PHP zostáva aktívne."
+msgstr "Automatická úprava súboru .htaccess nie je pre zistený server alebo konfiguráciu multisite dostupná. Použite nižšie uvedené pokyny na manuálnu konfiguráciu. Doručovanie prostredníctvom PHP zostáva aktívne."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:458
 msgid "Manual server configuration"
-msgstr ""
-"Manuálna konfigurácia servera"
+msgstr "Manuálna konfigurácia servera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:459
 msgid "These snippets are generated from the currently saved settings, including enabled optional policies. Save the Settings tab and reload this page to refresh them. Use them only if you manage the web server configuration yourself. Merge them into the correct server or virtual-host context, review existing header directives, and test the resulting responses. Do not paste the whole snippet into an arbitrary location."
-msgstr ""
-"Tieto úryvky sa generujú z aktuálne uložených nastavení vrátane zapnutých "
-"voliteľných pravidiel. Ak ich chcete obnoviť, uložte kartu Nastavenia a "
-"znova načítajte túto stránku. Použite ich iba vtedy, ak sami spravujete "
-"konfiguráciu webového servera. Vložte ich do správneho kontextu servera "
-"alebo virtuálneho hostiteľa, skontrolujte existujúce direktívy hlavičiek a "
-"otestujte výsledné odpovede. Nevkladajte celý úryvok na ľubovoľné miesto."
+msgstr "Tieto úryvky konfigurácie sa generujú podľa aktuálne uložených nastavení vrátane povolených voliteľných pravidiel. Ak ich chcete obnoviť, uložte kartu Nastavenia a znovu načítajte túto stránku. Použite ich iba vtedy, ak sami spravujete konfiguráciu webového servera. Vložte ich do správneho kontextu servera alebo virtuálneho hostiteľa, skontrolujte existujúce direktívy hlavičiek a otestujte výsledné odpovede. Nevkladajte celý úryvok na ľubovoľné miesto."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:460
 msgid "Nginx"
-msgstr ""
-"Nginx"
+msgstr "Nginx"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:462
 msgid "Nginx add_header inheritance depends on the configuration level. If a location already defines add_header directives, parent directives may not be inherited. Include the required directives at the effective configuration level and reload Nginx after validating the configuration."
-msgstr ""
-"Dedenie direktív add_header v Nginx závisí od úrovne konfigurácie. Ak blok "
-"location už obsahuje direktívy add_header, nadradené direktívy sa nemusia "
-"dediť. Požadované direktívy uveďte na skutočne účinnej úrovni konfigurácie a "
-"po overení konfigurácie znova načítajte Nginx."
+msgstr "Dedenie direktív add_header v Nginx závisí od úrovne konfigurácie. Ak blok location už obsahuje direktívy add_header, nadradené direktívy sa nemusia dediť. Požadované direktívy uveďte na skutočne účinnej úrovni konfigurácie a po overení konfigurácie znovu načítajte Nginx."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:462
 msgid "Nginx header module documentation"
-msgstr ""
-"Dokumentácia modulu hlavičiek Nginx"
+msgstr "Dokumentácia modulu hlavičiek Nginx"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:464
 msgid "Microsoft IIS"
-msgstr ""
-"Microsoft IIS"
+msgstr "Microsoft IIS"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:466
 msgid "Merge these entries into the existing system.webServer/httpProtocol/customHeaders section. Do not add a second conflicting customHeaders element. If HSTS is included, use this snippet only on an HTTPS-only IIS site/binding; a shared HTTP/HTTPS site needs HSTS configured specifically for its HTTPS binding."
-msgstr ""
-"Tieto položky zlúčte s existujúcou sekciou "
-"system.webServer/httpProtocol/customHeaders. Nepridávajte druhý konfliktný "
-"element customHeaders. Ak je zahrnuté HSTS, použite tento úryvok iba na "
-"lokalite alebo väzbe IIS dostupnej výhradne cez HTTPS. Na spoločnej lokalite "
-"HTTP/HTTPS musí byť HSTS nakonfigurované osobitne pre väzbu HTTPS."
+msgstr "Tieto položky zlúčte s existujúcou sekciou system.webServer/httpProtocol/customHeaders. Nepridávajte druhý konfliktný prvok customHeaders. Ak je súčasťou konfigurácie HSTS, použite tento úryvok iba na lokalite alebo väzbe IIS, ktorá používa výhradne HTTPS. Na spoločnej lokalite HTTP/HTTPS musí byť HSTS nakonfigurované osobitne pre väzbu HTTPS."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:466
 msgid "IIS custom headers documentation"
-msgstr ""
-"Dokumentácia vlastných hlavičiek IIS"
+msgstr "Dokumentácia vlastných hlavičiek IIS"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:468
 msgid "Delivery scope and limitations"
-msgstr ""
-"Rozsah a obmedzenia doručovania"
+msgstr "Rozsah a obmedzenia doručovania"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:470
 msgid "The managed Apache/LiteSpeed block applies to responses handled by that server, including compatible static files. It cannot configure an upstream CDN or a front-facing reverse proxy."
-msgstr ""
-"Spravovaný blok Apache/LiteSpeed sa uplatňuje na odpovede spracované týmto "
-"serverom vrátane kompatibilných statických súborov. Nedokáže nakonfigurovať "
-"nadradené CDN ani reverzný proxy server vystavený priamo návštevníkom."
+msgstr "Spravovaný blok Apache/LiteSpeed sa vzťahuje na odpovede spracované týmto serverom vrátane kompatibilných statických súborov. Nedokáže nakonfigurovať nadradenú CDN ani reverzný proxy server pred týmto serverom."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:471
 msgid "The verification request checks one cache-busted static WordPress asset. It is a useful server capability check, not a full external scan of every route, status code, cache, proxy or CDN."
-msgstr ""
-"Overovacia požiadavka kontroluje jeden statický prostriedok WordPress s "
-"obídením vyrovnávacej pamäte. Ide o užitočnú kontrolu schopností servera, "
-"nie o úplnú externú kontrolu všetkých ciest, stavových kódov, vyrovnávacích "
-"pamätí, proxy serverov alebo CDN."
+msgstr "Overovacia požiadavka kontroluje jeden statický prostriedok WordPress s obídením vyrovnávacej pamäte. Ide o užitočnú kontrolu schopností servera, nie o úplnú externú kontrolu všetkých trás, stavových kódov, vyrovnávacích pamätí, proxy serverov alebo CDN."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:472
 msgid "If WordPress cannot access the filesystem directly, automatic editing stops. The plugin does not request or store FTP/SSH credentials; use the manual snippet instead."
-msgstr ""
-"Ak WordPress nemá priamy prístup k súborovému systému, automatické úpravy sa "
-"zastavia. Doplnok nežiada ani neukladá prihlasovacie údaje FTP/SSH. Namiesto "
-"toho použite manuálny konfiguračný úryvok."
+msgstr "Ak WordPress nemá priamy prístup k súborovému systému, automatické úpravy sa zastavia. Doplnok nepožaduje ani neukladá prihlasovacie údaje FTP/SSH. Namiesto toho použite manuálny konfiguračný úryvok."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:473
 msgid "HSTS is sent by the server layer when enabled. Browsers only honor HSTS received over a secure HTTPS connection. Do not enable long max-age, includeSubDomains or preload until every affected hostname is HTTPS-ready."
-msgstr ""
-"Ak je HSTS zapnuté, odosiela ho serverová vrstva. Prehliadače akceptujú HSTS "
-"iba cez zabezpečené pripojenie HTTPS. Nenastavujte dlhé max-age, "
-"includeSubDomains ani preload, kým všetky dotknuté názvy hostiteľov "
-"nepodporujú HTTPS."
+msgstr "Ak je HSTS povolené, odosiela ho serverová vrstva. Prehliadače akceptujú HSTS iba vtedy, keď ho prijmú cez zabezpečené pripojenie HTTPS. Nenastavujte dlhú hodnotu max-age ani nepovoľujte includeSubDomains alebo preload, kým nie sú všetky dotknuté názvy hostiteľov pripravené na HTTPS."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:474
 msgid "After you explicitly enable server-level delivery once, changes to server-compatible settings automatically refresh and re-verify the managed block. If no server block has been enabled yet, saving Settings does not modify .htaccess; use the enable action above first. If an update fails while the previous managed block remains intact, its last verified values remain active to avoid sending conflicting duplicates; the Delivery tab marks the saved settings as stale. PHP fallback resumes when the managed block is missing or changed, and newly enabled headers not present in the old block continue through PHP."
-msgstr ""
-"Po jednorazovom výslovnom zapnutí doručovania na úrovni servera sa zmeny "
-"nastavení kompatibilných so serverom automaticky premietnu do spravovaného "
-"bloku a blok sa znova overí. Ak ešte nebol zapnutý žiadny serverový blok, "
-"uloženie nastavení súbor .htaccess nezmení. Najprv použite vyššie uvedenú "
-"akciu zapnutia. Ak aktualizácia zlyhá, ale predchádzajúci spravovaný blok "
-"zostane neporušený, jeho naposledy overené hodnoty zostanú aktívne, aby sa "
-"neodosielali konfliktné duplicitné hlavičky. Karta Doručovanie označí "
-"uložené nastavenia ako neaktuálne. Ak spravovaný blok chýba alebo bol "
-"zmenený, obnoví sa doručovanie cez PHP. Novo zapnuté hlavičky, ktoré sa v "
-"starom bloku nenachádzajú, sa naďalej odosielajú cez PHP."
+msgstr "Po výslovnom jednorazovom povolení doručovania na úrovni servera sa zmeny nastavení kompatibilných so serverom automaticky premietnu do spravovaného bloku a ten sa znova overí. Ak ešte nebol povolený žiadny blok servera, uložením nastavení sa súbor .htaccess nezmení. Najprv použite vyššie uvedenú akciu na povolenie. Ak aktualizácia zlyhá, ale predchádzajúci spravovaný blok zostane neporušený, jeho naposledy overené hodnoty zostanú aktívne, aby sa neodosielali konfliktné duplicitné hlavičky. Karta Doručovanie označí uložené nastavenia ako neaktuálne. Ak spravovaný blok chýba alebo bol zmenený, obnoví sa náhradné doručovanie cez PHP. Nové povolené hlavičky, ktoré sa v starom bloku nenachádzajú, sa naďalej odosielajú prostredníctvom PHP."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:488
 msgid "Standard response headers"
-msgstr ""
-"Štandardné hlavičky odpovedí"
+msgstr "Štandardné hlavičky odpovede"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:489
 msgid "Start with the conservative defaults. More restrictive policies can affect embeds, external resources, authentication flows and browser features."
-msgstr ""
-"Začnite s konzervatívnymi predvolenými nastaveniami. Prísnejšie pravidlá "
-"môžu ovplyvniť vkladanie obsahu, externé zdroje, procesy overovania a "
-"funkcie prehliadača."
+msgstr "Začnite s obozretnými predvolenými nastaveniami. Prísnejšie pravidlá môžu ovplyvniť vkladanie obsahu, externé prostriedky, procesy overovania a funkcie prehliadača."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:492
 msgid "Verified server-level delivery is active. Saving changes to enabled server-managed headers automatically refreshes and verifies the managed .htaccess rules. CSP and Reporting-Endpoints remain PHP-managed and do not rewrite the file."
-msgstr ""
-"Overené doručovanie na úrovni servera je aktívne. Uložením zmien zapnutých "
-"hlavičiek spravovaných serverom sa spravované pravidlá .htaccess automaticky "
-"aktualizujú a overia. CSP a Reporting-Endpoints zostávajú spravované cez PHP "
-"a súbor nemenia."
+msgstr "Overené doručovanie na úrovni servera je aktívne. Uložením zmien povolených hlavičiek spravovaných serverom sa spravované pravidlá .htaccess automaticky aktualizujú a overia. CSP a Reporting-Endpoints zostávajú spravované prostredníctvom PHP a súbor neupravujú."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:494
 msgid "Saving these settings updates WordPress PHP delivery and the manual configuration samples. It does not modify .htaccess until you explicitly enable server-level delivery once in the Delivery tab. After that, server-compatible changes are synchronized automatically."
-msgstr ""
-"Uložením týchto nastavení sa aktualizuje doručovanie cez PHP vo WordPress a "
-"ukážky manuálnej konfigurácie. Súbor .htaccess sa nezmení, kým výslovne "
-"nezapnete doručovanie na úrovni servera na karte Doručovanie. Potom sa zmeny "
-"kompatibilné so serverom synchronizujú automaticky."
+msgstr "Uložením týchto nastavení sa aktualizuje doručovanie prostredníctvom PHP vo WordPresse a ukážky manuálnej konfigurácie. Súbor .htaccess sa nezmení, kým výslovne nepovolíte doručovanie na úrovni servera na karte Doručovanie. Potom sa zmeny kompatibilné so serverom synchronizujú automaticky."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:494
 msgid "Configure server delivery"
-msgstr ""
-"Nastaviť doručovanie na úrovni servera"
+msgstr "Konfigurovať doručovanie na úrovni servera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:501
-msgid "Prevent browsers from guessing file types"
-msgstr ""
-"Zabrániť prehliadačom odhadovať typy súborov"
+msgid "X-Content-Type-Options"
+msgstr "X-Content-Type-Options"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:501
 msgid "Sends X-Content-Type-Options: nosniff. This prevents browsers from interpreting a file as a different content type than the server declared."
-msgstr ""
-"Odosiela hlavičku X-Content-Type-Options: nosniff. Zabraňuje tým "
-"prehliadačom interpretovať súbor ako iný typ obsahu, než aký určil server."
+msgstr "Odosiela hlavičku X-Content-Type-Options: nosniff. Tým sa zabráni tomu, aby prehliadače interpretovali súbor ako iný typ obsahu, než aký určil server."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:501
+msgid "Prevent browsers from guessing file types"
+msgstr "Zabrániť prehliadačom odhadovať typy súborov"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:503
 msgid "Referrer-Policy"
-msgstr ""
-"Referrer-Policy"
+msgstr "Referrer-Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:506
 msgid "Enable Referrer-Policy"
-msgstr ""
-"Zapnúť Referrer-Policy"
+msgstr "Povoliť Referrer-Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:510
 msgid "Recommended balance — full URL on this origin, origin on other origins; no referrer on HTTPS-to-HTTP (strict-origin-when-cross-origin)"
-msgstr ""
-"Odporúčaný kompromis – úplná URL pre tento pôvod, iba pôvod pre iné pôvody; "
-"bez hlavičky referrer pri prechode z HTTPS na HTTP "
-"(strict-origin-when-cross-origin)"
+msgstr "Odporúčaná rovnováha – úplná URL pre tento origin, iba origin pre ostatné originy; bez referrera pri prechode z HTTPS na HTTP (strict-origin-when-cross-origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:511
 msgid "Same origin only — share referrer details only with this exact origin (same-origin)"
-msgstr ""
-"Iba rovnaký pôvod – podrobnosti o odkazujúcej stránke odosielať iba tomuto "
-"presnému pôvodu (same-origin)"
+msgstr "Iba rovnaký origin – podrobnosti o odkazujúcej stránke zdieľať iba s týmto presným originom (same-origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:512
 msgid "Never send referrer information (no-referrer)"
-msgstr ""
-"Neodosielať informácie referrer (no-referrer)"
+msgstr "Neodosielať informácie referrer (no-referrer)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:513
 msgid "Share the origin only; omit it on HTTPS-to-HTTP requests (strict-origin)"
-msgstr ""
-"Zdieľať iba pôvod; pri požiadavkách z HTTPS na HTTP ho vynechať "
-"(strict-origin)"
+msgstr "Zdieľať iba origin; pri požiadavkách z HTTPS na HTTP ho vynechať (strict-origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:514
 msgid "Share the origin only with every destination (origin)"
-msgstr ""
-"Zdieľať iba pôvod s každým cieľom (origin)"
+msgstr "Zdieľať iba origin so všetkými cieľmi (origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:515
 msgid "Full URL on your site; origin only on other sites (origin-when-cross-origin)"
-msgstr ""
-"Úplná URL na vašej stránke; na iných stránkach iba pôvod "
-"(origin-when-cross-origin)"
+msgstr "Úplná URL na vašej stránke, iba origin na ostatných stránkach (origin-when-cross-origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:516
 msgid "Share the referrer except when going from HTTPS to HTTP (legacy)"
-msgstr ""
-"Zdieľať referrer okrem prechodu z HTTPS na HTTP (zastarané)"
+msgstr "Zdieľať referrer okrem prechodu z HTTPS na HTTP (zastaralé)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:523
 msgid "The recommended setting sends the full URL to the same origin, only the origin to other origins, and no referrer when navigating from HTTPS to HTTP."
-msgstr ""
-"Odporúčané nastavenie odosiela úplnú URL pri rovnakom pôvode, iba pôvod pri "
-"iných pôvodoch a pri navigácii z HTTPS na HTTP neodosiela referrer."
+msgstr "Odporúčané nastavenie odosiela úplnú URL na rovnaký origin, ostatným originom iba origin a pri navigácii z HTTPS na HTTP neodosiela referrer."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:527
 msgid "X-Frame-Options"
-msgstr ""
-"X-Frame-Options"
+msgstr "X-Frame-Options"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:530
 msgid "Enable X-Frame-Options on the front end"
-msgstr ""
-"Zapnúť X-Frame-Options na frontende"
+msgstr "Povoliť X-Frame-Options na front-ende"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:532
 msgid "Allow framing only from this exact origin (SAMEORIGIN)"
-msgstr ""
-"Povoliť rámcovanie iba z tohto presného pôvodu (SAMEORIGIN)"
+msgstr "Povoliť rámcovanie iba z tohto presného originu (SAMEORIGIN)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:533
 msgid "Block all framing (DENY)"
-msgstr ""
-"Blokovať všetko rámcovanie (DENY)"
+msgstr "Blokovať všetko rámcovanie (DENY)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:535
 msgid "Choose “Block all framing” to prevent embedding, or “Same website only” to permit framing by pages from this exact origin. The automatic server layer uses SAMEORIGIN only; DENY stays PHP-managed so it does not break server-wide WordPress Customizer previews. Manual snippets include the selected value and must be scoped carefully."
-msgstr ""
-"Vyberte možnosť „Blokovať všetko rámcovanie“, ak chcete zabrániť vkladaniu "
-"do rámcov, alebo „Iba táto webová lokalita“, ak chcete povoliť rámcovanie "
-"stránkami z tohto presného pôvodu. Automatická serverová vrstva používa iba "
-"SAMEORIGIN; hodnota DENY zostáva spravovaná cez PHP, aby nenarušila "
-"serverové náhľady WordPress Customizer. Manuálne úryvky obsahujú vybranú "
-"hodnotu a ich rozsah treba starostlivo určiť."
+msgstr "Vyberte možnosť „Blokovať všetko rámcovanie“, ak chcete zakázať vkladanie do rámcov, alebo „Iba rovnaká stránka“, ak chcete povoliť rámcovanie stránkami z tohto presného originu. Automatická serverová vrstva používa iba SAMEORIGIN. DENY zostáva spravované prostredníctvom PHP, aby nenarušilo serverové náhľady WordPress Customizer. Manuálne úryvky obsahujú vybranú hodnotu, preto je potrebné starostlivo určiť ich rozsah."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:541
 msgid "Advanced policies"
-msgstr ""
-"Rozšírené pravidlá"
+msgstr "Rozšírené pravidlá"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:543
 msgid "These policies can change browser behavior and break integrations. Keep them disabled until you understand the impact and have tested the affected site features."
-msgstr ""
-"Tieto pravidlá môžu zmeniť správanie prehliadača a narušiť integrácie. "
-"Nechajte ich vypnuté, kým nepochopíte ich vplyv a nevyskúšate dotknuté "
-"funkcie stránky."
+msgstr "Tieto pravidlá môžu zmeniť správanie prehliadača a narušiť integrácie. Nechajte ich vypnuté, kým neporozumiete ich vplyvu a nevyskúšate dotknuté funkcie stránky."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:548
 msgid "Permissions-Policy"
-msgstr ""
-"Permissions-Policy"
+msgstr "Permissions-Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:551
 msgid "Enable Permissions-Policy"
-msgstr ""
-"Zapnúť Permissions-Policy"
+msgstr "Povoliť Permissions-Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:552
-msgid "Select a feature to add its feature=() directive to the policy below. Clear the checkbox to remove that directive. If a feature has a custom allowlist, edit it in the text field; its checkbox is disabled to avoid replacing your custom rule."
-msgstr ""
-"Vyberte funkciu, ktorej direktíva feature=() sa má pridať do pravidla "
-"nižšie. Zrušením začiarknutia sa direktíva odstráni. Ak má funkcia vlastný "
-"zoznam povolení, upravte ho v textovom poli; jej začiarkavacie políčko je "
-"vypnuté, aby sa vlastné pravidlo neprepísalo."
+msgid "Toggle a feature to add or remove its feature=() directive in the value below. Features with custom allowlists are disabled to avoid replacing your custom rule."
+msgstr "Povolením alebo vypnutím funkcie pridáte príslušnú direktívu feature=() do hodnoty nižšie alebo ju z nej odstránite. Funkcie s vlastnými zoznamami povolení sú vypnuté, aby sa neprepísalo vaše vlastné pravidlo."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:554
+#: includes/class-playful-sparkle-security-headers-admin.php:553
+msgid "Permissions-Policy value"
+msgstr "Hodnota Permissions-Policy"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:556
 msgid "Block browser features"
-msgstr ""
-"Blokovať funkcie prehliadača"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:557
-msgid "Motion sensor (accelerometer)"
-msgstr ""
-"Pohybový snímač (akcelerometer)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:558
-msgid "Automatic media playback"
-msgstr ""
-"Automatické prehrávanie médií"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:559
-msgid "Camera"
-msgstr ""
-"Fotoaparát"
+msgstr "Blokovať funkcie prehliadača"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:560
-msgid "Screen capture"
-msgstr ""
-"Záznam obrazovky"
+msgid "Motion sensor (accelerometer)"
+msgstr "Pohybový senzor (akcelerometer)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:561
-msgid "Encrypted media"
-msgstr ""
-"Šifrované médiá"
+msgid "Automatic media playback"
+msgstr "Automatické prehrávanie médií"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:562
-msgid "Fullscreen"
-msgstr ""
-"Celá obrazovka"
+msgid "Camera"
+msgstr "Kamera"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:563
-msgid "Location (geolocation)"
-msgstr ""
-"Poloha (geolokácia)"
+msgid "Screen capture"
+msgstr "Záznam obrazovky"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:564
-msgid "Gyroscope"
-msgstr ""
-"Gyroskop"
+msgid "Encrypted media"
+msgstr "Šifrované médiá"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:565
-msgid "Magnetometer"
-msgstr ""
-"Magnetometer"
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:566
-msgid "Microphone"
-msgstr ""
-"Mikrofón"
+msgid "Location (geolocation)"
+msgstr "Poloha (geolokácia)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:567
-msgid "MIDI devices"
-msgstr ""
-"Zariadenia MIDI"
+msgid "Gyroscope"
+msgstr "Gyroskop"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:568
-msgid "Payment API"
-msgstr ""
-"Platobné API"
+msgid "Magnetometer"
+msgstr "Magnetometer"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:569
-msgid "Picture-in-picture"
-msgstr ""
-"Obraz v obraze"
+msgid "Microphone"
+msgstr "Mikrofón"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:570
-msgid "Passkey and credential access"
-msgstr ""
-"Prístup ku kľúčom passkey a prihlasovacím údajom"
+msgid "MIDI devices"
+msgstr "Zariadenia MIDI"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:571
-msgid "Screen wake lock"
-msgstr ""
-"Zámok prebudenia obrazovky"
+msgid "Payment API"
+msgstr "Platobné API"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:572
-msgid "USB devices"
-msgstr ""
-"Zariadenia USB"
+msgid "Picture-in-picture"
+msgstr "Obraz v obraze"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:573
-msgid "Web Share"
-msgstr ""
-"Web Share"
+msgid "Passkey and credential access"
+msgstr "Prístup ku kľúčom Passkey a prihlasovacím údajom"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:574
+msgid "Screen wake lock"
+msgstr "Uzamknutie prebudenia obrazovky"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:575
+msgid "USB devices"
+msgstr "Zariadenia USB"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:576
+msgid "Web Share"
+msgstr "Web Share"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:577
 msgid "Augmented and virtual reality tracking"
-msgstr ""
-"Sledovanie rozšírenej a virtuálnej reality"
+msgstr "Sledovanie rozšírenej a virtuálnej reality"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:592
-msgid "JavaScript is required for the feature checkboxes. You can still edit the policy directly in the text field below."
-msgstr ""
-"Pre začiarkavacie políčka funkcií je potrebný JavaScript. Pravidlo môžete "
-"naďalej upravovať priamo v textovom poli nižšie."
+#. translators: %s: browser feature label.
+#: includes/class-playful-sparkle-security-headers-admin.php:589
+#: includes/class-playful-sparkle-security-headers-admin.php:591
+#, php-format
+msgid "%s (blocked)"
+msgstr "%s (blokované)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:593
-msgid "Permissions-Policy value"
-msgstr ""
-"Hodnota Permissions-Policy"
+#. translators: %s: browser feature label.
+#: includes/class-playful-sparkle-security-headers-admin.php:590
+#, php-format
+msgid "%s (custom allowlist)"
+msgstr "%s (vlastný zoznam povolení)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:595
-msgid "The checkboxes add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature."
-msgstr ""
-"Začiarkavacie políčka pridávajú alebo odstraňujú direktívy feature=(). "
-"Vlastné zoznamy povolení a ostatné direktívy zostanú zachované. Napríklad "
-"camera=(self) povolí kameru tejto lokalite a zablokuje ostatné pôvody. "
-"Podpora v prehliadačoch sa líši podľa funkcie."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:599
-msgid "Cross-Origin-Opener-Policy"
-msgstr ""
-"Cross-Origin-Opener-Policy"
+#: includes/class-playful-sparkle-security-headers-admin.php:601
+msgid "JavaScript is required for the feature buttons. You can still edit the policy directly in the text field above."
+msgstr "Tlačidlá funkcií vyžadujú JavaScript. Pravidlo môžete naďalej upravovať priamo v textovom poli vyššie."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:602
-msgid "Enable COOP"
-msgstr ""
-"Zapnúť COOP"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:604
-msgid "Preserve compatible pop-up relationships (same-origin-allow-popups)"
-msgstr ""
-"Zachovať kompatibilné vzťahy s vyskakovacími oknami "
-"(same-origin-allow-popups)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:605
-msgid "Isolate this page from cross-origin documents (same-origin)"
-msgstr ""
-"Izolovať túto stránku od dokumentov z iného pôvodu (same-origin)"
+msgid "The buttons add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature."
+msgstr "Tlačidlá pridávajú alebo odstraňujú direktívy feature=(). Vlastné zoznamy povolení a ostatné direktívy zostanú zachované. Napríklad camera=(self) povoľuje prístup tejto stránke a blokuje ostatné originy. Podpora v prehliadačoch sa líši podľa funkcie."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:606
-msgid "No COOP isolation (unsafe-none)"
-msgstr ""
-"Bez izolácie COOP (unsafe-none)"
+msgid "Cross-Origin-Opener-Policy"
+msgstr "Cross-Origin-Opener-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:608
-msgid "Controls whether this page shares a browsing context with pages opened from other origins. A restrictive setting can affect OAuth, payment, login and other popup-based integrations."
-msgstr ""
-"Určuje, či táto stránka zdieľa kontext prehliadania so stránkami otvorenými "
-"z iných pôvodov. Prísne nastavenie môže ovplyvniť integrácie OAuth, platby, "
-"prihlasovanie a ďalšie integrácie využívajúce vyskakovacie okná."
+#: includes/class-playful-sparkle-security-headers-admin.php:609
+msgid "Enable COOP"
+msgstr "Povoliť COOP"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:611
+msgid "Preserve compatible pop-up relationships (same-origin-allow-popups)"
+msgstr "Zachovať kompatibilné vzťahy vyskakovacích okien (same-origin-allow-popups)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:612
-msgid "Cross-Origin-Resource-Policy"
-msgstr ""
-"Cross-Origin-Resource-Policy"
+msgid "Isolate this page from cross-origin documents (same-origin)"
+msgstr "Izolovať túto stránku od dokumentov cross-origin (same-origin)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:613
+msgid "No COOP isolation (unsafe-none)"
+msgstr "Bez izolácie COOP (unsafe-none)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:615
-msgid "Enable CORP"
-msgstr ""
-"Zapnúť CORP"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:617
-msgid "Allow same-site loading, including eligible related subdomains (same-site)"
-msgstr ""
-"Povoliť načítanie z rovnakej lokality vrátane príslušných súvisiacich "
-"subdomén (same-site)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:618
-msgid "Allow loading only from this exact origin (same-origin)"
-msgstr ""
-"Povoliť načítanie iba z tohto presného pôvodu (same-origin)"
+msgid "Controls whether this page shares a browsing context with pages opened from other origins. A restrictive setting can affect OAuth, payment, login and other popup-based integrations."
+msgstr "Určuje, či táto stránka zdieľa kontext prehliadania so stránkami otvorenými z iných originov. Prísne nastavenie môže ovplyvniť integrácie OAuth, platby, prihlasovanie a ďalšie integrácie využívajúce vyskakovacie okná."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:619
-msgid "Allow cross-origin loading (cross-origin)"
-msgstr ""
-"Povoliť načítanie z iného pôvodu (cross-origin)"
+msgid "Cross-Origin-Resource-Policy"
+msgstr "Cross-Origin-Resource-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:621
-msgid "Controls whether other websites can load this site’s resources in no-CORS contexts. A restrictive setting can break externally embedded images, scripts and other resources."
-msgstr ""
-"Určuje, či môžu iné webové stránky načítavať prostriedky tejto stránky v "
-"kontextoch bez CORS. Prísne nastavenie môže narušiť externe vložené obrázky, "
-"skripty a ďalšie prostriedky."
+#: includes/class-playful-sparkle-security-headers-admin.php:622
+msgid "Enable CORP"
+msgstr "Povoliť CORP"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:624
+msgid "Allow same-site loading, including eligible related subdomains (same-site)"
+msgstr "Povoliť načítavanie z rovnakej stránky vrátane povolených súvisiacich subdomén (same-site)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:625
-msgid "Cross-Origin-Embedder-Policy"
-msgstr ""
-"Cross-Origin-Embedder-Policy"
+msgid "Allow loading only from this exact origin (same-origin)"
+msgstr "Povoliť načítavanie iba z tohto presného originu (same-origin)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:626
+msgid "Allow cross-origin loading (cross-origin)"
+msgstr "Povoliť načítavanie cross-origin (cross-origin)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:628
-msgid "Enable COEP on front-end HTML"
-msgstr ""
-"Zapnúť COEP v HTML frontendu"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:629
-msgid "Policy value"
-msgstr ""
-"Hodnota pravidla"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:631
-msgid "No cross-origin embedding restrictions (unsafe-none)"
-msgstr ""
-"Bez obmedzení vkladania z iného pôvodu (unsafe-none)"
+msgid "Controls whether other websites can load this site’s resources in no-CORS contexts. A restrictive setting can break externally embedded images, scripts and other resources."
+msgstr "Určuje, či môžu iné webové stránky načítavať prostriedky tejto stránky v kontextoch no-CORS. Prísne nastavenie môže narušiť externé vkladanie obrázkov, skriptov a ďalších prostriedkov."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:632
-msgid "Require resources to explicitly allow cross-origin use (require-corp)"
-msgstr ""
-"Prostriedky musia výslovne povoliť použitie z iného pôvodu (require-corp)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:633
-msgid "Load eligible cross-origin resources without credentials (credentialless)"
-msgstr ""
-"Načítať oprávnené prostriedky z iného pôvodu bez prihlasovacích údajov "
-"(credentialless)"
+msgid "Cross-Origin-Embedder-Policy"
+msgstr "Cross-Origin-Embedder-Policy"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:635
+msgid "Enable COEP on front-end HTML"
+msgstr "Povoliť COEP pre HTML front-endu"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:636
+msgid "Policy value"
+msgstr "Hodnota pravidla"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:638
+msgid "No cross-origin embedding restrictions (unsafe-none)"
+msgstr "Bez obmedzení vkladania cross-origin (unsafe-none)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:639
+msgid "Require resources to explicitly allow cross-origin use (require-corp)"
+msgstr "Prostriedky musia výslovne povoľovať použitie cross-origin (require-corp)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:640
+msgid "Load eligible cross-origin resources without credentials (credentialless)"
+msgstr "Načítať povolené prostriedky cross-origin bez prihlasovacích údajov (credentialless)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:642
 msgid "Controls which cross-origin resources a page may embed. The stricter options can block or change third-party resource loading. Keep this policy disabled unless you need cross-origin isolation and have tested all external resources."
-msgstr ""
-"Určuje, ktoré prostriedky z iného pôvodu môže stránka vložiť. Prísnejšie "
-"možnosti môžu blokovať alebo meniť načítavanie zdrojov tretích strán. Toto "
-"pravidlo nechajte vypnuté, pokiaľ nepotrebujete izoláciu od iného pôvodu a "
-"nevyskúšali ste všetky externé prostriedky."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:641
-msgid "HTTP Strict Transport Security (HSTS)"
-msgstr ""
-"HTTP Strict Transport Security (HSTS)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:643
-msgid "HSTS can make a site unreachable when HTTPS or its certificate is misconfigured."
-msgstr ""
-"HSTS môže zneprístupniť stránku, ak je HTTPS alebo jeho certifikát nesprávne "
-"nakonfigurovaný."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:643
-msgid "Browsers remember the policy for its max-age. Turning this plugin off does not immediately clear an HSTS policy already stored by visitors’ browsers."
-msgstr ""
-"Prehliadače si zapamätajú pravidlo na dobu určenú hodnotou max-age. Vypnutie "
-"tohto doplnku okamžite nevymaže pravidlo HSTS, ktoré už majú uložené "
-"prehliadače návštevníkov."
+msgstr "Určuje, ktoré prostriedky cross-origin môže stránka vložiť. Prísnejšie možnosti môžu blokovať alebo meniť načítavanie prostriedkov tretích strán. Toto pravidlo nechajte vypnuté, pokiaľ nepotrebujete izoláciu cross-origin a nevyskúšali ste všetky externé prostriedky."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:648
+msgid "HTTP Strict Transport Security (HSTS)"
+msgstr "HTTP Strict Transport Security (HSTS)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:650
+msgid "HSTS can make a site unreachable when HTTPS or its certificate is misconfigured."
+msgstr "HSTS môže spôsobiť nedostupnosť stránky, ak je HTTPS alebo certifikát nesprávne nakonfigurovaný."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:650
+msgid "Browsers remember the policy for its max-age. Turning this plugin off does not immediately clear an HSTS policy already stored by visitors’ browsers."
+msgstr "Prehliadače si zapamätajú pravidlo na dobu určenú hodnotou max-age. Vypnutím tohto doplnku sa pravidlo HSTS už uložené v prehliadačoch návštevníkov okamžite nevymaže."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:655
 msgid "Enable HSTS"
-msgstr ""
-"Zapnúť HSTS"
+msgstr "Povoliť HSTS"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:651
+#: includes/class-playful-sparkle-security-headers-admin.php:658
 msgid "Send Strict-Transport-Security on HTTPS requests"
-msgstr ""
-"Odosielať Strict-Transport-Security pri požiadavkách HTTPS"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:652
-msgid "Disabled by default. The plugin will not send HSTS unless WordPress recognizes the current request as HTTPS."
-msgstr ""
-"Predvolene vypnuté. Doplnok odošle HSTS iba vtedy, keď WordPress rozpozná "
-"aktuálnu požiadavku ako HTTPS."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:656
-msgid "HSTS max-age"
-msgstr ""
-"HSTS max-age"
+msgstr "Odosielať Strict-Transport-Security pri požiadavkách HTTPS"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:659
-msgid "Remove a previously stored HSTS policy (0 seconds)"
-msgstr ""
-"Odstrániť predtým uložené pravidlo HSTS (0 sekúnd)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:660
-msgid "Short test period — 5 minutes"
-msgstr ""
-"Krátke testovacie obdobie – 5 minút"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:661
-msgid "1 day"
-msgstr ""
-"1 deň"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:662
-msgid "1 week"
-msgstr ""
-"1 týždeň"
+msgid "Disabled by default. The plugin will not send HSTS unless WordPress recognizes the current request as HTTPS."
+msgstr "Predvolene vypnuté. Doplnok odošle HSTS iba vtedy, keď WordPress rozpozná aktuálnu požiadavku ako HTTPS."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:663
-msgid "30 days"
-msgstr ""
-"30 dní"
+msgid "HSTS max-age"
+msgstr "HSTS max-age"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:664
-msgid "1 year"
-msgstr ""
-"1 rok"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:665
-msgid "2 years"
-msgstr ""
-"2 roky"
+#: includes/class-playful-sparkle-security-headers-admin.php:666
+msgid "Remove a previously stored HSTS policy (0 seconds)"
+msgstr "Odstrániť predtým uložené pravidlo HSTS (0 sekúnd)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:667
-msgid "Start with a short duration. Increase it only after confirming that the entire site consistently works over HTTPS. Choose 0 seconds to send a removal policy to browsers that previously cached HSTS for this host."
-msgstr ""
-"Začnite s krátkym trvaním. Predĺžte ho až po potvrdení, že celá stránka "
-"spoľahlivo funguje cez HTTPS. Vyberte 0 sekúnd, ak chcete odoslať pravidlo "
-"na odstránenie prehliadačom, ktoré predtým uložili HSTS pre tohto hostiteľa."
+msgid "Short test period — 5 minutes"
+msgstr "Krátke testovacie obdobie – 5 minút"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:668
+msgid "1 day"
+msgstr "1 deň"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:669
+msgid "1 week"
+msgstr "1 týždeň"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:670
+msgid "30 days"
+msgstr "30 dní"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:671
-msgid "Subdomains and preload"
-msgstr ""
-"Subdomény a preload"
+msgid "1 year"
+msgstr "1 rok"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:672
+msgid "2 years"
+msgstr "2 roky"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:674
-msgid "Include all subdomains"
-msgstr ""
-"Zahrnúť všetky subdomény"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:675
-msgid "Enable only when every current and future subdomain supports HTTPS with a valid certificate."
-msgstr ""
-"Zapnite iba vtedy, ak všetky súčasné aj budúce subdomény podporujú HTTPS s "
-"platným certifikátom."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:677
-msgid "Add the preload directive"
-msgstr ""
-"Pridať direktívu preload"
+msgid "Start with a short duration. Increase it only after confirming that the entire site consistently works over HTTPS. Choose 0 seconds to send a removal policy to browsers that previously cached HSTS for this host."
+msgstr "Začnite s krátkym obdobím. Predĺžte ho až po potvrdení, že celá stránka spoľahlivo funguje cez HTTPS. Výberom 0 sekúnd odošlete pravidlo na odstránenie prehliadačom, ktoré predtým uložili HSTS pre tohto hostiteľa."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:678
-msgid "I confirm that all subdomains support HTTPS and I understand preload removal can take time."
-msgstr ""
-"Potvrdzujem, že všetky subdomény podporujú HTTPS a rozumiem, že odstránenie "
-"z preload zoznamu môže určitý čas trvať."
+msgid "Subdomains and preload"
+msgstr "Subdomény a predbežné načítanie"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:679
-msgid "Preload requires at least one year of max-age and includeSubDomains. Adding this token does not submit your domain to browser preload lists."
-msgstr ""
-"Preload vyžaduje hodnotu max-age aspoň na jeden rok a includeSubDomains. "
-"Pridaním tohto tokenu sa vaša doména neodošle do zoznamov preload v "
-"prehliadačoch."
+#: includes/class-playful-sparkle-security-headers-admin.php:681
+msgid "Include all subdomains"
+msgstr "Zahrnúť všetky subdomény"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:679
-msgid "Read the HSTS preload requirements"
-msgstr ""
-"Prečítať požiadavky HSTS preload"
+#: includes/class-playful-sparkle-security-headers-admin.php:682
+msgid "Enable only when every current and future subdomain supports HTTPS with a valid certificate."
+msgstr "Povoľte iba vtedy, ak každá súčasná aj budúca subdoména podporuje HTTPS s platným certifikátom."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:684
+msgid "Add the preload directive"
+msgstr "Pridať direktívu preload"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:685
+msgid "I confirm that all subdomains support HTTPS and I understand preload removal can take time."
+msgstr "Potvrdzujem, že všetky subdomény podporujú HTTPS a rozumiem, že odstránenie z predbežného zoznamu môže určitý čas trvať."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:686
+msgid "Preload requires at least one year of max-age and includeSubDomains. Adding this token does not submit your domain to browser preload lists."
+msgstr "Preload vyžaduje hodnotu max-age aspoň na jeden rok a includeSubDomains. Pridaním tohto tokenu sa vaša doména neodošle do zoznamov predbežného načítania prehliadačov."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:686
+msgid "Read the HSTS preload requirements"
+msgstr "Prečítať požiadavky HSTS preload"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:692
 msgid "Save settings"
-msgstr ""
-"Uložiť nastavenia"
+msgstr "Uložiť nastavenia"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:700
+#: includes/class-playful-sparkle-security-headers-admin.php:707
 msgid "CSP controls which sources a browser may load for a document. A restrictive policy can block scripts, styles, images, fonts, frames, payments, analytics and WordPress editor features."
-msgstr ""
-"CSP určuje, z ktorých zdrojov môže prehliadač načítavať prostriedky pre "
-"dokument. Prísne pravidlo môže blokovať skripty, štýly, obrázky, písma, "
-"rámce, platby, analytiku a funkcie editora WordPress."
+msgstr "CSP určuje, z ktorých zdrojov môže prehliadač načítavať prostriedky dokumentu. Prísne pravidlo môže blokovať skripty, štýly, obrázky, písma, rámce, platby, analytické nástroje a funkcie editora WordPress."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:703
+#: includes/class-playful-sparkle-security-headers-admin.php:710
 msgid "Use Report-Only before enforcement."
-msgstr ""
-"Pred vynucovaním najprv použite režim Report-Only."
+msgstr "Pred vynucovaním pravidla najprv použite režim Report-Only."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:703
+#: includes/class-playful-sparkle-security-headers-admin.php:710
 msgid "Start with a policy that reflects your site, observe reports, update the policy, and test key workflows before switching to enforcement. This plugin does not automatically discover every dependency or guarantee a policy will be compatible."
-msgstr ""
-"Začnite pravidlom, ktoré zodpovedá vašej stránke, sledujte hlásenia, upravte "
-"pravidlo a pred prechodom na vynucovanie otestujte dôležité procesy. Tento "
-"doplnok automaticky neobjaví všetky závislosti a nezaručuje kompatibilitu "
-"pravidla."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:708
-msgid "Policy presets"
-msgstr ""
-"Prednastavené pravidlá"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:709
-msgid "Choose a starting policy instead of writing every directive manually. Applying a preset replaces the policy field and switches CSP to Report-Only. Review and customize it for your site before considering enforcement."
-msgstr ""
-"Vyberte si východiskové pravidlo namiesto ručného zadávania každej "
-"direktívy. Použitím predlohy sa nahradí obsah poľa pravidla a CSP sa prepne "
-"do režimu Report-Only. Pred zvážením vynucovania predlohu skontrolujte a "
-"prispôsobte svojej stránke."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:711
-msgid "Choose a CSP preset"
-msgstr ""
-"Vybrať predlohu CSP"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:713
-msgid "Select a preset"
-msgstr ""
-"Vybrať predlohu"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:714
-msgid "Safe default — strict same-origin starter"
-msgstr ""
-"Bezpečné predvolené nastavenie – prísny základ same-origin"
+msgstr "Začnite pravidlom, ktoré zodpovedá vašej stránke, sledujte hlásenia, upravte pravidlo a pred prechodom na vynucovanie otestujte dôležité procesy. Tento doplnok automaticky neobjaví všetky závislosti a nezaručuje kompatibilitu pravidla s vašou stránkou."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:715
-msgid "Optimal baseline — balanced HTTPS compatibility"
-msgstr ""
-"Optimálny základ – vyvážená kompatibilita s HTTPS"
+msgid "Policy presets"
+msgstr "Predvoľby pravidiel"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:716
-msgid "Reset — clear the policy and disable CSP"
-msgstr ""
-"Obnoviť – vymazať pravidlo a vypnúť CSP"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:718
-msgid "Apply preset"
-msgstr ""
-"Použiť predlohu"
+msgid "Choose a starting policy instead of writing every directive manually. Applying a preset replaces the policy field and switches CSP to Report-Only. Review and customize it for your site before considering enforcement."
+msgstr "Vyberte si východiskové pravidlo namiesto ručného zadávania každej direktívy. Použitím predvoľby sa nahradí obsah poľa pravidla a CSP sa prepne do režimu Report-Only. Pred prípadným vynucovaním predvoľbu skontrolujte a prispôsobte svojej stránke."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:720
-msgid "There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically."
-msgstr ""
-"Neexistuje univerzálne optimálne CSP. Vyvážená predloha povoľuje prostriedky "
-"z pôvodov HTTPS, aby sa obmedzili problémy s kompatibilitou. Všeobecné "
-"zdroje by ste však mali nahradiť konkrétnymi dôveryhodnými pôvodmi. Predlohy "
-"sa nikdy automaticky nevynucujú."
+msgid "Choose a CSP preset"
+msgstr "Vybrať predvoľbu CSP"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:723
+msgid "Select a preset"
+msgstr "Vybrať predvoľbu"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:724
-msgid "Policy mode"
-msgstr ""
-"Režim pravidla"
+msgid "Safe default — strict same-origin starter"
+msgstr "Bezpečný základ – prísne východisko same-origin"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:727
-msgid "Disabled — do not send a Content Security Policy"
-msgstr ""
-"Vypnuté – neodosielať Content Security Policy"
+#: includes/class-playful-sparkle-security-headers-admin.php:725
+msgid "Optimal baseline — balanced HTTPS compatibility"
+msgstr "Optimálny základ – vyvážená kompatibilita s HTTPS"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:726
+msgid "Reset — clear the policy and disable CSP"
+msgstr "Obnoviť – vymazať pravidlo a vypnúť CSP"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:728
-msgid "Monitor only — report violations without blocking (recommended first step)"
-msgstr ""
-"Iba monitorovanie – oznamovať porušenia bez blokovania (odporúčaný prvý "
-"krok)"
+msgid "Apply preset"
+msgstr "Použiť predvoľbu"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:729
-msgid "Enforce — block resources that violate the policy"
-msgstr ""
-"Vynucovať – blokovať prostriedky, ktoré porušujú pravidlo"
+msgid "There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically."
+msgstr "Neexistuje univerzálne optimálne CSP. Vyvážená predvoľba povoľuje prostriedky z originov HTTPS, aby sa znížili problémy s kompatibilitou. Široko definované zdroje by ste však mali nahradiť konkrétnymi dôveryhodnými originmi. Predvoľby sa nikdy nevynucujú automaticky."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:731
-msgid "The policy is applied to front-end HTML responses only. It is not applied to wp-admin, the login screen, REST responses or AJAX responses."
-msgstr ""
-"Pravidlo sa uplatňuje iba na HTML odpovede frontendu. Nevzťahuje sa na "
-"wp-admin, prihlasovaciu obrazovku, odpovede REST ani odpovede AJAX."
+#: includes/class-playful-sparkle-security-headers-admin.php:733
+msgid "Policy mode"
+msgstr "Režim pravidla"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:735
-msgid "CSP policy"
-msgstr ""
-"Pravidlo CSP"
+#: includes/class-playful-sparkle-security-headers-admin.php:736
+msgid "Disabled — do not send a Content Security Policy"
+msgstr "Vypnuté – neodosielať Content Security Policy"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:737
+msgid "Monitor only — report violations without blocking (recommended first step)"
+msgstr "Iba monitorovanie – nahlasovať porušenia bez blokovania (odporúčané ako prvý krok)"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:738
-msgid "Enter a semicolon-separated CSP policy. This field is validated against header-injection characters and a conservative token grammar. Validation does not guarantee that the policy is effective or compatible with your site."
-msgstr ""
-"Zadajte pravidlo CSP s direktívami oddelenými bodkočiarkami. Toto pole sa "
-"kontroluje na znaky umožňujúce vloženie hlavičky a podľa konzervatívnej "
-"gramatiky tokenov. Validácia nezaručuje, že pravidlo bude účinné alebo "
-"kompatibilné s vašou stránkou."
+msgid "Enforce — block resources that violate the policy"
+msgstr "Vynucovanie – blokovať prostriedky, ktoré porušujú pravidlo"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:742
-msgid "Enforcement confirmation"
-msgstr ""
-"Potvrdenie vynucovania"
+#: includes/class-playful-sparkle-security-headers-admin.php:740
+msgid "The policy is applied to front-end HTML responses only. It is not applied to wp-admin, the login screen, REST responses or AJAX responses."
+msgstr "Pravidlo sa uplatňuje iba na HTML odpovede front-endu. Nevzťahuje sa na wp-admin, prihlasovaciu obrazovku, odpovede REST ani odpovede AJAX."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:744
-msgid "I have tested this policy in Report-Only mode and understand that enforcement can block site functionality."
-msgstr ""
-"Toto pravidlo som otestoval v režime Report-Only a rozumiem, že jeho "
-"vynucovanie môže blokovať funkcie stránky."
+msgid "CSP policy"
+msgstr "Pravidlo CSP"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:745
-msgid "If this confirmation is not checked when saving Enforce mode, the policy is saved as Report-Only instead."
-msgstr ""
-"Ak pri ukladaní režimu Vynucovať nie je toto potvrdenie začiarknuté, "
-"pravidlo sa namiesto toho uloží v režime Report-Only."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:750
-msgid "Local reporting endpoint"
-msgstr ""
-"Lokálny koncový bod na hlásenia"
+#: includes/class-playful-sparkle-security-headers-admin.php:747
+msgid "Enter a semicolon-separated CSP policy. This field is validated against header-injection characters and a conservative token grammar. Validation does not guarantee that the policy is effective or compatible with your site."
+msgstr "Zadajte pravidlo CSP, v ktorom sú direktívy oddelené bodkočiarkami. Toto pole sa kontroluje na znaky umožňujúce vloženie hlavičky a podľa konzervatívnej gramatiky tokenov. Validácia nezaručuje, že pravidlo bude účinné alebo kompatibilné s vašou stránkou."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:751
-msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
-msgstr ""
-"Keď je CSP zapnuté, tento doplnok sprístupní koncový bod Reporting API v "
-"rámci rovnakej lokality. Hlásenia sa normalizujú a ukladajú lokálne; surové "
-"údaje ani IP adresy návštevníkov sa neuchovávajú."
+msgid "Enforcement confirmation"
+msgstr "Potvrdenie vynucovania"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:753
-msgid "Check endpoint status"
-msgstr ""
-"Skontrolovať stav koncového bodu"
+msgid "I have tested this policy in Report-Only mode and understand that enforcement can block site functionality."
+msgstr "Toto pravidlo som otestoval v režime Report-Only a rozumiem, že jeho vynucovanie môže blokovať funkcie stránky."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:754
+msgid "If this confirmation is not checked when saving Enforce mode, the policy is saved as Report-Only instead."
+msgstr "Ak pri ukladaní režimu Vynucovanie nie je toto potvrdenie začiarknuté, pravidlo sa namiesto toho uloží v režime Report-Only."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:759
+msgid "Local reporting endpoint"
+msgstr "Lokálny koncový bod na nahlasovanie"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:760
+msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
+msgstr "Ak je CSP povolené, tento doplnok sprístupní koncový bod Reporting API v rámci rovnakej stránky (same-site). Hlásenia sa normalizujú a ukladajú lokálne. Nespracované údaje ani IP adresy návštevníkov sa neuchovávajú."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:762
+msgid "Check endpoint status"
+msgstr "Skontrolovať stav koncového bodu"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:763
 msgid "Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
-msgstr ""
-"Otvorením tejto adresy URL sa odošle požiadavka GET a vráti sa odpoveď so "
-"stavom iba na čítanie. Prehliadače odosielajú skutočné hlásenia CSP pomocou "
-"metódy POST. Hlásenia sa prijímajú iba vtedy, keď je CSP zapnuté v režime "
-"Report-Only alebo Vynucovať. Koncový bod je zámerne verejný, pretože "
-"prehliadače odosielajú hlásenia bez prihlásenia do WordPress. Uplatňujú sa "
-"limity veľkosti požiadaviek, frekvencie požiadaviek a maximálneho počtu "
-"uchovávaných hlásení."
+msgstr "Otvorením tejto URL sa odošle požiadavka GET a vráti sa odpoveď so stavom iba na čítanie. Prehliadače odosielajú skutočné hlásenia CSP pomocou POST. Hlásenia sa prijímajú iba vtedy, keď je CSP povolené v režime Report-Only alebo Vynucovanie. Koncový bod je zámerne verejný, pretože prehliadače odosielajú hlásenia bez prihlásenia do WordPressu. Uplatňujú sa limity veľkosti požiadaviek, obmedzenie frekvencie a limitované uchovávanie hlásení."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:755
+#: includes/class-playful-sparkle-security-headers-admin.php:764
 msgid "Save CSP settings"
-msgstr ""
-"Uložiť nastavenia CSP"
+msgstr "Uložiť nastavenia CSP"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:769
+#: includes/class-playful-sparkle-security-headers-admin.php:778
 msgid "Email notifications"
-msgstr ""
-"E-mailové upozornenia"
+msgstr "E-mailové upozornenia"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:770
+#: includes/class-playful-sparkle-security-headers-admin.php:779
 msgid "Notifications use the WordPress mail system configured by your site. No external monitoring account or paid service is required."
-msgstr ""
-"Upozornenia využívajú poštový systém WordPress nakonfigurovaný na vašej "
-"stránke. Nie je potrebný externý monitorovací účet ani platená služba."
+msgstr "Upozornenia využívajú poštový systém WordPress nakonfigurovaný na vašej stránke. Nie je potrebný externý monitorovací účet ani platená služba."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:777
+#: includes/class-playful-sparkle-security-headers-admin.php:786
 msgid "CSP violation email alerts"
-msgstr ""
-"E-mailové upozornenia pri porušení CSP"
+msgstr "E-mailové upozornenia na porušenia CSP"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:780
+#: includes/class-playful-sparkle-security-headers-admin.php:789
 msgid "Email me when a CSP violation report is received"
-msgstr ""
-"Upozorniť ma e-mailom pri prijatí hlásenia o porušení CSP"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:781
-msgid "Notifications are rate-limited to one email per hour to avoid flooding your inbox."
-msgstr ""
-"Počet upozornení je obmedzený na jeden e-mail za hodinu, aby nedošlo k "
-"zahlteniu vašej schránky."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:785
-msgid "Notification recipient"
-msgstr ""
-"Príjemca upozornení"
+msgstr "Poslať mi e-mail pri prijatí hlásenia o porušení CSP"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:790
+msgid "Notifications are rate-limited to one email per hour to avoid flooding your inbox."
+msgstr "Počet upozornení je obmedzený na jeden e-mail za hodinu, aby nedošlo k zahlteniu vašej schránky."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:794
+msgid "Notification recipient"
+msgstr "Príjemca upozornení"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:799
 msgid "Save notification settings"
-msgstr ""
-"Uložiť nastavenia upozornení"
+msgstr "Uložiť nastavenia upozornení"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:796
+#: includes/class-playful-sparkle-security-headers-admin.php:805
 msgid "Send test email"
-msgstr ""
-"Odoslať testovací e-mail"
+msgstr "Odoslať testovací e-mail"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:800
+#: includes/class-playful-sparkle-security-headers-admin.php:809
 msgid "Recent CSP reports"
-msgstr ""
-"Nedávne hlásenia CSP"
+msgstr "Nedávne hlásenia CSP"
 
 #. translators: %1$s: Maximum number of normalized Content Security Policy reports stored by the plugin.
-#: includes/class-playful-sparkle-security-headers-admin.php:804
+#: includes/class-playful-sparkle-security-headers-admin.php:813
 #, php-format
 msgid "The plugin stores up to %1$s normalized reports locally. Older records are displaced as new reports arrive; records are not automatically deleted by age. Reports contain origins and policy directives, not full URLs, query strings, raw request bodies or visitor IP addresses."
-msgstr ""
-"Doplnok lokálne ukladá najviac %1$s normalizovaných hlásení. Staršie záznamy "
-"sa pri príchode nových hlásení postupne nahrádzajú; podľa veku sa "
-"automaticky neodstraňujú. Hlásenia obsahujú pôvody a direktívy pravidiel, "
-"nie úplné adresy URL, reťazce dotazov, surové telá požiadaviek ani IP adresy "
-"návštevníkov."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:810
-msgid "No CSP reports have been received."
-msgstr ""
-"Zatiaľ neboli prijaté žiadne hlásenia CSP."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:815
-msgid "Received (UTC)"
-msgstr ""
-"Prijaté (UTC)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:816
-msgid "Directive"
-msgstr ""
-"Direktíva"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:817
-msgid "Blocked origin"
-msgstr ""
-"Blokovaný pôvod"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:818
-msgid "Document origin"
-msgstr ""
-"Pôvod dokumentu"
+msgstr "Doplnok lokálne ukladá až %1$s normalizovaných hlásení. Staršie záznamy sa nahrádzajú novými; automaticky sa nemažú na základe veku. Hlásenia obsahujú originy a direktívy pravidiel, nie úplné URL, reťazce dopytov, nespracované telá požiadaviek ani IP adresy návštevníkov."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:819
+msgid "No CSP reports have been received."
+msgstr "Neboli prijaté žiadne hlásenia CSP."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:824
+msgid "Received (UTC)"
+msgstr "Prijaté (UTC)"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:825
+msgid "Directive"
+msgstr "Direktíva"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:826
+msgid "Blocked origin"
+msgstr "Blokovaný origin"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:827
+msgid "Document origin"
+msgstr "Origin dokumentu"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:828
 msgid "Disposition"
-msgstr ""
-"Spôsob spracovania"
+msgstr "Spôsob uplatnenia"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:839
+#: includes/class-playful-sparkle-security-headers-admin.php:848
 msgid "Clear stored reports"
-msgstr ""
-"Vymazať uložené hlásenia"
+msgstr "Vymazať uložené hlásenia"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:851
+#: includes/class-playful-sparkle-security-headers-admin.php:860
 msgid "Does this plugin make my website completely secure?"
-msgstr ""
-"Zabezpečí tento doplnok úplnú bezpečnosť mojej stránky?"
+msgstr "Zabezpečí tento doplnok moju webovú stránku úplne?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:851
+#: includes/class-playful-sparkle-security-headers-admin.php:860
 msgid "No. Security headers are one layer of defense-in-depth. They do not replace secure WordPress code, timely updates, strong authentication, least-privilege permissions, backups, input validation, output escaping or CSRF protection. This plugin does not claim to fix vulnerabilities in other plugins."
-msgstr ""
-"Nie. Bezpečnostné hlavičky predstavujú jednu vrstvu viacúrovňovej ochrany. "
-"Nenahrádzajú bezpečný kód WordPress, včasné aktualizácie, silné overovanie, "
-"oprávnenia podľa princípu najmenších privilégií, zálohy, validáciu vstupov, "
-"escapovanie výstupov ani ochranu pred CSRF. Tento doplnok netvrdí, že "
-"opravuje zraniteľnosti v iných doplnkoch."
+msgstr "Nie. Bezpečnostné hlavičky predstavujú iba jednu vrstvu viacúrovňovej ochrany. Nenahrádzajú bezpečný kód WordPress, včasné aktualizácie, silné overovanie, oprávnenia podľa princípu najmenších privilégií, zálohy, validáciu vstupov, správne escapovanie výstupov ani ochranu CSRF. Tento doplnok neopravuje zraniteľnosti v iných doplnkoch."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:852
+#: includes/class-playful-sparkle-security-headers-admin.php:861
 msgid "Why is HSTS disabled by default?"
-msgstr ""
-"Prečo je HSTS predvolene vypnuté?"
+msgstr "Prečo je HSTS predvolene vypnuté?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:852
+#: includes/class-playful-sparkle-security-headers-admin.php:861
 msgid "HSTS tells browsers to use HTTPS for future connections. If HTTPS or a certificate is not ready, visitors may be unable to reach the site. includeSubDomains can also affect every subdomain. Browsers retain an HSTS policy until its max-age expires, even after the plugin stops sending it."
-msgstr ""
-"HSTS prikazuje prehliadačom, aby pri budúcich pripojeniach používali HTTPS. "
-"Ak HTTPS alebo certifikát nie sú správne pripravené, návštevníci sa nemusia "
-"dostať na stránku. includeSubDomains môže ovplyvniť aj všetky subdomény. "
-"Prehliadače uchovávajú pravidlo HSTS až do uplynutia max-age, aj keď ho "
-"doplnok prestane odosielať."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:853
-msgid "Should I enable CSP enforcement immediately?"
-msgstr ""
-"Mám okamžite zapnúť vynucovanie CSP?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:853
-msgid "No. Start in Report-Only mode, review reports, identify legitimate scripts, styles, frames, images and other resources, and test critical workflows. Switch to enforcement only after a policy has been verified on the live site."
-msgstr ""
-"Nie. Začnite v režime Report-Only, skontrolujte hlásenia, identifikujte "
-"legitímne skripty, štýly, rámce, obrázky a ďalšie prostriedky a otestujte "
-"dôležité procesy. Na vynucovanie prejdite až po overení pravidla na aktívnej "
-"stránke."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:854
-msgid "Do security headers cover static files and cached responses?"
-msgstr ""
-"Pokrývajú bezpečnostné hlavičky aj statické súbory a odpovede z vyrovnávacej "
-"pamäte?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:854
-msgid "With PHP-only delivery, headers are applied to responses that execute WordPress. On supported Apache and LiteSpeed single-site installations, explicitly applying the managed .htaccess block allows enabled server-managed headers to cover compatible static files and cached responses handled by that server. CSP and Reporting-Endpoints remain PHP-managed. Nginx and IIS administrators can use the generated manual samples. A CDN or upstream reverse proxy must be configured separately. The verification request checks one cache-busted static WordPress asset; it is not a full-site scan."
-msgstr ""
-"Pri doručovaní výhradne cez PHP sa hlavičky aplikujú na odpovede, pri "
-"ktorých sa vykonáva WordPress. Na podporovaných samostatných inštaláciách "
-"Apache a LiteSpeed možno výslovným použitím spravovaného bloku .htaccess "
-"rozšíriť zapnuté hlavičky spravované serverom aj na kompatibilné statické "
-"súbory a odpovede z vyrovnávacej pamäte spracované týmto serverom. CSP a "
-"Reporting-Endpoints zostávajú spravované cez PHP. Správcovia Nginx a IIS "
-"môžu použiť vygenerované manuálne ukážky. CDN alebo nadradený reverzný proxy "
-"server sa musí nakonfigurovať samostatne. Overovacia požiadavka kontroluje "
-"jeden statický prostriedok WordPress s obídením vyrovnávacej pamäte; nejde o "
-"kontrolu celej stránky."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:855
-msgid "Can this plugin prevent CSRF attacks in other plugins?"
-msgstr ""
-"Dokáže tento doplnok zabrániť útokom CSRF v iných doplnkoch?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:855
-msgid "No. CSRF protection must be implemented by the application handling each state-changing action, usually with WordPress nonces and capability checks. Security headers do not automatically add nonce verification to vulnerable plugins."
-msgstr ""
-"Nie. Ochranu pred CSRF musí implementovať aplikácia, ktorá spracúva "
-"konkrétnu akciu meniacu stav, zvyčajne pomocou nonce vo WordPress a kontroly "
-"oprávnení. Bezpečnostné hlavičky automaticky nepridávajú overovanie nonce do "
-"zraniteľných doplnkov."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:856
-msgid "Does the plugin modify .htaccess or server configuration?"
-msgstr ""
-"Mení doplnok súbor .htaccess alebo konfiguráciu servera?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:856
-msgid "Only after an administrator explicitly applies server-level delivery. On supported Apache and LiteSpeed single-site installations, the plugin manages one clearly marked .htaccess block, backs up the previous file contents, verifies the resulting headers on a static WordPress asset, and rolls back if verification fails. It never writes Nginx, IIS, hosting-panel or CDN configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
-msgstr ""
-"Iba po výslovnom zapnutí doručovania na úrovni servera administrátorom. Na "
-"podporovaných samostatných inštaláciách Apache a LiteSpeed doplnok spravuje "
-"jasne označený blok .htaccess, zálohuje predchádzajúci obsah súboru, overuje "
-"výsledné hlavičky na statickom prostriedku WordPress a pri zlyhaní overenia "
-"zmeny vráti späť. Konfiguráciu Nginx, IIS, hostingových panelov ani CDN "
-"nikdy neupravuje. CSP a Reporting-Endpoints zostávajú spravované cez PHP. "
-"X-Frame-Options DENY zostáva v automatickom režime spravované cez PHP, aby "
-"sa nezmenilo správanie náhľadov WordPress v rámci celého servera."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:857
-msgid "Do I need to update server rules after changing settings?"
-msgstr ""
-"Musím po zmene nastavení aktualizovať pravidlá servera?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:857
-msgid "No. After server-level delivery has been enabled successfully, changes to supported server-managed header settings automatically regenerate and verify the managed .htaccess block. You do not need to use the manual rebuild action after every save. If an automatic update fails, the Delivery tab marks the saved settings as stale and lets you retry. Nginx and IIS samples are generated from saved settings when the Delivery tab loads, but those configurations must be applied manually."
-msgstr ""
-"Nie. Po úspešnom zapnutí doručovania na úrovni servera sa zmeny "
-"podporovaných nastavení hlavičiek spravovaných serverom automaticky "
-"premietnu do spravovaného bloku .htaccess a overia sa. Po každom uložení "
-"nemusíte používať manuálnu akciu opätovného vytvorenia. Ak automatická "
-"aktualizácia zlyhá, karta Doručovanie označí uložené nastavenia ako "
-"neaktuálne a umožní opakovanie. Ukážky pre Nginx a IIS sa generujú z "
-"uložených nastavení pri načítaní karty Doručovanie, tieto konfigurácie však "
-"treba použiť manuálne."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:858
-msgid "What happens to HSTS when I deactivate the plugin?"
-msgstr ""
-"Čo sa stane s HSTS po deaktivácii doplnku?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:858
-msgid "During deactivation, the plugin attempts to remove its managed .htaccess block. If cleanup succeeds, the server stops sending the plugin-managed HSTS header. If cleanup fails, the server directive may remain in the file and must be removed manually or by restoring the verified backup after checking for other file changes. Browsers that already received HSTS retain the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0."
-msgstr ""
-"Počas deaktivácie sa doplnok pokúsi odstrániť svoj spravovaný blok "
-".htaccess. Ak sa čistenie podarí, server prestane odosielať hlavičku HSTS "
-"spravovanú doplnkom. Ak čistenie zlyhá, direktíva servera môže zostať v "
-"súbore a bude ju potrebné odstrániť manuálne. Prípadne možno obnoviť overenú "
-"zálohu po kontrole, či v súbore nedošlo k ďalším zmenám. Prehliadače, ktoré "
-"už prijali HSTS, si pravidlo ponechajú až do uplynutia max-age. Ak chcete "
-"pravidlo v prehliadači vymazať, stránka HTTPS musí odoslať max-age=0."
-
-#: includes/class-playful-sparkle-security-headers-admin.php:859
-msgid "Are any features paid or remotely locked?"
-msgstr ""
-"Sú niektoré funkcie platené alebo vzdialene uzamknuté?"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:859
-msgid "No. All features included in Playful Sparkle Security Headers are free. The plugin has no paid tier, activation key, license server, advertising, tracking or external monitoring subscription."
-msgstr ""
-"Nie. Všetky funkcie doplnku Playful Sparkle Security Headers sú bezplatné. "
-"Doplnok nemá platenú verziu, aktivačný kľúč, licenčný server, reklamu, "
-"sledovanie ani predplatné externej monitorovacej služby."
+msgstr "HSTS prikazuje prehliadačom, aby pri budúcich pripojeniach používali HTTPS. Ak HTTPS alebo certifikát nie sú správne pripravené, návštevníci sa nemusia dostať na stránku. includeSubDomains môže ovplyvniť aj všetky subdomény. Prehliadače uchovávajú pravidlo HSTS až do uplynutia hodnoty max-age, aj keď ho doplnok prestane odosielať."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:862
+msgid "Should I enable CSP enforcement immediately?"
+msgstr "Mám okamžite povoliť vynucovanie CSP?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:862
+msgid "No. Start in Report-Only mode, review reports, identify legitimate scripts, styles, frames, images and other resources, and test critical workflows. Switch to enforcement only after a policy has been verified on the live site."
+msgstr "Nie. Začnite v režime Report-Only, skontrolujte hlásenia, identifikujte legitímne skripty, štýly, rámce, obrázky a ďalšie prostriedky a otestujte dôležité procesy. Na vynucovanie prejdite až po overení pravidla na aktívnej stránke."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:863
+msgid "Do security headers cover static files and cached responses?"
+msgstr "Vzťahujú sa bezpečnostné hlavičky aj na statické súbory a odpovede z vyrovnávacej pamäte?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:863
+msgid "With PHP-only delivery, headers are applied to responses that execute WordPress. On supported Apache and LiteSpeed single-site installations, explicitly applying the managed .htaccess block allows enabled server-managed headers to cover compatible static files and cached responses handled by that server. CSP and Reporting-Endpoints remain PHP-managed. Nginx and IIS administrators can use the generated manual samples. A CDN or upstream reverse proxy must be configured separately. The verification request checks one cache-busted static WordPress asset; it is not a full-site scan."
+msgstr "Pri doručovaní výhradne prostredníctvom PHP sa hlavičky pridávajú k odpovediam, pri ktorých sa vykonáva WordPress. Na podporovaných samostatných inštaláciách Apache a LiteSpeed možno výslovným povolením spravovaného bloku .htaccess rozšíriť povolené hlavičky spravované serverom aj na kompatibilné statické súbory a odpovede z vyrovnávacej pamäte obsluhované týmto serverom. CSP a Reporting-Endpoints zostávajú spravované prostredníctvom PHP. Správcovia Nginx a IIS môžu použiť vygenerované manuálne ukážky. CDN alebo nadradený reverzný proxy server sa musí nakonfigurovať samostatne. Overovacia požiadavka kontroluje jeden statický prostriedok WordPress s obídením vyrovnávacej pamäte. Nejde o úplnú kontrolu stránky."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:864
+msgid "Can this plugin prevent CSRF attacks in other plugins?"
+msgstr "Dokáže tento doplnok zabrániť útokom CSRF v iných doplnkoch?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:864
+msgid "No. CSRF protection must be implemented by the application handling each state-changing action, usually with WordPress nonces and capability checks. Security headers do not automatically add nonce verification to vulnerable plugins."
+msgstr "Nie. Ochranu CSRF musí implementovať aplikácia, ktorá spracúva konkrétnu akciu meniacu stav, zvyčajne pomocou nonce hodnôt WordPress a kontroly oprávnení. Bezpečnostné hlavičky automaticky nepridávajú overovanie nonce do zraniteľných doplnkov."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:865
+msgid "Does the plugin modify .htaccess or server configuration?"
+msgstr "Mení tento doplnok súbor .htaccess alebo konfiguráciu servera?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:865
+msgid "Only after an administrator explicitly applies server-level delivery. On supported Apache and LiteSpeed single-site installations, the plugin manages one clearly marked .htaccess block, backs up the previous file contents, verifies the resulting headers on a static WordPress asset, and rolls back if verification fails. It never writes Nginx, IIS, hosting-panel or CDN configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
+msgstr "Iba vtedy, keď administrátor výslovne povolí doručovanie na úrovni servera. Na podporovaných samostatných inštaláciách Apache a LiteSpeed doplnok spravuje jeden jasne označený blok .htaccess, zálohuje predchádzajúci obsah súboru, overuje výsledné hlavičky na statickom prostriedku WordPress a pri zlyhaní overenia zmeny vráti späť. Nikdy nezapisuje konfiguráciu Nginx, IIS, ovládacích panelov hostingu ani CDN. CSP a Reporting-Endpoints zostávajú spravované prostredníctvom PHP. Aj X-Frame-Options DENY zostáva v automatickom režime spravované prostredníctvom PHP, aby sa nezmenilo správanie serverových náhľadov WordPress."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:866
+msgid "Do I need to update server rules after changing settings?"
+msgstr "Musím po zmene nastavení aktualizovať pravidlá servera?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:866
+msgid "No. After server-level delivery has been enabled successfully, changes to supported server-managed header settings automatically regenerate and verify the managed .htaccess block. You do not need to use the manual rebuild action after every save. If an automatic update fails, the Delivery tab marks the saved settings as stale and lets you retry. Nginx and IIS samples are generated from saved settings when the Delivery tab loads, but those configurations must be applied manually."
+msgstr "Nie. Po úspešnom povolení doručovania na úrovni servera sa zmeny podporovaných nastavení hlavičiek spravovaných serverom automaticky premietnu do nového spravovaného bloku .htaccess a ten sa overí. Po každom uložení nemusíte používať manuálnu akciu na opätovné vytvorenie pravidiel. Ak automatická aktualizácia zlyhá, karta Doručovanie označí uložené nastavenia ako neaktuálne a umožní opakovať pokus. Ukážky pre Nginx a IIS sa generujú z uložených nastavení pri načítaní karty Doručovanie, no musia sa použiť manuálne."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:867
+msgid "What happens to HSTS when I deactivate the plugin?"
+msgstr "Čo sa stane s HSTS po deaktivácii doplnku?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:867
+msgid "During deactivation, the plugin attempts to remove its managed .htaccess block. If cleanup succeeds, the server stops sending the plugin-managed HSTS header. If cleanup fails, the server directive may remain in the file and must be removed manually or by restoring the verified backup after checking for other file changes. Browsers that already received HSTS retain the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0."
+msgstr "Počas deaktivácie sa doplnok pokúsi odstrániť svoj spravovaný blok .htaccess. Ak sa to podarí, server prestane odosielať hlavičku HSTS spravovanú doplnkom. Ak sa vyčistenie nepodarí, direktíva servera môže zostať v súbore a treba ju odstrániť manuálne. Prípadne možno obnoviť overenú zálohu po kontrole ostatných zmien v súbore. Prehliadače, ktoré už prijali HSTS, uchovávajú pravidlo až do uplynutia hodnoty max-age. Ak chcete pravidlo v prehliadači vymazať, stránka HTTPS musí odoslať max-age=0."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:868
+msgid "Are any features paid or remotely locked?"
+msgstr "Sú niektoré funkcie platené alebo vzdialene blokované?"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:868
+msgid "No. All features included in Playful Sparkle Security Headers are free. The plugin has no paid tier, activation key, license server, advertising, tracking or external monitoring subscription."
+msgstr "Nie. Všetky funkcie Playful Sparkle Security Headers sú bezplatné. Doplnok nemá platenú verziu, aktivačný kľúč, licenčný server, reklamu, sledovanie ani predplatné externej monitorovacej služby."
+
+#: includes/class-playful-sparkle-security-headers-admin.php:871
 msgid "Frequently asked questions"
-msgstr ""
-"Často kladené otázky"
+msgstr "Často kladené otázky"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:94
 msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
-msgstr ""
-"Koncový bod na hlásenia CSP je pripravený prijímať hlásenia prehliadača "
-"pomocou POST."
+msgstr "Koncový bod na nahlasovanie CSP je pripravený prijímať hlásenia prehliadačov pomocou POST."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:95
 msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
-msgstr ""
-"Koncový bod je dostupný, ale vykazovanie CSP je momentálne vypnuté. Ak "
-"chcete prijímať hlásenia, zapnite CSP v režime Report-Only alebo Vynucovať."
+msgstr "Koncový bod je dostupný, ale nahlasovanie CSP je momentálne vypnuté. Ak chcete prijímať hlásenia, povoľte CSP v režime Report-Only alebo Vynucovanie."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:114
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."
-msgstr ""
-"Vykazovanie CSP je vypnuté. Pred odoslaním hlásení zapnite CSP v režime "
-"Report-Only alebo Vynucovať."
+msgstr "Nahlasovanie CSP je vypnuté. Pred odoslaním hlásení povoľte CSP v režime Report-Only alebo Vynucovanie."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:126
 msgid "The report content type is not supported."
-msgstr ""
-"Typ obsahu hlásenia nie je podporovaný."
+msgstr "Typ obsahu hlásenia nie je podporovaný."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:136
 msgid "The report payload is empty or too large."
-msgstr ""
-"Hlásenie je prázdne alebo príliš veľké."
+msgstr "Hlásenie je prázdne alebo príliš veľké."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:146
 msgid "The report body must contain valid JSON."
-msgstr ""
-"Telo hlásenia musí obsahovať platný JSON."
+msgstr "Telo hlásenia musí obsahovať platný JSON."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:156
 msgid "The report format is not a supported CSP violation report."
-msgstr ""
-"Formát hlásenia nie je podporovaným hlásením o porušení CSP."
+msgstr "Formát hlásenia nie je podporovaným formátom hlásenia o porušení CSP."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:176
 msgid "The report does not contain recognizable violation information."
-msgstr ""
-"Hlásenie neobsahuje rozpoznateľné informácie o porušení pravidiel."
+msgstr "Hlásenie neobsahuje rozpoznateľné informácie o porušení."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:184
 msgid "Too many reports were received. Try again later."
-msgstr ""
-"Bolo prijatých príliš veľa hlásení. Skúste to znova neskôr."
+msgstr "Bolo prijatých príliš veľa hlásení. Skúste to znova neskôr."
 
 #. translators: %s: site name.
 #: includes/class-playful-sparkle-security-headers-reports.php:407
 #, php-format
 msgid "[%s] Content Security Policy report received"
-msgstr ""
-"[%s] Prijaté hlásenie Content Security Policy"
+msgstr "[%s] Prijaté hlásenie Content Security Policy"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:414
 msgid "A Content Security Policy violation report was received."
-msgstr ""
-"Bolo prijaté hlásenie o porušení Content Security Policy."
+msgstr "Bolo prijaté hlásenie o porušení Content Security Policy."
 
 #. translators: %s: Content Security Policy directive name.
 #: includes/class-playful-sparkle-security-headers-reports.php:418
 #, php-format
 msgid "Directive: %s"
-msgstr ""
-"Direktíva: %s"
+msgstr "Direktíva: %s"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:419
 #: includes/class-playful-sparkle-security-headers-reports.php:424
 #: includes/class-playful-sparkle-security-headers-reports.php:429
 msgid "Not supplied"
-msgstr ""
-"Neuvedené"
+msgstr "Neuvedené"
 
 #. translators: %s: Origin of the resource blocked by the Content Security Policy.
 #: includes/class-playful-sparkle-security-headers-reports.php:423
 #, php-format
 msgid "Blocked origin: %s"
-msgstr ""
-"Blokovaný pôvod: %s"
+msgstr "Blokovaný origin: %s"
 
 #. translators: %s: Origin of the document that reported the Content Security Policy violation.
 #: includes/class-playful-sparkle-security-headers-reports.php:428
 #, php-format
 msgid "Document origin: %s"
-msgstr ""
-"Pôvod dokumentu: %s"
+msgstr "Origin dokumentu: %s"
 
 #. translators: %s: Content Security Policy report disposition, such as report or enforce.
 #: includes/class-playful-sparkle-security-headers-reports.php:433
 #, php-format
 msgid "Disposition: %s"
-msgstr ""
-"Spôsob spracovania: %s"
+msgstr "Spôsob uplatnenia: %s"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:493
 #: includes/class-playful-sparkle-security-headers-reports.php:515
 msgid "You are not allowed to perform this action."
-msgstr ""
-"Nemáte oprávnenie vykonať túto akciu."
+msgstr "Nemáte oprávnenie vykonať túto akciu."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:526
 msgid "Playful Sparkle Security Headers: test notification"
-msgstr ""
-"Playful Sparkle Security Headers: testovacie upozornenie"
+msgstr "Playful Sparkle Security Headers: testovacie upozornenie"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:527
 msgid "Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers."
-msgstr ""
-"Vaša stránka WordPress úspešne požiadala o testovacie upozornenie z doplnku "
-"Playful Sparkle Security Headers."
+msgstr "Vaša stránka WordPress úspešne požiadala o testovacie upozornenie z doplnku Playful Sparkle Security Headers."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:97
 msgid "Unknown web server"
-msgstr ""
-"Neznámy webový server"
+msgstr "Neznámy webový server"
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:590
 msgid "Automatic .htaccess delivery is available only on detected Apache or LiteSpeed single-site installations. Use the generated Nginx/IIS instructions where applicable."
-msgstr ""
-"Automatické doručovanie cez .htaccess je dostupné iba na zistených "
-"samostatných inštaláciách Apache alebo LiteSpeed. V prípade potreby použite "
-"vygenerované pokyny pre Nginx/IIS."
+msgstr "Automatické doručovanie cez .htaccess je dostupné iba na zistených samostatných inštaláciách Apache alebo LiteSpeed. V prípade potreby použite vygenerované pokyny pre Nginx/IIS."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:596
 msgid "Enable at least one server-managed header in Settings before applying server-level delivery."
-msgstr ""
-"Pred použitím doručovania na úrovni servera zapnite v Nastaveniach aspoň "
-"jednu hlavičku spravovanú serverom."
+msgstr "Pred použitím doručovania na úrovni servera povoľte v Nastaveniach aspoň jednu hlavičku spravovanú serverom."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:610
 msgid "The website root path has changed since server delivery was installed. Automatic updates were stopped to avoid modifying a different .htaccess file. Review the previous installation path and remove its managed block manually if it still exists."
-msgstr ""
-"Cesta ku koreňovému adresáru webovej stránky sa od inštalácie serverového "
-"doručovania zmenila. Automatické aktualizácie boli zastavené, aby sa "
-"neupravoval iný súbor .htaccess. Skontrolujte predchádzajúcu cestu "
-"inštalácie a manuálne odstráňte jej spravovaný blok, ak ešte existuje."
+msgstr "Cesta ku koreňovému adresáru stránky sa od inštalácie doručovania na úrovni servera zmenila. Automatické aktualizácie boli zastavené, aby sa neupravoval iný súbor .htaccess. Skontrolujte predchádzajúcu cestu inštalácie a ak tam spravovaný blok stále existuje, odstráňte ho manuálne."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:614
 msgid "The stored .htaccess backup belongs to a different website root. Automatic updates were stopped so the original backup is not applied to the wrong file. Resolve the previous installation manually before retrying."
-msgstr ""
-"Uložená záloha .htaccess patrí inému koreňovému adresáru webovej stránky. "
-"Automatické aktualizácie boli zastavené, aby sa pôvodná záloha nepoužila na "
-"nesprávny súbor. Pred opakovaním manuálne vyriešte predchádzajúcu "
-"inštaláciu."
+msgstr "Uložená záloha .htaccess patrí inému koreňovému adresáru stránky. Automatické aktualizácie boli zastavené, aby sa pôvodná záloha neobnovila do nesprávneho súboru. Pred opakovaním pokusu manuálne vyriešte predchádzajúcu inštaláciu."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:626
 msgid "The root .htaccess file could not be read. No changes were made."
-msgstr ""
-"Súbor .htaccess v koreňovom adresári sa nepodarilo prečítať. Neboli vykonané "
-"žiadne zmeny."
+msgstr "Súbor .htaccess v koreňovom adresári sa nepodarilo prečítať. Neboli vykonané žiadne zmeny."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:630
 msgid "The .htaccess file is larger than 1 MB. Automatic editing was stopped to avoid unsafe file handling."
-msgstr ""
-"Súbor .htaccess je väčší ako 1 MB. Automatické úpravy boli zastavené, aby sa "
-"predišlo nebezpečnej manipulácii so súborom."
+msgstr "Súbor .htaccess je väčší ako 1 MB. Automatické úpravy boli zastavené, aby sa predišlo nebezpečnému spracovaniu súboru."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:637
 msgid "The existing Playful Sparkle marker block is incomplete or duplicated. No changes were made. Inspect the .htaccess file manually before retrying."
-msgstr ""
-"Existujúci označovací blok Playful Sparkle je neúplný alebo sa vyskytuje "
-"viackrát. Neboli vykonané žiadne zmeny. Pred opakovaním manuálne "
-"skontrolujte súbor .htaccess."
+msgstr "Existujúci označený blok Playful Sparkle je neúplný alebo sa v súbore nachádza duplicitne. Neboli vykonané žiadne zmeny. Pred opakovaním pokusu manuálne skontrolujte súbor .htaccess."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:663
 msgid "WordPress could not write and verify the .htaccess file. The original backup has been retained if the file may have changed; inspect the file before retrying."
-msgstr ""
-"WordPress nedokázal zapísať a overiť súbor .htaccess. Pôvodná záloha zostala "
-"zachovaná pre prípad, že sa súbor zmenil. Pred opakovaním súbor "
-"skontrolujte."
+msgstr "WordPress nedokázal zapísať a overiť súbor .htaccess. Pôvodná záloha bola zachovaná pre prípad, že sa súbor zmenil. Pred opakovaním pokusu súbor skontrolujte."
 
 #. translators: 1: verification error, 2: rollback status.
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:686
 #, php-format
 msgid "The server configuration could not be verified. %1$s. %2$s PHP delivery remains enabled for headers not already managed by a previously verified block."
-msgstr ""
-"Konfiguráciu servera sa nepodarilo overiť. %1$s. %2$s Doručovanie cez PHP "
-"zostáva zapnuté pre hlavičky, ktoré už nespravuje predtým overený blok."
+msgstr "Konfiguráciu servera sa nepodarilo overiť. %1$s. %2$s Doručovanie prostredníctvom PHP zostáva povolené pre hlavičky, ktoré už nespravuje predtým overený blok."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:688
 msgid "The previous file contents were restored."
-msgstr ""
-"Predchádzajúci obsah súboru bol obnovený."
+msgstr "Predchádzajúci obsah súboru bol obnovený."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:688
 msgid "Automatic rollback could not be confirmed. The backup has been retained for manual recovery."
-msgstr ""
-"Automatické vrátenie zmien sa nepodarilo potvrdiť. Záloha zostala zachovaná "
-"na manuálne obnovenie."
+msgstr "Automatické vrátenie zmien sa nepodarilo potvrdiť. Záloha bola zachovaná na manuálne obnovenie."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:696
 msgid "The managed server block could not be extracted for integrity tracking. PHP delivery remains enabled."
-msgstr ""
-"Spravovaný serverový blok sa nepodarilo extrahovať na kontrolu integrity. "
-"Doručovanie cez PHP zostáva zapnuté."
+msgstr "Spravovaný blok servera sa nepodarilo načítať na účely sledovania integrity. Doručovanie prostredníctvom PHP zostáva povolené."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:731
 msgid "No server-managed headers are currently enabled."
-msgstr ""
-"Momentálne nie sú zapnuté žiadne hlavičky spravované serverom."
+msgstr "Momentálne nie sú povolené žiadne hlavičky spravované serverom."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:772
 msgid "The website root path has changed since server delivery was installed. The plugin did not modify the new .htaccess file. Review the previous installation path and remove its managed block manually if it still exists."
-msgstr ""
-"Cesta ku koreňovému adresáru webovej stránky sa od inštalácie serverového "
-"doručovania zmenila. Doplnok neupravil nový súbor .htaccess. Skontrolujte "
-"predchádzajúcu cestu inštalácie a manuálne odstráňte jej spravovaný blok, ak "
-"ešte existuje."
+msgstr "Cesta ku koreňovému adresáru stránky sa od inštalácie doručovania na úrovni servera zmenila. Doplnok neupravil nový súbor .htaccess. Skontrolujte predchádzajúcu cestu inštalácie a ak tam spravovaný blok stále existuje, odstráňte ho manuálne."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:776
 msgid "The stored .htaccess backup belongs to a different website root. The plugin left the current file untouched. Resolve the previous installation manually before retrying."
-msgstr ""
-"Uložená záloha .htaccess patrí inému koreňovému adresáru webovej stránky. "
-"Doplnok ponechal aktuálny súbor bez zmien. Pred opakovaním manuálne vyriešte "
-"predchádzajúcu inštaláciu."
+msgstr "Uložená záloha .htaccess patrí inému koreňovému adresáru stránky. Doplnok ponechal aktuálny súbor bez zmien. Pred opakovaním pokusu manuálne vyriešte predchádzajúcu inštaláciu."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:795
 msgid "The .htaccess file could not be read. No changes were made."
-msgstr ""
-"Súbor .htaccess sa nepodarilo prečítať. Neboli vykonané žiadne zmeny."
+msgstr "Súbor .htaccess sa nepodarilo prečítať. Neboli vykonané žiadne zmeny."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:801
 msgid "The Playful Sparkle marker block is incomplete or duplicated. The file was left untouched."
-msgstr ""
-"Označovací blok Playful Sparkle je neúplný alebo sa vyskytuje viackrát. "
-"Súbor zostal bez zmien."
+msgstr "Označený blok Playful Sparkle je neúplný alebo sa v súbore nachádza duplicitne. Súbor zostal nezmenený."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:808
 msgid "The managed block could not be removed and verified. The backup has been retained for manual recovery."
-msgstr ""
-"Spravovaný blok sa nepodarilo odstrániť a overiť. Záloha zostala zachovaná "
-"na manuálne obnovenie."
+msgstr "Spravovaný blok sa nepodarilo odstrániť a overiť. Záloha bola zachovaná na manuálne obnovenie."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:883
 msgid "Server-level rules were removed because all server-managed headers are now disabled."
-msgstr ""
-"Pravidlá na úrovni servera boli odstránené, pretože všetky hlavičky "
-"spravované serverom sú teraz vypnuté."
+msgstr "Pravidlá na úrovni servera boli odstránené, pretože všetky hlavičky spravované serverom sú vypnuté."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:912
 msgid "The server-level header rules were updated and verified after saving your settings."
-msgstr ""
-"Pravidlá hlavičiek na úrovni servera boli po uložení nastavení aktualizované "
-"a overené."
+msgstr "Pravidlá hlavičiek na úrovni servera boli po uložení nastavení aktualizované a overené."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1053
 msgid "WordPress HTTP functions are unavailable."
-msgstr ""
-"Funkcie HTTP WordPress nie sú dostupné."
+msgstr "Funkcie HTTP vo WordPresse nie sú dostupné."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1062
 msgid "The static asset verification URL does not use the configured WordPress site origin. To prevent third-party requests, the verification request was not sent."
-msgstr ""
-"Adresa URL na overenie statického prostriedku nepoužíva nakonfigurovaný "
-"pôvod webovej stránky WordPress. Aby sa zabránilo požiadavkám tretím "
-"stranám, overovacia požiadavka sa neodoslala."
+msgstr "URL na overenie statického prostriedku nepoužíva nakonfigurovaný origin stránky WordPress. Aby sa zabránilo požiadavkám tretím stranám, overovacia požiadavka nebola odoslaná."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1076
 msgid "No enabled server header can be verified over the current connection. Open WordPress administration over HTTPS to verify HSTS, or enable another server-managed header."
-msgstr ""
-"Cez aktuálne pripojenie nemožno overiť žiadnu zapnutú serverovú hlavičku. Ak "
-"chcete overiť HSTS, otvorte administráciu WordPress cez HTTPS alebo zapnite "
-"inú hlavičku spravovanú serverom."
+msgstr "Aktuálne pripojenie neumožňuje overiť žiadnu povolenú hlavičku servera. Ak chcete overiť HSTS, otvorte administráciu WordPress cez HTTPS alebo povoľte inú hlavičku spravovanú serverom."
 
 #. translators: %s: WordPress HTTP error.
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1096
 #, php-format
 msgid "The loopback verification request failed: %s"
-msgstr ""
-"Overovacia požiadavka na lokálnu adresu zlyhala: %s"
+msgstr "Overovacia požiadavka loopback zlyhala: %s"
 
 #. translators: %d: HTTP response status code returned by the verification request.
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1109
 #, php-format
 msgid "The static asset verification request returned HTTP %d."
-msgstr ""
-"Overovacia požiadavka statického prostriedku vrátila stav HTTP %d."
+msgstr "Overovacia požiadavka statického prostriedku vrátila stavový kód HTTP %d."
 
 #. translators: %s: HTTP response header name.
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1124
 #, php-format
 msgid "The server returned more than one %s header. Server-level delivery was not enabled."
-msgstr ""
-"Server vrátil viac ako jednu hlavičku %s. Doručovanie na úrovni servera "
-"nebolo zapnuté."
+msgstr "Server vrátil viac než jednu hlavičku %s. Doručovanie na úrovni servera nebolo povolené."
 
 #. translators: 1: header name, 2: observed value.
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1138
 #, php-format
 msgid "The static asset response did not contain the expected %1$s value. Observed: %2$s. The server configuration was not accepted."
-msgstr ""
-"Odpoveď statického prostriedku neobsahovala očakávanú hodnotu %1$s. Zistená "
-"hodnota: %2$s. Konfigurácia servera nebola prijatá."
+msgstr "Odpoveď statického prostriedku neobsahovala očakávanú hodnotu %1$s. Zistená hodnota: %2$s. Konfigurácia servera nebola prijatá."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1140
 msgid "(not present)"
-msgstr ""
-"(nie je prítomné)"
+msgstr "(nie je prítomné)"
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1160
 msgid "WordPress could not determine the website root directory."
-msgstr ""
-"WordPress nedokázal určiť koreňový adresár webovej stránky."
+msgstr "WordPress nedokázal určiť koreňový adresár stránky."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1183
 msgid "WordPress does not have direct filesystem access to the site root. For safety, automatic editing was not attempted. Use the generated manual server configuration or configure WordPress filesystem access first."
-msgstr ""
-"WordPress nemá priamy prístup k súborovému systému koreňového adresára "
-"webovej stránky. Z bezpečnostných dôvodov sa automatická úprava nevykonala. "
-"Použite vygenerovanú manuálnu konfiguráciu servera alebo najprv nastavte "
-"prístup WordPress k súborovému systému."
+msgstr "WordPress nemá priamy prístup k súborovému systému v koreňovom adresári stránky. Z bezpečnostných dôvodov sa automatická úprava nevykonala. Použite vygenerovanú manuálnu konfiguráciu servera alebo najprv nastavte prístup WordPress k súborovému systému."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1187
 msgid "The WordPress Filesystem API could not be initialized. No file was changed."
-msgstr ""
-"WordPress Filesystem API sa nepodarilo inicializovať. Žiadny súbor sa "
-"nezmenil."
+msgstr "WordPress Filesystem API sa nepodarilo inicializovať. Nebol zmenený žiadny súbor."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1193
 msgid "The active WordPress filesystem transport does not support the required operations."
-msgstr ""
-"Aktívny spôsob prístupu WordPress k súborovému systému nepodporuje "
-"požadované operácie."
+msgstr "Aktívny spôsob prístupu WordPress k súborovému systému nepodporuje požadované operácie."
 
 #: includes/class-playful-sparkle-security-headers-server-delivery.php:1254
 msgid "You do not have permission to change server delivery settings."
-msgstr ""
-"Nemáte oprávnenie meniť nastavenia doručovania na úrovni servera."
+msgstr "Nemáte oprávnenie meniť nastavenia doručovania na úrovni servera."

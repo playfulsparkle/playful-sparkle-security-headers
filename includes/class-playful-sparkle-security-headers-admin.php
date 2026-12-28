@@ -498,7 +498,7 @@ final class Admin {
 			<?php settings_fields( Settings::OPTION_GROUP ); ?>
 			<table class="form-table" role="presentation">
 				<tbody>
-					<?php self::checkbox_row( 'enable_x_content_type_options', __( 'Prevent browsers from guessing file types', 'playful-sparkle-security-headers' ), __( 'Sends X-Content-Type-Options: nosniff. This prevents browsers from interpreting a file as a different content type than the server declared.', 'playful-sparkle-security-headers' ), $settings ); ?>
+					<?php self::checkbox_row( 'enable_x_content_type_options', __( 'X-Content-Type-Options', 'playful-sparkle-security-headers' ), __( 'Sends X-Content-Type-Options: nosniff. This prevents browsers from interpreting a file as a different content type than the server declared.', 'playful-sparkle-security-headers' ), $settings, __( 'Prevent browsers from guessing file types', 'playful-sparkle-security-headers' ) ); ?>
 					<tr>
 						<th scope="row"><label for="playful-sparkle-security-headers-referrer-policy"><?php esc_html_e( 'Referrer-Policy', 'playful-sparkle-security-headers' ); ?></label></th>
 						<td>
@@ -549,9 +549,12 @@ final class Admin {
 						<td>
 							<?php self::hidden_checkbox( 'enable_permissions_policy', $settings ); ?>
 							<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[enable_permissions_policy]" value="1" <?php checked( $settings['enable_permissions_policy'] ); ?>> <?php esc_html_e( 'Enable Permissions-Policy', 'playful-sparkle-security-headers' ); ?></label>
-							<p class="description" id="playful-sparkle-security-headers-permissions-help"><?php esc_html_e( 'Select a feature to add its feature=() directive to the policy below. Clear the checkbox to remove that directive. If a feature has a custom allowlist, edit it in the text field; its checkbox is disabled to avoid replacing your custom rule.', 'playful-sparkle-security-headers' ); ?></p>
+							<p class="description" id="playful-sparkle-security-headers-permissions-help"><?php esc_html_e( 'Toggle a feature to add or remove its feature=() directive in the value below. Features with custom allowlists are disabled to avoid replacing your custom rule.', 'playful-sparkle-security-headers' ); ?></p>
+							<p><label for="playful-sparkle-security-headers-permissions-policy"><?php esc_html_e( 'Permissions-Policy value', 'playful-sparkle-security-headers' ); ?></label></p>
+							<textarea class="large-text code" rows="4" id="playful-sparkle-security-headers-permissions-policy" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[permissions_policy]" aria-describedby="playful-sparkle-security-headers-permissions-help"><?php echo esc_textarea( $settings['permissions_policy'] ); ?></textarea>
 							<fieldset class="playful-sparkle-security-headers-permissions-options">
 								<legend><?php esc_html_e( 'Block browser features', 'playful-sparkle-security-headers' ); ?></legend>
+								<ul role="list">
 								<?php
 								$permission_features = array(
 									'accelerometer'             => __( 'Motion sensor (accelerometer)', 'playful-sparkle-security-headers' ),
@@ -574,25 +577,29 @@ final class Admin {
 									'xr-spatial-tracking'       => __( 'Augmented and virtual reality tracking', 'playful-sparkle-security-headers' ),
 								);
 							foreach ( $permission_features as $feature => $label ) :
+								$is_blocked = self::permission_feature_is_blocked( $settings['permissions_policy'], $feature );
 								?>
-								<p>
-									<label for="<?php echo esc_attr( 'playful-sparkle-security-headers-permission-' . $feature ); ?>">
-										<input
-											type="checkbox"
-											id="<?php echo esc_attr( 'playful-sparkle-security-headers-permission-' . $feature ); ?>"
-											data-playful-sparkle-security-headers-permission-feature="<?php echo esc_attr( $feature ); ?>"
-											aria-describedby="playful-sparkle-security-headers-permissions-help"
-											<?php checked( self::permission_feature_is_blocked( $settings['permissions_policy'], $feature ) ); ?>
-										>
-										<?php echo esc_html( $label ); ?>
-									</label>
-								</p>
+								<li>
+									<button
+										type="button"
+										class="button button-secondary<?php echo $is_blocked ? ' active' : ''; ?>"
+										id="<?php echo esc_attr( 'playful-sparkle-security-headers-permission-' . $feature ); ?>"
+										data-playful-sparkle-security-headers-permission-feature="<?php echo esc_attr( $feature ); ?>"
+										data-label="<?php echo esc_attr( $label ); ?>"
+										data-blocked-label="<?php echo esc_attr( sprintf( /* translators: %s: browser feature label. */ __( '%s (blocked)', 'playful-sparkle-security-headers' ), $label ) ); ?>"
+										data-custom-label="<?php echo esc_attr( sprintf( /* translators: %s: browser feature label. */ __( '%s (custom allowlist)', 'playful-sparkle-security-headers' ), $label ) ); ?>"
+										aria-label="<?php echo esc_attr( $is_blocked ? sprintf( /* translators: %s: browser feature label. */ __( '%s (blocked)', 'playful-sparkle-security-headers' ), $label ) : $label ); ?>"
+										aria-pressed="<?php echo $is_blocked ? 'true' : 'false'; ?>"
+										aria-describedby="playful-sparkle-security-headers-permissions-help"
+									>
+										<?php echo esc_html( $feature ); ?>
+									</button>
+								</li>
 							<?php endforeach; ?>
+								</ul>
 							</fieldset>
-							<noscript><p class="description"><?php esc_html_e( 'JavaScript is required for the feature checkboxes. You can still edit the policy directly in the text field below.', 'playful-sparkle-security-headers' ); ?></p></noscript>
-							<p><label for="playful-sparkle-security-headers-permissions-policy"><?php esc_html_e( 'Permissions-Policy value', 'playful-sparkle-security-headers' ); ?></label></p>
-							<textarea class="large-text code" rows="4" id="playful-sparkle-security-headers-permissions-policy" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[permissions_policy]"><?php echo esc_textarea( $settings['permissions_policy'] ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'The checkboxes add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature.', 'playful-sparkle-security-headers' ); ?></p>
+							<noscript><p class="description"><?php esc_html_e( 'JavaScript is required for the feature buttons. You can still edit the policy directly in the text field above.', 'playful-sparkle-security-headers' ); ?></p></noscript>
+							<p class="description"><?php esc_html_e( 'The buttons add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature.', 'playful-sparkle-security-headers' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -707,19 +714,21 @@ final class Admin {
 			<?php settings_fields( Settings::OPTION_GROUP ); ?>
 			<h3><?php esc_html_e( 'Policy presets', 'playful-sparkle-security-headers' ); ?></h3>
 			<p><?php esc_html_e( 'Choose a starting policy instead of writing every directive manually. Applying a preset replaces the policy field and switches CSP to Report-Only. Review and customize it for your site before considering enforcement.', 'playful-sparkle-security-headers' ); ?></p>
-			<p>
-				<label for="playful-sparkle-security-headers-csp-preset"><?php esc_html_e( 'Choose a CSP preset', 'playful-sparkle-security-headers' ); ?></label><br>
-				<select id="playful-sparkle-security-headers-csp-preset">
-					<option value=""><?php esc_html_e( 'Select a preset', 'playful-sparkle-security-headers' ); ?></option>
-					<option value="safe"><?php esc_html_e( 'Safe default — strict same-origin starter', 'playful-sparkle-security-headers' ); ?></option>
-					<option value="optimal"><?php esc_html_e( 'Optimal baseline — balanced HTTPS compatibility', 'playful-sparkle-security-headers' ); ?></option>
-					<option value="reset"><?php esc_html_e( 'Reset — clear the policy and disable CSP', 'playful-sparkle-security-headers' ); ?></option>
-				</select>
-				<button type="button" class="button" id="playful-sparkle-security-headers-apply-csp-preset"><?php esc_html_e( 'Apply preset', 'playful-sparkle-security-headers' ); ?></button>
-			</p>
-			<p class="description"><?php esc_html_e( 'There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically.', 'playful-sparkle-security-headers' ); ?></p>
 			<table class="form-table" role="presentation">
 				<tbody>
+					<tr>
+						<th scope="row"><label for="playful-sparkle-security-headers-csp-preset"><?php esc_html_e( 'Choose a CSP preset', 'playful-sparkle-security-headers' ); ?></label></th>
+						<td>
+							<select id="playful-sparkle-security-headers-csp-preset">
+								<option value=""><?php esc_html_e( 'Select a preset', 'playful-sparkle-security-headers' ); ?></option>
+								<option value="safe"><?php esc_html_e( 'Safe default — strict same-origin starter', 'playful-sparkle-security-headers' ); ?></option>
+								<option value="optimal"><?php esc_html_e( 'Optimal baseline — balanced HTTPS compatibility', 'playful-sparkle-security-headers' ); ?></option>
+								<option value="reset"><?php esc_html_e( 'Reset — clear the policy and disable CSP', 'playful-sparkle-security-headers' ); ?></option>
+							</select>
+							<button type="button" class="button" id="playful-sparkle-security-headers-apply-csp-preset"><?php esc_html_e( 'Apply preset', 'playful-sparkle-security-headers' ); ?></button>
+							<p class="description"><?php esc_html_e( 'There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically.', 'playful-sparkle-security-headers' ); ?></p>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row"><label for="playful-sparkle-security-headers-csp-mode"><?php esc_html_e( 'Policy mode', 'playful-sparkle-security-headers' ); ?></label></th>
 						<td>
@@ -893,15 +902,16 @@ final class Admin {
 	 * @param string $label Label.
 	 * @param string $description Description.
 	 * @param array  $settings Current settings.
+	 * @param string|null $checkbox_label Optional checkbox text.
 	 * @return void
 	 */
-	private static function checkbox_row( string $key, string $label, string $description, array $settings ): void {
+	private static function checkbox_row( string $key, string $label, string $description, array $settings, ?string $checkbox_label = null ): void {
 		?>
 		<tr>
 			<th scope="row"><?php echo esc_html( $label ); ?></th>
 			<td>
 				<?php self::hidden_checkbox( $key, $settings ); ?>
-				<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $settings[ $key ] ); ?>> <?php echo esc_html( $label ); ?></label>
+				<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $settings[ $key ] ); ?>> <?php echo esc_html( $checkbox_label ?? $label ); ?></label>
 				<p class="description"><?php echo esc_html( $description ); ?></p>
 			</td>
 		</tr>

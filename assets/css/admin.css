@@ -19,3 +19,35 @@
 .playful-sparkle-security-headers-delivery-snippet {
 	max-width: 900px;
 }
+
+.playful-sparkle-security-headers-permissions-options {
+	margin-top: 8px;
+}
+
+.playful-sparkle-security-headers-permissions-options ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 16px 0;
+}
+
+.playful-sparkle-security-headers-permissions-options legend {
+	margin-bottom: 16px;
+}
+
+.playful-sparkle-security-headers-permissions-options li {
+	margin: 0;
+}
+
+.playful-sparkle-security-headers-permissions-options .button {
+	min-height: 32px;
+	margin: 0;
+	text-align: center;
+}
+
+.playful-sparkle-security-headers-permissions-options .button.active {
+	border-color: #2271b1;
+	background: #2271b1;
+	color: #fff;
+	box-shadow: none;
+}

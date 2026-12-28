@@ -13,6 +13,8 @@ class FakeElement {
 		this.checked = false;
 		this.disabled = false;
 		this.focused = false;
+		this.className = 'button button-secondary';
+		this.attributes = {};
 	}
 
 	addEventListener( eventName, callback ) {
@@ -27,6 +29,14 @@ class FakeElement {
 
 	focus() {
 		this.focused = true;
+	}
+
+	setAttribute( name, value ) {
+		this.attributes[ name ] = value;
+	}
+
+	getAttribute( name ) {
+		return this.attributes[ name ] || null;
 	}
 }
 
@@ -44,6 +54,7 @@ const toggles = features.map(
 	( feature ) =>
 		new FakeElement( {
 			playfulSparkleSecurityHeadersPermissionFeature: feature,
+			label: feature,
 		} )
 );
 
@@ -109,24 +120,28 @@ const toggle = ( feature ) =>
 	);
 
 assert.equal(
-	toggle( 'camera' ).checked,
-	true,
+	toggle( 'camera' ).getAttribute( 'aria-pressed' ),
+	'true',
 	'empty allowlist initializes as blocked'
 );
 assert.equal(
-	toggle( 'microphone' ).checked,
-	true,
+	toggle( 'microphone' ).getAttribute( 'aria-pressed' ),
+	'true',
 	'second empty allowlist initializes as blocked'
 );
 assert.equal(
-	toggle( 'fullscreen' ).checked,
-	false,
-	'missing directive initializes unchecked'
+	toggle( 'fullscreen' ).getAttribute( 'aria-pressed' ),
+	'false',
+	'missing directive initializes inactive'
+);
+assert.match(
+	toggle( 'camera' ).className,
+	/active/,
+	'blocked feature receives active button styling'
 );
 
 // Removing a feature preserves all other known and custom directives.
-toggle( 'camera' ).checked = false;
-toggle( 'camera' ).trigger( 'change' );
+toggle( 'camera' ).trigger( 'click' );
 
 assert.equal(
 	elements[ 'playful-sparkle-security-headers-permissions-policy' ].value,
@@ -135,8 +150,7 @@ assert.equal(
 );
 
 // Adding a feature appends a full block directive.
-toggle( 'fullscreen' ).checked = true;
-toggle( 'fullscreen' ).trigger( 'change' );
+toggle( 'fullscreen' ).trigger( 'click' );
 
 assert.match(
 	elements[ 'playful-sparkle-security-headers-permissions-policy' ].value,
