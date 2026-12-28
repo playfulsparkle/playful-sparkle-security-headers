@@ -8,11 +8,11 @@ Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Configure WordPress security headers, HSTS, and Content Security Policy from a native settings screen.
+Configure, deliver, and inspect WordPress security headers, HSTS, and Content Security Policy from a native administration screen.
 
 == Description ==
 
-Playful Sparkle Security Headers helps WordPress administrators configure browser security headers from the WordPress administration area.
+Playful Sparkle Security Headers helps WordPress administrators configure browser security headers, review CSP reports, and inspect the headers and policies returned by their site.
 
 Features:
 
@@ -22,7 +22,10 @@ Features:
 * Configure Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP), and Cross-Origin-Embedder-Policy (COEP).
 * Configure Content Security Policy (CSP) in Report-Only or enforcing mode, with starter presets.
 * Receive and review normalized CSP violation reports locally, with optional rate-limited email notifications.
-* Review header settings, delivery status, and diagnostics in the WordPress administration area.
+* Run an on-demand Security Header Delivery Audit comparing configured values with response headers detected on the site homepage and a representative same-origin static stylesheet.
+* Review delivery states including matching values, missing headers, mismatches, disabled headers detected in responses, and inconclusive checks.
+* Run an on-demand CSP Policy Analysis comparing configured and detected enforced and Report-Only policies, parsing directives, flagging selected potentially unsafe source expressions, and providing recommendations.
+* Review collected CSP violation summaries grouped by directive and blocked origin, with occurrence counts separated by enforcement disposition.
 * Optionally manage a marked .htaccess block on supported Apache and LiteSpeed single-site installations.
 * Generate manual configuration samples for Nginx and Microsoft IIS.
 
@@ -32,9 +35,10 @@ Features:
 2. Activate Playful Sparkle Security Headers.
 3. Open Settings > Playful Sparkle Security Headers.
 4. Review the Dashboard and Settings sections. HSTS and CSP are disabled by default.
-5. To use server-level delivery on a supported Apache or LiteSpeed site, open the Delivery section and explicitly apply the managed .htaccess configuration after reviewing the notice.
+5. Run the Security Header Delivery Audit or CSP Policy Analysis manually from the Dashboard when you need to inspect the current responses and policies.
+6. To use server-level delivery on a supported Apache or LiteSpeed site, open the Delivery section and explicitly apply the managed .htaccess configuration after reviewing the notice.
 
-Activation does not modify .htaccess. Server-level configuration is an explicit administrator action.
+Activation does not modify .htaccess. Server-level configuration is an explicit administrator action. Diagnostic scans also run only after an administrator starts them; they do not run automatically or create a scan-history database.
 
 == Header Delivery ==
 
@@ -47,6 +51,31 @@ The plugin preserves content outside its managed markers and stores the original
 The server-level block can apply supported headers to compatible static files and cached responses handled by Apache or LiteSpeed. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options: DENY also remains PHP-managed in automatic mode.
 
 The Delivery section provides Nginx and IIS configuration samples. These must be applied by the hosting administrator. The plugin does not edit Nginx, IIS, hosting-panel, reverse-proxy, or CDN configuration.
+
+== Security Header Delivery Audit ==
+
+The Dashboard provides an on-demand audit comparing the plugin's enabled settings and configured values with HTTP response headers detected on two same-origin targets:
+
+* The site's frontend homepage.
+* A representative static CSS asset bundled with the plugin.
+
+The audit checks X-Content-Type-Options, Referrer-Policy, X-Frame-Options, Strict-Transport-Security, Permissions-Policy, COOP, CORP, COEP, CSP, and CSP Report-Only. Results distinguish matching enabled values, enabled headers not detected, mismatched values, disabled headers not detected, disabled headers detected in the response, and inconclusive checks.
+
+A header detected while its plugin setting is disabled may be supplied by the web server, another plugin, a reverse proxy, or a CDN. The audit reports the observed response; it does not identify the component that added the header. HSTS verification is inconclusive when the site's configured origin uses HTTP.
+
+This is a bounded spot check, not a crawler or complete delivery assessment. It does not inspect every page, every static file, every cache variation, or every CDN edge. A failed or inconclusive same-origin request does not by itself prove that the configured header is broken.
+
+== CSP Policy Analysis ==
+
+Run Analyze CSP from the Dashboard to compare the configured CSP mode and policy with the Content-Security-Policy and Content-Security-Policy-Report-Only response headers detected on the frontend homepage.
+
+Detected policy instances are kept separate by disposition. The analysis parses each policy's directives, identifies repeated directive names, flags selected potentially unsafe source expressions (including 'unsafe-inline', 'unsafe-eval', *, and http:), and recommends reviewing selected directives when absent, such as default-src, object-src, base-uri, frame-ancestors, and form-action.
+
+These checks are advisory and intentionally limited. They are not a complete CSP grammar validator, browser simulation, or guarantee that a policy is safe or compatible with every site feature. Multiple CSP headers are preserved as separate policies because browsers apply enforced policies together; Report-Only policies report violations but do not block resources. The analysis does not modify the configured policy.
+
+The analysis also summarizes CSP violation reports already stored by the plugin. It groups retained summaries by directive and blocked origin, shows occurrence totals, and separates enforced from Report-Only reports. The plugin retains up to 100 normalized report summaries; the analysis does not crawl the site to generate new visitor reports.
+
+Both diagnostics are initiated manually through the Dashboard. They use authenticated WordPress AJAX requests, display results in the current administration view, and do not save diagnostic scan results as history.
 
 == Important Configuration Notes ==
 
@@ -68,20 +97,25 @@ CSP reports are normalized before storage. The plugin retains up to 100 report s
 
 Stored summaries include origins and policy directives, not full URLs, query strings, raw request bodies, or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Optional email alerts use the site's configured WordPress mail system.
 
+== Changelog ==
+
+= 1.0.2 =
+* Added an on-demand Security Header Delivery Audit comparing configured values with headers detected on the frontend homepage and a representative same-origin static stylesheet.
+* Added CSP Policy Analysis for configured and detected enforced and Report-Only policies, including directive parsing, selected policy recommendations, and grouped CSP violation summaries.
+* Optimized managed .htaccess integrity checks to avoid unnecessary file-content reads and hashing when cached file metadata remains unchanged.
+
+= 1.0.1 =
+* Code cleanup.
+* Updated WordPress naming conventions.
+
+= 1.0.0 =
+* Initial release.
+
 == Support ==
 
 For plugin support, bug reports, or security concerns, contact Playful Sparkle at hello@playfulsparkle.com.
 
 Please report exploitable security issues privately rather than posting them in a public forum.
-
-== Changelog ==
-
-= 1.0.1 =
-* Code cleanup
-* Fix WordPress naming conventions.
-
-= 1.0.0 =
-* Initial release.
 
 == License ==
 
