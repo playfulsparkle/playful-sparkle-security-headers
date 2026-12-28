@@ -51,3 +51,68 @@
 	color: #fff;
 	box-shadow: none;
 }
+
+.playful-sparkle-security-headers-diagnostic-section {
+	margin: 24px 0;
+	padding: 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.playful-sparkle-security-headers-diagnostic-section h2 {
+	margin-top: 0;
+}
+
+.playful-sparkle-security-headers-diagnostic-action {
+	margin-bottom: 16px;
+}
+
+.playful-sparkle-security-headers-diagnostic-action .button-primary {
+	min-height: 36px;
+	padding-right: 14px;
+	padding-left: 14px;
+}
+
+.playful-sparkle-security-headers-diagnostic-action .spinner {
+	float: none;
+	margin: 6px 0 0 8px;
+	vertical-align: top;
+}
+
+.playful-sparkle-security-headers-audit-table {
+	margin-top: 12px;
+}
+
+.playful-sparkle-security-headers-audit-table td,
+.playful-sparkle-security-headers-audit-table th {
+	vertical-align: middle;
+}
+
+.playful-sparkle-security-headers-status-ok {
+	background: #e7f5e8;
+	color: #185b22;
+	font-weight: 600;
+}
+
+.playful-sparkle-security-headers-status-warning {
+	background: #fff3cd;
+	color: #7a4e00;
+	font-weight: 600;
+}
+
+.playful-sparkle-security-headers-status-error {
+	background: #fde8e7;
+	color: #9b1c1c;
+	font-weight: 600;
+}
+
+.playful-sparkle-security-headers-limitations {
+	margin-top: 32px;
+	padding-top: 20px;
+	border-top: 2px solid #c3c4c7;
+}
+
+.playful-sparkle-security-headers-limitations h2 {
+	margin-top: 0;
+}

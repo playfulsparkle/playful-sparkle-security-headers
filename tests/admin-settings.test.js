@@ -94,13 +94,28 @@ assert.equal(
 );
 assert.equal(
 	source.includes( 'textContent' ),
-	false,
-	'does not contain hard-coded dynamic status text'
+	true,
+	'uses DOM text nodes for dynamic diagnostic status'
 );
 assert.equal(
 	source.includes( 'innerHTML' ),
 	false,
 	'does not inject HTML into the admin interface'
+);
+assert.equal(
+	source.includes( 'playful_sparkle_security_headers_delivery_audit' ),
+	true,
+	'registers the delivery audit AJAX action'
+);
+assert.equal(
+	source.includes( 'playful_sparkle_security_headers_csp_analysis' ),
+	true,
+	'registers the CSP analysis AJAX action'
+);
+assert.equal(
+	source.includes( 'getI18n' ),
+	true,
+	'loads user-visible diagnostic text from PHP translations'
 );
 
 elements[ 'playful-sparkle-security-headers-permissions-policy' ].value =

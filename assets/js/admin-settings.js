@@ -178,8 +178,323 @@
 		} );
 	}
 
+	function setLoading( button, loadingElement, loading ) {
+		if ( button ) {
+			button.disabled = loading;
+		}
+
+		if ( loadingElement ) {
+			loadingElement.classList.toggle( 'is-active', loading );
+		}
+	}
+
+	function getI18n() {
+		return window.playfulSparkleSecurityHeadersAdmin
+			? window.playfulSparkleSecurityHeadersAdmin.i18n
+			: {};
+	}
+
+	function appendTable( container, title, headers, rows ) {
+		const heading = document.createElement( 'h3' );
+		heading.textContent = title;
+		container.appendChild( heading );
+
+		const table = document.createElement( 'table' );
+		table.className = 'widefat striped';
+		const thead = document.createElement( 'thead' );
+		const headRow = document.createElement( 'tr' );
+
+		headers.forEach( ( header ) => {
+			const th = document.createElement( 'th' );
+			th.scope = 'col';
+			th.textContent = header;
+			headRow.appendChild( th );
+		} );
+
+		thead.appendChild( headRow );
+		table.appendChild( thead );
+		const tbody = document.createElement( 'tbody' );
+
+		rows.forEach( ( row ) => {
+			const tr = document.createElement( 'tr' );
+			row.forEach( ( cell ) => {
+				const td = document.createElement( 'td' );
+				td.textContent = cell;
+				tr.appendChild( td );
+			} );
+			tbody.appendChild( tr );
+		} );
+
+		table.appendChild( tbody );
+		container.appendChild( table );
+	}
+
+	function initDeliveryAudit() {
+		const button = document.getElementById(
+			'playful-sparkle-security-headers-run-audit'
+		);
+
+		if ( ! button || ! window.playfulSparkleSecurityHeadersAdmin ) {
+			return;
+		}
+
+		const loading = document.getElementById(
+			'playful-sparkle-security-headers-audit-loading'
+		);
+		const message = document.getElementById(
+			'playful-sparkle-security-headers-audit-message'
+		);
+		const i18n = getI18n();
+
+		button.addEventListener( 'click', function () {
+			setLoading( button, loading, true );
+			message.textContent = '';
+
+			const form = new FormData();
+			form.append(
+				'action',
+				'playful_sparkle_security_headers_delivery_audit'
+			);
+			form.append(
+				'nonce',
+				window.playfulSparkleSecurityHeadersAdmin.nonce
+			);
+
+			fetch( window.playfulSparkleSecurityHeadersAdmin.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: form,
+			} )
+				.then( ( response ) => response.json() )
+				.then( ( payload ) => {
+					setLoading( button, loading, false );
+
+					if ( ! payload.success ) {
+						message.textContent =
+							payload.data && payload.data.message
+								? payload.data.message
+								: i18n.auditFailed;
+						return;
+					}
+
+					const tbody = document.getElementById(
+						'playful-sparkle-security-headers-audit-results'
+					);
+
+					if ( tbody ) {
+						tbody.replaceChildren();
+					}
+
+					payload.data.rows.forEach( ( row ) => {
+						if ( ! tbody ) {
+							return;
+						}
+
+						const tr = document.createElement( 'tr' );
+						const nameCell = document.createElement( 'th' );
+						nameCell.scope = 'row';
+						nameCell.textContent = row.name;
+
+						const configurationCell =
+							document.createElement( 'td' );
+						configurationCell.textContent = row.enabled
+							? i18n.enabled
+							: i18n.disabled;
+
+						const configuredValueCell =
+							document.createElement( 'td' );
+						const configuredCode = document.createElement( 'code' );
+						configuredCode.textContent =
+							row.configured || i18n.notConfigured;
+						configuredValueCell.appendChild( configuredCode );
+
+						const detectedCell = document.createElement( 'td' );
+						const detectedCode = document.createElement( 'code' );
+						detectedCode.textContent = row.detected.length
+							? row.detected.join( ' | ' )
+							: i18n.notDetected;
+						detectedCell.appendChild( detectedCode );
+
+						const statusCell = document.createElement( 'td' );
+						statusCell.textContent = row.status;
+						statusCell.className =
+							'playful-sparkle-security-headers-status-' +
+							row.status_type;
+
+						tr.append(
+							nameCell,
+							configurationCell,
+							configuredValueCell,
+							detectedCell,
+							statusCell
+						);
+						tbody.appendChild( tr );
+					} );
+
+					message.textContent =
+						payload.data.completed === 2
+							? i18n.auditComplete
+							: i18n.auditInconclusive;
+				} )
+				.catch( () => {
+					setLoading( button, loading, false );
+					message.textContent = i18n.auditFailed;
+				} );
+		} );
+	}
+
+	function initCspAnalysis() {
+		const button = document.getElementById(
+			'playful-sparkle-security-headers-run-csp-analysis'
+		);
+
+		if ( ! button || ! window.playfulSparkleSecurityHeadersAdmin ) {
+			return;
+		}
+
+		const container = document.getElementById(
+			'playful-sparkle-security-headers-csp-analysis-results'
+		);
+
+		if ( ! container ) {
+			return;
+		}
+
+		const loading = document.getElementById(
+			'playful-sparkle-security-headers-csp-loading'
+		);
+		const i18n = getI18n();
+
+		button.addEventListener( 'click', function () {
+			setLoading( button, loading, true );
+			container.textContent = '';
+
+			const form = new FormData();
+			form.append(
+				'action',
+				'playful_sparkle_security_headers_csp_analysis'
+			);
+			form.append(
+				'nonce',
+				window.playfulSparkleSecurityHeadersAdmin.nonce
+			);
+
+			fetch( window.playfulSparkleSecurityHeadersAdmin.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: form,
+			} )
+				.then( ( response ) => response.json() )
+				.then( ( payload ) => {
+					setLoading( button, loading, false );
+
+					if ( ! payload.success ) {
+						const message = document.createElement( 'p' );
+						message.textContent =
+							payload.data && payload.data.message
+								? payload.data.message
+								: i18n.cspAnalysisFailed;
+						container.appendChild( message );
+						return;
+					}
+
+					const data = payload.data;
+					const status = document.createElement( 'p' );
+					status.textContent = data.completed
+						? i18n.cspDetected
+						: i18n.cspInconclusive;
+					container.appendChild( status );
+
+					appendTable(
+						container,
+						i18n.cspPolicyComparison,
+						[
+							i18n.disposition,
+							i18n.configuredOrDetected,
+							i18n.policy,
+						],
+						[
+							[
+								data.configured.mode,
+								i18n.configured,
+								data.configured.policy || i18n.notConfigured,
+							],
+							...data.detected.enforce.map( ( policy ) => [
+								i18n.enforce,
+								i18n.detected,
+								policy,
+							] ),
+							...data.detected.report_only.map( ( policy ) => [
+								i18n.reportOnly,
+								i18n.detected,
+								policy,
+							] ),
+						]
+					);
+
+					if ( data.policies.length ) {
+						data.policies.forEach( ( policy, index ) => {
+							const rows = Object.entries(
+								policy.analysis.directives
+							).map( ( [ directive, sources ] ) => [
+								directive,
+								sources.join( ' ' ) ||
+									i18n.directiveWithoutSources,
+							] );
+							appendTable(
+								container,
+								i18n.parsedDirectives +
+									' - ' +
+									( policy.disposition === 'report-only'
+										? i18n.reportOnly
+										: i18n.enforce ) +
+									' ' +
+									i18n.policy +
+									' ' +
+									( index + 1 ),
+								[ i18n.directive, i18n.sources ],
+								rows
+							);
+						} );
+					}
+
+					appendTable(
+						container,
+						i18n.recommendations,
+						[ i18n.recommendation ],
+						data.recommendations.map( ( item ) => [ item ] )
+					);
+
+					appendTable(
+						container,
+						i18n.collectedViolations,
+						[
+							i18n.directive,
+							i18n.blockedOrigin,
+							i18n.occurrences,
+							i18n.enforce,
+							i18n.reportOnly,
+						],
+						data.violations.map( ( violation ) => [
+							violation.directive,
+							violation.blocked_origin,
+							String( violation.occurrences ),
+							String( violation.enforce_count ),
+							String( violation.report_count ),
+						] )
+					);
+				} )
+				.catch( () => {
+					setLoading( button, loading, false );
+					container.textContent = i18n.cspAnalysisFailed;
+				} );
+		} );
+	}
+
 	document.addEventListener( 'DOMContentLoaded', function () {
 		initPermissionsPolicyControls();
 		initCspPresets();
+		initDeliveryAudit();
+		initCspAnalysis();
 	} );
 } )();

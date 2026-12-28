@@ -27,6 +27,8 @@ final class Admin {
 		add_filter( 'plugin_action_links_' . plugin_basename( PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE ), array( __CLASS__, 'plugin_action_links' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_privacy_policy_content' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
+		add_action( 'wp_ajax_playful_sparkle_security_headers_delivery_audit', array( __CLASS__, 'ajax_delivery_audit' ) );
+		add_action( 'wp_ajax_playful_sparkle_security_headers_csp_analysis', array( __CLASS__, 'ajax_csp_analysis' ) );
 	}
 
 	/**
@@ -65,6 +67,47 @@ final class Admin {
 			array(),
 			(string) filemtime( $asset_path ),
 			true
+		);
+
+		wp_localize_script(
+			'playful-sparkle-security-headers-admin-settings',
+			'playfulSparkleSecurityHeadersAdmin',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'playful_sparkle_security_headers_dashboard_diagnostics' ),
+				'i18n'    => array(
+					'auditFailed'              => __( 'The delivery audit could not be completed.', 'playful-sparkle-security-headers' ),
+					'auditHeader'              => __( 'Header or policy', 'playful-sparkle-security-headers' ),
+					'pluginConfiguration'      => __( 'Plugin configuration', 'playful-sparkle-security-headers' ),
+					'configuredValue'          => __( 'Configured value', 'playful-sparkle-security-headers' ),
+					'enabled'                  => __( 'Enabled', 'playful-sparkle-security-headers' ),
+					'disabled'                 => __( 'Disabled', 'playful-sparkle-security-headers' ),
+					'notDetected'              => __( 'Not detected', 'playful-sparkle-security-headers' ),
+					'auditComplete'            => __( 'Scan completed for the frontend and representative static asset.', 'playful-sparkle-security-headers' ),
+					'auditInconclusive'        => __( 'Scan completed with one or more inconclusive targets.', 'playful-sparkle-security-headers' ),
+					'cspAnalysisFailed'        => __( 'CSP analysis could not be completed.', 'playful-sparkle-security-headers' ),
+					'cspDetected'              => __( 'CSP response headers were detected successfully.', 'playful-sparkle-security-headers' ),
+					'cspInconclusive'          => __( 'CSP detection was inconclusive because the frontend request failed.', 'playful-sparkle-security-headers' ),
+					'cspPolicyComparison'      => __( 'CSP policy comparison', 'playful-sparkle-security-headers' ),
+					'disposition'              => __( 'Disposition', 'playful-sparkle-security-headers' ),
+					'configuredOrDetected'     => __( 'Configured or detected', 'playful-sparkle-security-headers' ),
+					'policy'                   => __( 'Policy', 'playful-sparkle-security-headers' ),
+					'configured'               => __( 'Configured', 'playful-sparkle-security-headers' ),
+					'detected'                 => __( 'Detected', 'playful-sparkle-security-headers' ),
+					'enforce'                  => __( 'Enforce', 'playful-sparkle-security-headers' ),
+					'reportOnly'               => __( 'Report-Only', 'playful-sparkle-security-headers' ),
+					'notConfigured'            => __( 'Not configured', 'playful-sparkle-security-headers' ),
+					'directiveWithoutSources'  => __( '(directive without sources)', 'playful-sparkle-security-headers' ),
+					'parsedDirectives'         => __( 'Parsed directives', 'playful-sparkle-security-headers' ),
+					'directive'                => __( 'Directive', 'playful-sparkle-security-headers' ),
+					'sources'                  => __( 'Sources', 'playful-sparkle-security-headers' ),
+					'recommendations'          => __( 'Recommendations', 'playful-sparkle-security-headers' ),
+					'recommendation'           => __( 'Recommendation', 'playful-sparkle-security-headers' ),
+					'collectedViolations'      => __( 'Collected CSP violations', 'playful-sparkle-security-headers' ),
+					'blockedOrigin'            => __( 'Blocked origin', 'playful-sparkle-security-headers' ),
+					'occurrences'              => __( 'Occurrences', 'playful-sparkle-security-headers' ),
+				),
+			)
 		);
 	}
 
@@ -155,6 +198,29 @@ final class Admin {
 			<h1><?php esc_html_e( 'Playful Sparkle Security Headers', 'playful-sparkle-security-headers' ); ?></h1>
 			<p><?php esc_html_e( 'Manage HTTP security headers with clear controls, cautious defaults and local Content Security Policy reporting.', 'playful-sparkle-security-headers' ); ?></p>
 
+			<?php if ( 'dashboard' === $tab ) : ?>
+				<?php
+				$dashboard_settings = Settings::get();
+				$dashboard_rows     = self::header_status_rows( $dashboard_settings );
+				$dashboard_active   = 0;
+
+				foreach ( $dashboard_rows as $dashboard_row ) {
+					if ( $dashboard_row['enabled'] ) {
+						++$dashboard_active;
+					}
+				}
+				?>
+				<div class="notice notice-info inline">
+					<p><strong><?php echo esc_html( number_format_i18n( $dashboard_active ) ); ?></strong> <?php esc_html_e( 'of the listed header policies are enabled in this plugin.', 'playful-sparkle-security-headers' ); ?></p>
+				</div>
+
+				<?php if ( ! is_ssl() ) : ?>
+					<div class="notice notice-warning inline">
+						<p><strong><?php esc_html_e( 'HTTPS was not detected for this request.', 'playful-sparkle-security-headers' ); ?></strong> <?php esc_html_e( 'HSTS will not be sent unless WordPress recognizes the current request as HTTPS. If TLS terminates at a reverse proxy, configure WordPress and the trusted proxy correctly. Do not solve this by trusting arbitrary forwarded headers.', 'playful-sparkle-security-headers' ); ?></p>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+
 			<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Playful Sparkle Security Headers sections', 'playful-sparkle-security-headers' ); ?>">
 				<?php foreach ( $tabs as $tab_key => $label ) : ?>
 					<a class="nav-tab <?php echo esc_attr( $tab === $tab_key ? 'nav-tab-active' : '' ); ?>"
@@ -207,6 +273,510 @@ final class Admin {
 				'tab'  => $tab,
 			),
 			admin_url( 'options-general.php' )
+		);
+	}
+
+	/**
+	 * Run the on-demand server-header delivery audit.
+	 *
+	 * @return void
+	 */
+	public static function ajax_delivery_audit(): void {
+		check_ajax_referer( 'playful_sparkle_security_headers_dashboard_diagnostics', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to perform this scan.', 'playful-sparkle-security-headers' ) ), 403 );
+		}
+
+		$settings = Settings::get();
+		$targets  = array(
+			'frontend' => home_url( '/' ),
+			'static'   => plugins_url( 'assets/css/admin.css', PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE ),
+		);
+		$responses = array();
+
+		foreach ( $targets as $kind => $url ) {
+			if ( ! self::is_same_origin_url( $url, home_url( '/' ) ) ) {
+				$responses[ $kind ] = array( 'ok' => false, 'headers' => array(), 'error' => __( 'The target origin could not be validated.', 'playful-sparkle-security-headers' ) );
+				continue;
+			}
+
+			$responses[ $kind ] = self::bounded_same_origin_request( $url );
+		}
+
+		$names = array(
+			'X-Content-Type-Options',
+			'Referrer-Policy',
+			'X-Frame-Options',
+			'Strict-Transport-Security',
+			'Permissions-Policy',
+			'Cross-Origin-Opener-Policy',
+			'Cross-Origin-Resource-Policy',
+			'Cross-Origin-Embedder-Policy',
+			'Content-Security-Policy',
+			'Content-Security-Policy-Report-Only',
+		);
+		$expected = self::header_status_rows( $settings );
+		$expected_by_name = array();
+
+		foreach ( $expected as $row ) {
+			$expected_by_name[ $row['name'] ] = array(
+				'enabled' => (bool) $row['enabled'],
+				'value'   => (string) $row['value'],
+			);
+		}
+
+		$rows = array();
+
+		foreach ( $names as $name ) {
+			$detected = array();
+			$completed = 0;
+
+			foreach ( $responses as $response ) {
+				if ( empty( $response['ok'] ) ) {
+					continue;
+				}
+
+				++$completed;
+				foreach ( self::response_header_values( $response['headers'], $name ) as $value ) {
+					$detected[] = $value;
+				}
+			}
+
+			$detected = array_values( array_unique( $detected ) );
+			$config = $expected_by_name[ $name ] ?? array( 'enabled' => false, 'value' => '' );
+
+			$origin_parts = wp_parse_url( home_url( '/' ) );
+			$is_hsts_http_probe = 'Strict-Transport-Security' === $name
+				&& $config['enabled']
+				&& ( ! is_array( $origin_parts ) || 'http' === strtolower( (string) ( $origin_parts['scheme'] ?? '' ) ) );
+
+			if ( $is_hsts_http_probe ) {
+				$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
+				$status_type = 'warning';
+			} elseif ( 0 === $completed ) {
+				$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
+				$status_type = 'warning';
+			} elseif ( $config['enabled'] && self::detected_values_match( $detected, $config['value'], $name ) ) {
+				$status = __( 'Enabled and detected with matching value', 'playful-sparkle-security-headers' );
+				$status_type = 'ok';
+			} elseif ( $config['enabled'] && empty( $detected ) ) {
+				$status = __( 'Enabled but not detected', 'playful-sparkle-security-headers' );
+				$status_type = 'error';
+			} elseif ( $config['enabled'] ) {
+				$status = __( 'Enabled with a mismatched value', 'playful-sparkle-security-headers' );
+				$status_type = 'error';
+			} elseif ( ! empty( $detected ) ) {
+				$status = __( 'Disabled but detected externally', 'playful-sparkle-security-headers' );
+				$status_type = 'warning';
+			} else {
+				$status = __( 'Disabled and not detected', 'playful-sparkle-security-headers' );
+				$status_type = 'ok';
+			}
+
+			$rows[] = array(
+				'name'     => $name,
+				'enabled'  => (bool) $config['enabled'],
+				'configured' => (string) $config['value'],
+				'detected' => $detected,
+				'status'   => $status,
+				'status_type' => $status_type,
+			);
+		}
+
+		wp_send_json_success(
+			array(
+				'rows'      => $rows,
+				'targets'   => array(
+					'frontend' => $targets['frontend'],
+					'static'   => $targets['static'],
+				),
+				'completed' => count( array_filter( $responses, static function ( $response ) {
+					return ! empty( $response['ok'] );
+				} ) ),
+			)
+		);
+	}
+
+	/**
+	 * Validate that a diagnostic target remains on the configured WordPress origin.
+	 *
+	 * @param string $target Target URL.
+	 * @param string $origin Origin URL.
+	 * @return bool
+	 */
+	private static function is_same_origin_url( string $target, string $origin ): bool {
+		$target_parts = wp_parse_url( $target );
+		$origin_parts = wp_parse_url( $origin );
+
+		if ( ! is_array( $target_parts ) || ! is_array( $origin_parts ) ) {
+			return false;
+		}
+
+		foreach ( array( 'scheme', 'host', 'port' ) as $key ) {
+			$target_value = $target_parts[ $key ] ?? '';
+			$origin_value = $origin_parts[ $key ] ?? '';
+
+			if ( (string) $target_value !== (string) $origin_value ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Perform one bounded same-origin response-header request.
+	 *
+	 * @param string $url Target URL.
+	 * @return array<string,mixed>
+	 */
+	private static function bounded_same_origin_request( string $url ): array {
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 5,
+				'redirection'         => 0,
+				'limit_response_size' => 1024,
+				'sslverify'           => true,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'ok'      => false,
+				'headers' => array(),
+				'error'   => $response->get_error_message(),
+			);
+		}
+
+		$status = (int) wp_remote_retrieve_response_code( $response );
+
+		if ( $status < 200 || $status >= 400 ) {
+			return array(
+				'ok'      => false,
+				'headers' => array(),
+				'error'   => sprintf(
+					/* translators: %d: HTTP status code. */
+					__( 'The target returned HTTP status %d.', 'playful-sparkle-security-headers' ),
+					$status
+				),
+			);
+		}
+
+		$headers = wp_remote_retrieve_headers( $response );
+
+		if ( is_object( $headers ) && method_exists( $headers, 'getAll' ) ) {
+			$headers = $headers->getAll();
+		} elseif ( is_object( $headers ) && method_exists( $headers, 'getAllWithCase' ) ) {
+			$headers = $headers->getAllWithCase();
+		}
+
+		return array(
+			'ok'      => true,
+			'headers' => is_array( $headers ) ? $headers : array(),
+			'error'   => '',
+		);
+	}
+
+	/**
+	 * Retrieve possibly repeated response-header values without merging policy meaning.
+	 *
+	 * @param array $headers Response headers.
+	 * @param string $name Header name.
+	 * @return array<int,string>
+	 */
+	private static function response_header_values( array $headers, string $name ): array {
+		$name = strtolower( $name );
+		$values = array();
+
+		foreach ( $headers as $header_name => $header_value ) {
+			if ( strtolower( (string) $header_name ) !== $name ) {
+				continue;
+			}
+
+			if ( is_array( $header_value ) ) {
+				foreach ( $header_value as $value ) {
+					if ( is_scalar( $value ) ) {
+						$values[] = trim( (string) $value );
+					}
+				}
+			} elseif ( is_scalar( $header_value ) ) {
+				$values[] = trim( (string) $header_value );
+			}
+		}
+
+		return array_values( array_filter( $values, static function ( $value ) {
+			return '' !== $value;
+		} ) );
+	}
+
+	/**
+	 * Compare an expected configured value with one or more detected values.
+	 *
+	 * @param array<int,string> $detected Detected values.
+	 * @param string $expected Expected value.
+	 * @param string $name Header name.
+	 * @return bool
+	 */
+	private static function detected_values_match( array $detected, string $expected, string $name ): bool {
+		if ( empty( $detected ) ) {
+			return false;
+		}
+
+		if ( 'Content-Security-Policy' === $name || 'Content-Security-Policy-Report-Only' === $name ) {
+			foreach ( $detected as $value ) {
+				if ( self::normalize_csp_comparison_value( $value ) === self::normalize_csp_comparison_value( $expected ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		foreach ( $detected as $value ) {
+			if ( strcasecmp( trim( $value ), trim( $expected ) ) === 0 ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Normalize CSP values for comparison while preserving reporting as separate evidence.
+	 *
+	 * @param string $policy CSP policy value.
+	 * @return string
+	 */
+	private static function normalize_csp_comparison_value( string $policy ): string {
+		$directives = array();
+
+		foreach ( explode( ';', $policy ) as $raw_directive ) {
+			$raw_directive = trim( preg_replace( '/\s+/', ' ', $raw_directive ) );
+
+			if ( '' === $raw_directive ) {
+				continue;
+			}
+
+			$parts = preg_split( '/\s+/', $raw_directive );
+			$name = strtolower( (string) array_shift( $parts ) );
+
+			if ( in_array( $name, array( 'report-to', 'report-uri' ), true ) ) {
+				continue;
+			}
+
+			$directives[] = strtolower( $name ) . ( ! empty( $parts ) ? ' ' . implode( ' ', $parts ) : '' );
+		}
+
+		sort( $directives, SORT_STRING );
+
+		return implode( '; ', $directives );
+	}
+
+	/**
+	 * Analyze configured and detected CSP policies on demand.
+	 *
+	 * @return void
+	 */
+	public static function ajax_csp_analysis(): void {
+		check_ajax_referer( 'playful_sparkle_security_headers_dashboard_diagnostics', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to perform this analysis.', 'playful-sparkle-security-headers' ) ), 403 );
+		}
+
+		$url = home_url( '/' );
+
+		if ( ! self::is_same_origin_url( $url, home_url( '/' ) ) ) {
+			wp_send_json_error( array( 'message' => __( 'The WordPress origin could not be validated.', 'playful-sparkle-security-headers' ) ), 400 );
+		}
+
+		$response = self::bounded_same_origin_request( $url );
+		$settings = Settings::get();
+		$configured_policy = isset( $settings['csp_policy'] ) ? (string) $settings['csp_policy'] : '';
+		$configured_mode = isset( $settings['csp_mode'] ) ? (string) $settings['csp_mode'] : 'off';
+		$enforced = array();
+		$report_only = array();
+
+		if ( ! empty( $response['ok'] ) ) {
+			$enforced = self::response_header_values( $response['headers'], 'Content-Security-Policy' );
+			$report_only = self::response_header_values( $response['headers'], 'Content-Security-Policy-Report-Only' );
+		}
+
+		$policies = array();
+
+		foreach ( array( 'enforce' => $enforced, 'report-only' => $report_only ) as $disposition => $instances ) {
+			foreach ( $instances as $policy ) {
+				$policies[] = array(
+					'disposition' => $disposition,
+					'value'       => $policy,
+					'analysis'    => self::analyze_csp_policy( $policy ),
+				);
+			}
+		}
+
+		$recommendations = array();
+
+		if ( 'off' === $configured_mode || '' === trim( $configured_policy ) ) {
+			$recommendations[] = __( 'CSP is not configured or enabled. Start in Report-Only mode and validate violations before enforcement.', 'playful-sparkle-security-headers' );
+		} elseif ( 'report-only' === $configured_mode ) {
+			$recommendations[] = __( 'The configured policy is Report-Only; it does not block resources and provides monitoring only.', 'playful-sparkle-security-headers' );
+		} else {
+			$recommendations[] = __( 'The configured policy is enforced. Confirm that Report-Only testing covered your critical workflows first.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! empty( $enforced ) && ! empty( $report_only ) ) {
+			$recommendations[] = __( 'Enforced and Report-Only CSP policies are both present. Test the difference carefully because enforced policies can block resources independently.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( count( $enforced ) > 1 ) {
+			$recommendations[] = __( 'Multiple enforced CSP policy instances were detected. Browser enforcement combines them and duplicate restrictions can block resources unexpectedly.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( count( $report_only ) > 1 ) {
+			$recommendations[] = __( 'Multiple Report-Only CSP policy instances were detected. They are preserved separately and should not be interpreted as enforced protection.', 'playful-sparkle-security-headers' );
+		}
+
+		foreach ( $policies as $policy ) {
+			$recommendations = array_merge( $recommendations, $policy['analysis']['recommendations'] );
+		}
+
+		$recommendations = array_values( array_unique( $recommendations ) );
+
+		$violations = array();
+
+		foreach ( Reports::get_reports() as $report ) {
+			$directive = $report['directive'] ? $report['directive'] : __( 'Not supplied', 'playful-sparkle-security-headers' );
+			$blocked_origin = $report['blocked_origin'] ? $report['blocked_origin'] : __( 'Not supplied', 'playful-sparkle-security-headers' );
+			$key = $directive . "\n" . $blocked_origin;
+
+			if ( ! isset( $violations[ $key ] ) ) {
+				$violations[ $key ] = array(
+					'directive'      => $directive,
+					'blocked_origin' => $blocked_origin,
+					'occurrences'    => 0,
+					'enforce_count'  => 0,
+					'report_count'   => 0,
+				);
+			}
+
+			++$violations[ $key ]['occurrences'];
+
+			if ( 'enforce' === $report['disposition'] ) {
+				++$violations[ $key ]['enforce_count'];
+			} else {
+				++$violations[ $key ]['report_count'];
+			}
+		}
+
+		$violations = array_values( $violations );
+		usort(
+			$violations,
+			static function ( array $left, array $right ): int {
+				return $right['occurrences'] <=> $left['occurrences'];
+			}
+		);
+
+		wp_send_json_success(
+			array(
+				'completed' => ! empty( $response['ok'] ),
+				'configured' => array(
+					'mode'   => $configured_mode,
+					'policy' => $configured_policy,
+				),
+				'detected' => array(
+					'enforce'     => $enforced,
+					'report_only' => $report_only,
+				),
+				'policies'       => $policies,
+				'recommendations' => $recommendations,
+				'violations'     => $violations,
+				'total_violations' => array_sum( array_column( $violations, 'occurrences' ) ),
+			)
+		);
+	}
+
+	/**
+	 * Parse and analyze one CSP policy instance.
+	 *
+	 * @param string $policy CSP policy.
+	 * @return array<string,mixed>
+	 */
+	private static function analyze_csp_policy( string $policy ): array {
+		$directives = array();
+		$duplicate_directives = array();
+		$unsafe = array();
+		$recommendations = array();
+
+		foreach ( explode( ';', $policy ) as $raw_directive ) {
+			$raw_directive = trim( $raw_directive );
+
+			if ( '' === $raw_directive ) {
+				continue;
+			}
+
+			$parts = preg_split( '/\s+/', $raw_directive );
+			$name = strtolower( (string) array_shift( $parts ) );
+			$sources = array_values( array_filter( $parts ) );
+
+			if ( isset( $directives[ $name ] ) ) {
+				$duplicate_directives[] = $name;
+			}
+
+			$directives[ $name ] = $sources;
+
+			foreach ( $sources as $source ) {
+				$source_lower = strtolower( $source );
+
+				if ( in_array( $source_lower, array( "'unsafe-inline'", "'unsafe-eval'", '*', 'http:' ), true ) ) {
+					$unsafe[] = $name . ': ' . $source;
+				}
+			}
+		}
+
+		$duplicate_directives = array_values( array_unique( $duplicate_directives ) );
+
+		if ( ! isset( $directives['default-src'] ) ) {
+			$recommendations[] = __( 'Consider adding default-src as a restrictive fallback for resource types not otherwise defined.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! isset( $directives['object-src'] ) ) {
+			$recommendations[] = __( 'Consider adding object-src \'none\' to block legacy plugins.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! isset( $directives['base-uri'] ) ) {
+			$recommendations[] = __( 'Consider adding base-uri \'self\' or \'none\' to restrict base tag injection.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! isset( $directives['frame-ancestors'] ) ) {
+			$recommendations[] = __( 'Consider adding frame-ancestors to explicitly control embedding.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! isset( $directives['form-action'] ) ) {
+			$recommendations[] = __( 'Consider adding form-action to restrict form submission destinations.', 'playful-sparkle-security-headers' );
+		}
+
+		if ( ! empty( $duplicate_directives ) ) {
+			$recommendations[] = sprintf(
+				/* translators: %s: comma-separated CSP directive names. */
+				__( 'Duplicate directives were found: %s. Remove duplicates to avoid ambiguous policy results.', 'playful-sparkle-security-headers' ),
+				implode( ', ', $duplicate_directives )
+			);
+		}
+
+		if ( ! empty( $unsafe ) ) {
+			$recommendations[] = sprintf(
+				/* translators: %s: potentially unsafe CSP source expressions. */
+				__( 'Potentially unsafe CSP expressions were found: %s.', 'playful-sparkle-security-headers' ),
+				implode( ', ', array_values( array_unique( $unsafe ) ) )
+			);
+		}
+
+		return array(
+			'directives'           => $directives,
+			'duplicate_directives' => $duplicate_directives,
+			'unsafe_sources'       => array_values( array_unique( $unsafe ) ),
+			'recommendations'      => $recommendations,
 		);
 	}
 
@@ -274,62 +844,59 @@ final class Admin {
 	 * @return void
 	 */
 	private static function render_dashboard(): void {
-		$settings = Settings::get();
-		$rows     = self::header_status_rows( $settings );
-		$active   = 0;
-
-		foreach ( $rows as $row ) {
-			if ( $row['enabled'] ) {
-				++$active;
-			}
-		}
-
-		$https = is_ssl();
 		?>
-		<h2><?php esc_html_e( 'Configuration overview', 'playful-sparkle-security-headers' ); ?></h2>
-		<p><?php esc_html_e( 'This overview reflects the settings stored by this plugin. It is not a live external scan and does not prove that your server, CDN or cache sends the same headers to every visitor.', 'playful-sparkle-security-headers' ); ?></p>
+		<section class="playful-sparkle-security-headers-diagnostic-section" aria-labelledby="playful-sparkle-security-headers-audit-heading">
+			<h2 id="playful-sparkle-security-headers-audit-heading"><?php esc_html_e( 'Security Header Audit', 'playful-sparkle-security-headers' ); ?></h2>
+			<p><?php esc_html_e( 'Inspect actual headers returned by this WordPress frontend and a representative static asset.', 'playful-sparkle-security-headers' ); ?></p>
 
-		<div class="notice notice-info inline">
-			<p><strong><?php echo esc_html( number_format_i18n( $active ) ); ?></strong> <?php esc_html_e( 'of the listed header policies are enabled in this plugin.', 'playful-sparkle-security-headers' ); ?></p>
-		</div>
+			<p class="playful-sparkle-security-headers-diagnostic-action">
+				<button type="button" class="button button-primary" id="playful-sparkle-security-headers-run-audit">
+					<?php esc_html_e( 'Scan security headers', 'playful-sparkle-security-headers' ); ?>
+				</button>
+				<span id="playful-sparkle-security-headers-audit-loading" class="spinner" aria-live="polite"></span>
+			</p>
+			<p id="playful-sparkle-security-headers-audit-message" aria-live="polite"></p>
 
-		<?php if ( ! $https ) : ?>
-			<div class="notice notice-warning inline">
-				<p><strong><?php esc_html_e( 'HTTPS was not detected for this request.', 'playful-sparkle-security-headers' ); ?></strong> <?php esc_html_e( 'HSTS will not be sent unless WordPress recognizes the current request as HTTPS. If TLS terminates at a reverse proxy, configure WordPress and the trusted proxy correctly. Do not solve this by trusting arbitrary forwarded headers.', 'playful-sparkle-security-headers' ); ?></p>
-			</div>
-		<?php endif; ?>
-
-		<table class="widefat striped">
-			<thead>
-				<tr>
-					<th scope="col"><?php esc_html_e( 'Header or policy', 'playful-sparkle-security-headers' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Plugin configuration', 'playful-sparkle-security-headers' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Configured value', 'playful-sparkle-security-headers' ); ?></th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php foreach ( $rows as $row ) : ?>
+			<table class="widefat striped playful-sparkle-security-headers-audit-table">
+				<thead>
 					<tr>
-						<th scope="row"><?php echo esc_html( $row['name'] ); ?></th>
-						<td><?php echo $row['enabled'] ? esc_html__( 'Enabled', 'playful-sparkle-security-headers' ) : esc_html__( 'Disabled', 'playful-sparkle-security-headers' ); ?></td>
-						<td><code><?php echo esc_html( $row['value'] ); ?></code></td>
+						<th scope="col"><?php esc_html_e( 'Header or policy', 'playful-sparkle-security-headers' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Plugin configuration', 'playful-sparkle-security-headers' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Configured value', 'playful-sparkle-security-headers' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Detected response value', 'playful-sparkle-security-headers' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Delivery status', 'playful-sparkle-security-headers' ); ?></th>
 					</tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
+				</thead>
+				<tbody id="playful-sparkle-security-headers-audit-results">
+					<tr>
+						<td colspan="5"><?php esc_html_e( 'No audit has been run.', 'playful-sparkle-security-headers' ); ?></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
 
-		<h2><?php esc_html_e( 'Important delivery limitations', 'playful-sparkle-security-headers' ); ?></h2>
-		<ul class="ul-disc">
-			<li><?php esc_html_e( 'By default, headers are sent by WordPress PHP. On supported Apache and LiteSpeed single-site installations, you can explicitly enable a verified .htaccess delivery layer for selected static-safe headers. The plugin never edits Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration.', 'playful-sparkle-security-headers' ); ?></li>
-			<li><?php esc_html_e( 'The optional server layer can cover compatible static and cached responses. A reverse proxy or CDN in front of Apache may still need its own configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior.', 'playful-sparkle-security-headers' ); ?></li>
-			<li><?php esc_html_e( 'Other plugins, the web server or a CDN may send the same header. Multiple CSP policies are enforced together and can unexpectedly restrict a site. Avoid managing the same policy in multiple places.', 'playful-sparkle-security-headers' ); ?></li>
-			<li><?php esc_html_e( 'HSTS is deliberately disabled by default. Browsers remember an HSTS policy until its max-age expires, even after this plugin stops sending it.', 'playful-sparkle-security-headers' ); ?></li>
-		</ul>
+		<section class="playful-sparkle-security-headers-diagnostic-section" aria-labelledby="playful-sparkle-security-headers-csp-heading">
+			<h2 id="playful-sparkle-security-headers-csp-heading"><?php esc_html_e( 'CSP Policy Analysis', 'playful-sparkle-security-headers' ); ?></h2>
+			<p><?php esc_html_e( 'Analyze configured and detected enforcement and Report-Only policies, directive restrictions, and collected browser violation reports.', 'playful-sparkle-security-headers' ); ?></p>
+			<p class="playful-sparkle-security-headers-diagnostic-action">
+				<button type="button" class="button button-primary" id="playful-sparkle-security-headers-run-csp-analysis">
+					<?php esc_html_e( 'Analyze CSP', 'playful-sparkle-security-headers' ); ?>
+				</button>
+				<span id="playful-sparkle-security-headers-csp-loading" class="spinner" aria-live="polite"></span>
+			</p>
+			<div id="playful-sparkle-security-headers-csp-analysis-results" aria-live="polite"></div>
+		</section>
 
-		<p>
-			<a class="button button-primary" href="<?php echo esc_url( self::tab_url( 'settings' ) ); ?>"><?php esc_html_e( 'Review settings', 'playful-sparkle-security-headers' ); ?></a>
-			<a class="button" href="<?php echo esc_url( self::tab_url( 'csp' ) ); ?>"><?php esc_html_e( 'Configure CSP', 'playful-sparkle-security-headers' ); ?></a>
-		</p>
+		<section class="playful-sparkle-security-headers-limitations" aria-labelledby="playful-sparkle-security-headers-limitations-heading">
+			<h2 id="playful-sparkle-security-headers-limitations-heading"><?php esc_html_e( 'Important delivery limitations', 'playful-sparkle-security-headers' ); ?></h2>
+			<ul class="ul-disc">
+				<li><?php esc_html_e( 'By default, headers are sent by WordPress PHP. On supported Apache and LiteSpeed single-site installations, you can explicitly enable a verified .htaccess delivery layer for selected static-safe headers. The plugin never edits Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration.', 'playful-sparkle-security-headers' ); ?></li>
+				<li><?php esc_html_e( 'The optional server layer can cover compatible static and cached responses. A reverse proxy or CDN in front of Apache may still need its own configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior.', 'playful-sparkle-security-headers' ); ?></li>
+				<li><?php esc_html_e( 'Other plugins, the web server or a CDN may send the same header. Multiple CSP policies are enforced together and can unexpectedly restrict a site. Avoid managing the same policy in multiple places.', 'playful-sparkle-security-headers' ); ?></li>
+				<li><?php esc_html_e( 'HSTS is deliberately disabled by default. Browsers remember an HSTS policy until its max-age expires, even after this plugin stops sending it.', 'playful-sparkle-security-headers' ); ?></li>
+			</ul>
+		</section>
+
 		<?php
 	}
 
@@ -349,8 +916,8 @@ final class Admin {
 			array( 'name' => 'Cross-Origin-Opener-Policy', 'enabled' => ! empty( $settings['enable_coop'] ), 'value' => $settings['coop'] ),
 			array( 'name' => 'Cross-Origin-Resource-Policy', 'enabled' => ! empty( $settings['enable_corp'] ), 'value' => $settings['corp'] ),
 			array( 'name' => 'Cross-Origin-Embedder-Policy', 'enabled' => ! empty( $settings['enable_coep'] ), 'value' => $settings['coep'] ),
-			array( 'name' => 'Content-Security-Policy', 'enabled' => 'enforce' === $settings['csp_mode'], 'value' => $settings['csp_mode'] ),
-			array( 'name' => 'Content-Security-Policy-Report-Only', 'enabled' => 'report-only' === $settings['csp_mode'], 'value' => $settings['csp_mode'] ),
+			array( 'name' => 'Content-Security-Policy', 'enabled' => 'enforce' === $settings['csp_mode'], 'value' => 'enforce' === $settings['csp_mode'] ? $settings['csp_policy'] : __( 'Not configured', 'playful-sparkle-security-headers' ) ),
+			array( 'name' => 'Content-Security-Policy-Report-Only', 'enabled' => 'report-only' === $settings['csp_mode'], 'value' => 'report-only' === $settings['csp_mode'] ? $settings['csp_policy'] : __( 'Not configured', 'playful-sparkle-security-headers' ) ),
 		);
 	}
 

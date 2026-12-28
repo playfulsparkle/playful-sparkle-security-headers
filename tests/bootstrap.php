@@ -82,3 +82,4 @@ $GLOBALS['security_headers_test_options'] = array(
 
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-server-delivery.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php';

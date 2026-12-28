@@ -1,6 +1,7 @@
 <?php
 
 use PHPUnit\Framework\TestCase;
+use PlayfulSparkle\SecurityHeaders\Admin;
 use PlayfulSparkle\SecurityHeaders\Server_Delivery;
 use PlayfulSparkle\SecurityHeaders\Settings;
 
@@ -77,6 +78,17 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertStringContainsString( 'Options -Indexes', $updated );
 		$this->assertTrue( $stripped['ok'] );
 		$this->assertSame( $original, $stripped['contents'] );
+	}
+
+	public function test_csp_delivery_comparison_ignores_appended_reporting_directives(): void {
+		$method = new \ReflectionMethod( Admin::class, 'normalize_csp_comparison_value' );
+		$configured = "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'";
+		$detected = "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; report-to playful-sparkle-security-headers-csp; report-uri http://127.0.0.1/wp-json/playful-sparkle-security-headers/v1/csp-report";
+
+		$this->assertSame(
+			$method->invoke( null, $configured ),
+			$method->invoke( null, $detected )
+		);
 	}
 
 	public function test_managed_block_integrity_uses_cached_metadata_before_full_read(): void {
