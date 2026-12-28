@@ -11,5 +11,6 @@ desktop.ini
 /dist/
 /.eslintcache
 /.phpunit.cache/
+.phpunit.result.cache
 /.idea/
 /.vscode/
