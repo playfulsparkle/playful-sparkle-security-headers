@@ -84,22 +84,27 @@ final class Admin {
 	}
 
 	/**
-	 * Add a Settings shortcut to the plugin row.
+	 * Add Dashboard and Settings shortcuts to the plugin row.
 	 *
 	 * @param array $links Existing links.
 	 * @return array
 	 */
 	public static function plugin_action_links( array $links ): array {
-		$url = admin_url( 'options-general.php?page=playful-sparkle-security-headers' );
-
-		array_unshift(
-			$links,
+		$plugin_links = array(
 			sprintf(
 				'<a href="%1$s">%2$s</a>',
-				esc_url( $url ),
+				esc_url( self::tab_url( 'dashboard' ) ),
+				esc_html__( 'Dashboard', 'playful-sparkle-security-headers' )
+			),
+			sprintf(
+				'<a href="%1$s">%2$s</a>',
+				esc_url( self::tab_url( 'settings' ) ),
 				esc_html__( 'Settings', 'playful-sparkle-security-headers' )
-			)
+			),
 		);
+
+		array_unshift( $links, ...$plugin_links );
+
 		return $links;
 	}
 
