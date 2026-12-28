@@ -79,6 +79,50 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( $original, $stripped['contents'] );
 	}
 
+	public function test_managed_block_integrity_uses_cached_metadata_before_full_read(): void {
+		$directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-integrity-' . bin2hex( random_bytes( 6 ) );
+		mkdir( $directory );
+		$path = $directory . DIRECTORY_SEPARATOR . '.htaccess';
+		$block = Server_Delivery::build_htaccess_block(
+			array( 'X-Content-Type-Options' => 'nosniff' )
+		);
+		file_put_contents( $path, "Options -Indexes\n" . $block );
+
+		$_SERVER['SERVER_SOFTWARE'] = 'Apache/2.4';
+		$GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ] = array(
+			'active'                 => true,
+			'server'                 => 'apache',
+			'managed_block_hash'     => hash( 'sha256', $block ),
+			'file_path'              => $path,
+			'path_hash'              => hash( 'sha256', wp_normalize_path( $path ) ),
+			'installation_path_hash' => hash( 'sha256', wp_normalize_path( ABSPATH ) ),
+			'home_option_hash'       => hash( 'sha256', '' ),
+		);
+
+		$method = new \ReflectionMethod( Server_Delivery::class, 'is_managed_block_current' );
+		$property = new \ReflectionProperty( Server_Delivery::class, 'managed_block_current' );
+
+		$property->setValue( null, null );
+		$state = $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ];
+		$this->assertTrue( $method->invoke( null, $state ) );
+
+		$state = $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ];
+		$this->assertArrayHasKey( 'file_metadata', $state );
+		$this->assertArrayHasKey( 'integrity_checked_at', $state );
+
+		$property->setValue( null, null );
+		$this->assertTrue( $method->invoke( null, $state ) );
+
+		file_put_contents( $path, "Options -Indexes\n# externally modified\n" );
+		clearstatcache( true, $path );
+		$property->setValue( null, null );
+		$this->assertFalse( $method->invoke( null, $state ) );
+
+		unlink( $path );
+		rmdir( $directory );
+		unset( $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ] );
+	}
+
 	public function test_migrates_legacy_settings_without_overwriting_current_settings(): void {
 		unset( $GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] );
 		$GLOBALS['security_headers_test_options']['pssh_settings'] = array(

@@ -29,6 +29,8 @@ final class Server_Delivery {
 
 	const MAX_FILE_SIZE = 1048576;
 
+	const INTEGRITY_RECHECK_INTERVAL = 300;
+
 	/**
 	 * Cache the managed-block integrity result for the current request.
 	 *
@@ -497,16 +499,26 @@ final class Server_Delivery {
 			return false;
 		}
 
-		clearstatcache( true, $path );
+		$metadata = self::get_file_metadata( $path );
 
-		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+		if ( false === $metadata || ! is_file( $path ) || ! is_readable( $path ) ) {
 			return false;
 		}
 
-		$size = filesize( $path );
-
-		if ( false === $size || $size > self::MAX_FILE_SIZE ) {
+		if ( $metadata['size'] > self::MAX_FILE_SIZE ) {
 			return false;
+		}
+
+		$cached_metadata = isset( $state['file_metadata'] ) && is_array( $state['file_metadata'] )
+			? $state['file_metadata']
+			: array();
+		$metadata_matches = self::file_metadata_matches( $metadata, $cached_metadata );
+		$checked_at       = isset( $state['integrity_checked_at'] ) ? (int) $state['integrity_checked_at'] : 0;
+		$recheck_due      = 0 === $checked_at || ( time() - $checked_at ) >= self::INTEGRITY_RECHECK_INTERVAL;
+
+		if ( $metadata_matches && ! $recheck_due ) {
+			self::$managed_block_current = true;
+			return true;
 		}
 
 		$contents = file_get_contents( $path );
@@ -521,9 +533,62 @@ final class Server_Delivery {
 			return false;
 		}
 
-		self::$managed_block_current = hash_equals( (string) $state['managed_block_hash'], hash( 'sha256', $block ) );
+		if ( ! hash_equals( (string) $state['managed_block_hash'], hash( 'sha256', $block ) ) ) {
+			return false;
+		}
 
-		return self::$managed_block_current;
+		$metadata_after = self::get_file_metadata( $path );
+
+		if ( false === $metadata_after || ! self::file_metadata_matches( $metadata, $metadata_after ) ) {
+			return false;
+		}
+
+		$state['file_metadata']       = $metadata_after;
+		$state['integrity_checked_at'] = time();
+		update_option( self::STATE_OPTION, $state, false );
+
+		self::$managed_block_current = true;
+		return true;
+	}
+
+	/**
+	 * Read the lightweight stat fields used to detect .htaccess changes.
+	 *
+	 * @param string $path Absolute .htaccess path.
+	 * @return array<string,int>|false
+	 */
+	private static function get_file_metadata( string $path ) {
+		clearstatcache( true, $path );
+
+		$stat = @stat( $path );
+
+		if ( ! is_array( $stat ) || ! isset( $stat['size'], $stat['mtime'], $stat['ctime'] ) ) {
+			return false;
+		}
+
+		return array(
+			'size'  => (int) $stat['size'],
+			'mtime' => (int) $stat['mtime'],
+			'ctime' => (int) $stat['ctime'],
+			'inode' => isset( $stat['ino'] ) ? (int) $stat['ino'] : 0,
+		);
+	}
+
+	/**
+	 * Compare cached and current file metadata without changing file contents.
+	 *
+	 * @param array<string,int> $metadata Current metadata.
+	 * @param array<string,mixed>|array<string,int> $cached Cached metadata.
+	 * @return bool
+	 */
+	private static function file_metadata_matches( array $metadata, array $cached ): bool {
+		foreach ( array( 'size', 'mtime', 'ctime', 'inode' ) as $key ) {
+			if ( ! isset( $cached[ $key ] ) || (int) $cached[ $key ] !== $metadata[ $key ] ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -697,6 +762,7 @@ final class Server_Delivery {
 		}
 
 		self::$managed_block_current = null;
+		$file_metadata = self::get_file_metadata( $path );
 
 		update_option(
 			self::STATE_OPTION,
@@ -711,6 +777,8 @@ final class Server_Delivery {
 				'home_option_hash'       => hash( 'sha256', (string) get_option( 'home', '' ) ),
 				'verified_at'            => time(),
 				'path_hash'              => $path_hash,
+				'file_metadata'          => false === $file_metadata ? array() : $file_metadata,
+				'integrity_checked_at'   => time(),
 				'last_error'         => '',
 			),
 			false
@@ -741,6 +809,8 @@ final class Server_Delivery {
 				$state['last_error']  = '';
 
 				update_option( self::STATE_OPTION, $state, false );
+				self::$managed_block_current = null;
+				self::is_managed_block_current( get_option( self::STATE_OPTION, array() ) );
 			}
 		}
 

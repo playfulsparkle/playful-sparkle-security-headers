@@ -70,6 +70,12 @@ if ( ! function_exists( 'wp_parse_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_normalize_path' ) ) {
+	function wp_normalize_path( $path ) {
+		return str_replace( '\\', '/', (string) $path );
+	}
+}
+
 $GLOBALS['security_headers_test_options'] = array(
 	'admin_email' => 'admin@example.test',
 );
