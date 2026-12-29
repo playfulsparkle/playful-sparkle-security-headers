@@ -142,6 +142,195 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '', $method->invoke( null, 'https://example.com:70000/path' ) );
 	}
 
+	public function test_response_managed_snapshot_invalidation_clears_all_caches(): void {
+		$properties = array(
+			'response_managed_headers',
+			'response_managed_hash',
+			'managed_block_current',
+			'managed_block_current_key',
+		);
+
+		foreach ( $properties as $name ) {
+			$property = new \ReflectionProperty( Server_Delivery::class, $name );
+			if ( PHP_VERSION_ID < 80500 ) {
+				$property->setAccessible( true );
+			}
+			$property->setValue( null, 'set' );
+		}
+
+		Server_Delivery::invalidate_response_managed_snapshot();
+
+		$property_names = array(
+			'response_managed_headers' => null,
+			'response_managed_hash' => null,
+			'managed_block_current' => null,
+			'managed_block_current_key' => '',
+		);
+		foreach ( $property_names as $name => $expected ) {
+			$property = new \ReflectionProperty( Server_Delivery::class, $name );
+			if ( PHP_VERSION_ID < 80500 ) {
+				$property->setAccessible( true );
+			}
+			$this->assertSame( $expected, $property->getValue( null ) );
+		}
+	}
+
+	public function test_settings_update_invalidates_snapshot_for_changed_and_unchanged_settings(): void {
+		$old = Settings::defaults();
+		$new = Settings::defaults();
+		Server_Delivery::settings_updated( $old, $new );
+
+		$property = new \ReflectionProperty( Server_Delivery::class, 'response_managed_headers' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$property->setAccessible( true );
+		}
+		$this->assertNull( $property->getValue( null ) );
+
+		$new['enable_x_content_type_options'] = true;
+		Server_Delivery::settings_updated( $old, $new );
+		$this->assertNull( $property->getValue( null ) );
+	}
+
+	public function test_diagnostic_nonce_is_localized_on_dashboard_and_csp_tabs(): void {
+		$source = file_get_contents( dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php' );
+
+		$this->assertStringContainsString( "array( 'dashboard', 'csp' )", $source );
+		$this->assertStringContainsString( "wp_create_nonce( 'playful_sparkle_security_headers_dashboard_diagnostics' )", $source );
+	}
+
+	public function test_delivery_audit_status_precedence(): void {
+		$method = new \ReflectionMethod( Admin::class, 'delivery_audit_status' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$config = array( 'enabled' => true );
+
+		$cases = array(
+			array( 'match', 'match', 'Enabled and detected with matching value' ),
+			array( 'match', 'missing', 'Enabled and matching on the frontend only' ),
+			array( 'match', 'mismatch', 'Enabled with a mismatched or conflicting value' ),
+			array( 'match', 'conflict', 'Enabled with a mismatched or conflicting value' ),
+			array( 'inconclusive', 'match', 'Inconclusive because verification could not be completed' ),
+		);
+
+		foreach ( $cases as $case ) {
+			$result = $method->invoke( null, $config, array(
+				'frontend' => array( 'state' => $case[0], 'detected' => array() ),
+				'static' => array( 'state' => $case[1], 'detected' => array() ),
+			) );
+			$this->assertSame( $case[2], $result['status'] );
+		}
+	}
+
+	public function test_multiple_csp_policies_and_identical_duplicates_are_distinguished(): void {
+		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$config = array( 'enabled' => true, 'value' => "default-src 'self'" );
+
+		$identical = $method->invoke( null, array( 'ok' => true ), array(
+			"default-src 'self'",
+			"default-src 'self'",
+		), $config, 'Content-Security-Policy' );
+		$this->assertSame( 'match', $identical['state'] );
+
+		$additional = $method->invoke( null, array( 'ok' => true ), array(
+			"default-src 'self'",
+			"default-src 'none'",
+		), $config, 'Content-Security-Policy' );
+		$this->assertSame( 'conflict', $additional['state'] );
+	}
+
+	public function test_uninstall_removes_csp_client_counter_registry(): void {
+		$source = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+		$this->assertStringContainsString( "delete_option( 'playful_sparkle_security_headers_csp_client_counters' );", $source );
+	}
+
+	public function test_audit_http_status_handling_distinguishes_success_redirect_and_failure(): void {
+		$method = new \ReflectionMethod( Admin::class, 'bounded_same_origin_request' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+
+		$GLOBALS['security_headers_test_http_response'] = array(
+			'response' => array( 'code' => 200 ),
+			'headers' => array( 'X-Test' => 'yes' ),
+		);
+		$success = $method->invoke( null, 'https://example.test/' );
+		$this->assertTrue( $success['ok'] );
+
+		$GLOBALS['security_headers_test_http_response'] = array(
+			'response' => array( 'code' => 302 ),
+			'headers' => array(),
+		);
+		$redirect = $method->invoke( null, 'https://example.test/' );
+		$this->assertFalse( $redirect['ok'] );
+		$this->assertStringContainsString( 'redirect status', $redirect['error'] );
+
+		$GLOBALS['security_headers_test_http_response'] = array(
+			'response' => array( 'code' => 500 ),
+			'headers' => array(),
+		);
+		$failure = $method->invoke( null, 'https://example.test/' );
+		$this->assertFalse( $failure['ok'] );
+		unset( $GLOBALS['security_headers_test_http_response'] );
+	}
+
+	public function test_external_object_cache_failed_increment_is_rejected(): void {
+		$GLOBALS['security_headers_test_external_cache'] = true;
+		$GLOBALS['security_headers_test_cache_incr_result'] = false;
+
+		$method = new \ReflectionMethod( Reports::class, 'increment_counter' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+
+		$this->assertFalse( $method->invoke( null, 'test-rate-key', 30 ) );
+
+		unset( $GLOBALS['security_headers_test_external_cache'], $GLOBALS['security_headers_test_cache_incr_result'] );
+	}
+
+	public function test_client_counter_registry_is_not_written_when_cleanup_is_throttled(): void {
+		$GLOBALS['security_headers_test_transients']['playful_sparkle_security_headers_csp_counter_cleanup'] = 1;
+		$GLOBALS['security_headers_test_option_writes'] = 0;
+
+		$method = new \ReflectionMethod( Reports::class, 'maybe_cleanup_client_counters' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$method->invoke( null, 'keyed-client-counter' );
+
+		$this->assertSame( 0, $GLOBALS['security_headers_test_option_writes'] );
+		unset( $GLOBALS['security_headers_test_transients']['playful_sparkle_security_headers_csp_counter_cleanup'] );
+	}
+
+	public function test_translation_catalogs_contain_new_audit_status_strings(): void {
+		$strings = array(
+			'Frontend',
+			'Static asset',
+			'Matching value',
+			'Header missing',
+			'Mismatched value',
+			'Conflicting values',
+			'Verification inconclusive',
+			'Enabled with a mismatched or conflicting value',
+			'The target returned HTTP redirect status %d. Redirects are not followed during verification.',
+		);
+
+		$pot = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers.pot' );
+		foreach ( $strings as $string ) {
+			$this->assertStringContainsString( 'msgid "' . $string . '"', $pot );
+		}
+
+		foreach ( array( 'de_DE', 'hu_HU', 'sk_SK' ) as $locale ) {
+			$po = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers-' . $locale . '.po' );
+			foreach ( $strings as $string ) {
+				$this->assertStringContainsString( 'msgid "' . $string . '"', $po );
+			}
+		}
+	}
+
 	public function test_managed_block_integrity_uses_cached_metadata_before_full_read(): void {
 		$directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-integrity-' . bin2hex( random_bytes( 6 ) );
 		mkdir( $directory );

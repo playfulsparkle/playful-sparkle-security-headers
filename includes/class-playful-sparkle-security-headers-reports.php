@@ -393,6 +393,10 @@ final class Reports {
 			return false;
 		}
 
+		// Run bounded, throttled registry cleanup before incrementing counters
+		// so cleanup can never erase a counter created by this request.
+		self::maybe_cleanup_client_counters( $key );
+
 		// Persistent object caches provide atomic add/increment operations.
 		// Transients remain supported as a fallback; WordPress transient storage
 		// cannot guarantee atomic read-modify-write across PHP processes.
@@ -401,11 +405,6 @@ final class Reports {
 		}
 		if ( ! self::increment_counter( 'playful_sparkle_security_headers_csp_global_rate', 300 ) ) {
 			return false;
-		}
-
-		self::cleanup_expired_client_counters();
-		if ( '' !== $key ) {
-			self::remember_client_counter( $key );
 		}
 
 		return true;
@@ -427,7 +426,12 @@ final class Reports {
 			&& function_exists( 'wp_cache_incr' )
 		) {
 			wp_cache_add( $key, 0, 'playful-sparkle-security-headers', MINUTE_IN_SECONDS );
-			$count = (int) wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
+			$count = wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
+			if ( false === $count ) {
+				// A failed atomic increment must not silently bypass the limit.
+				return false;
+			}
+			$count = (int) $count;
 			if ( $count > $limit ) {
 				return false;
 			}
@@ -442,23 +446,31 @@ final class Reports {
 		return true;
 	}
 
-	private static function remember_client_counter( string $key ): void {
+	/**
+	 * Perform throttled cleanup of the bounded keyed-counter registry.
+	 *
+	 * This registry is used only to find transient client keys for cleanup.
+	 * It is not read or written on every report; cleanup is attempted at most
+	 * every ten minutes. External object-cache keys expire independently.
+	 *
+	 * @param string $current_key Keyed client counter for the current request.
+	 * @return void
+	 */
+	private static function maybe_cleanup_client_counters( string $current_key ): void {
+		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) {
+			return;
+		}
+
+		$marker = 'playful_sparkle_security_headers_csp_counter_cleanup';
+		if ( get_transient( $marker ) ) {
+			return;
+		}
+
 		$registry = get_option( 'playful_sparkle_security_headers_csp_client_counters', array() );
 		if ( ! is_array( $registry ) ) {
 			$registry = array();
 		}
-		$registry[ $key ] = time() + MINUTE_IN_SECONDS;
-		if ( count( $registry ) > 200 ) {
-			$registry = array_slice( $registry, -200, 200, true );
-		}
-		update_option( 'playful_sparkle_security_headers_csp_client_counters', $registry, false );
-	}
 
-	private static function cleanup_expired_client_counters(): void {
-		$registry = get_option( 'playful_sparkle_security_headers_csp_client_counters', array() );
-		if ( ! is_array( $registry ) ) {
-			return;
-		}
 		$now = time();
 		$changed = false;
 		foreach ( $registry as $key => $expires ) {
@@ -468,9 +480,22 @@ final class Reports {
 				$changed = true;
 			}
 		}
+
+		if ( '' !== $current_key ) {
+			$registry[ $current_key ] = $now + MINUTE_IN_SECONDS;
+			$changed = true;
+		}
+
+		if ( count( $registry ) > 200 ) {
+			$registry = array_slice( $registry, -200, 200, true );
+			$changed = true;
+		}
+
 		if ( $changed ) {
 			update_option( 'playful_sparkle_security_headers_csp_client_counters', $registry, false );
 		}
+
+		set_transient( $marker, 1, 10 * MINUTE_IN_SECONDS );
 	}
 
 	/**

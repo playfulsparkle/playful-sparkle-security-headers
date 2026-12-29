@@ -81,7 +81,9 @@ final class Admin {
 			'playfulSparkleSecurityHeadersAdmin',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => 'dashboard' === $tab ? wp_create_nonce( 'playful_sparkle_security_headers_dashboard_diagnostics' ) : '',
+				'nonce'   => in_array( $tab, array( 'dashboard', 'csp' ), true )
+					? wp_create_nonce( 'playful_sparkle_security_headers_dashboard_diagnostics' )
+					: '',
 				'i18n'    => array(
 					'auditFailed'              => __( 'The delivery audit could not be completed.', 'playful-sparkle-security-headers' ),
 					'auditHeader'              => __( 'Header or policy', 'playful-sparkle-security-headers' ),
@@ -363,30 +365,10 @@ final class Admin {
 			if ( $is_hsts_http_probe ) {
 				$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
 				$status_type = 'warning';
-			} elseif ( 'inconclusive' === $target_results['frontend']['state'] || 'inconclusive' === $target_results['static']['state'] ) {
-				$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
-				$status_type = 'warning';
-			} elseif ( $config['enabled'] && 'match' === $target_results['frontend']['state'] && 'match' === $target_results['static']['state'] ) {
-				$status = __( 'Enabled and detected with matching value', 'playful-sparkle-security-headers' );
-				$status_type = 'ok';
-			} elseif ( $config['enabled'] && 'match' === $target_results['frontend']['state'] ) {
-				$status = __( 'Enabled and matching on the frontend only', 'playful-sparkle-security-headers' );
-				$status_type = 'warning';
-			} elseif ( $config['enabled'] && 'match' === $target_results['static']['state'] ) {
-				$status = __( 'Enabled and matching on the static asset only', 'playful-sparkle-security-headers' );
-				$status_type = 'warning';
-			} elseif ( $config['enabled'] && 'missing' === $target_results['frontend']['state'] && 'missing' === $target_results['static']['state'] ) {
-				$status = __( 'Enabled but not detected', 'playful-sparkle-security-headers' );
-				$status_type = 'error';
-			} elseif ( $config['enabled'] && ( 'mismatch' === $target_results['frontend']['state'] || 'mismatch' === $target_results['static']['state'] || 'conflict' === $target_results['frontend']['state'] || 'conflict' === $target_results['static']['state'] ) ) {
-				$status = __( 'Enabled with a mismatched value', 'playful-sparkle-security-headers' );
-				$status_type = 'error';
-			} elseif ( ! $config['enabled'] && ( ! empty( $detected['frontend'] ) || ! empty( $detected['static'] ) ) ) {
-				$status = __( 'Disabled but detected externally', 'playful-sparkle-security-headers' );
-				$status_type = 'warning';
 			} else {
-				$status = __( 'Disabled and not detected', 'playful-sparkle-security-headers' );
-				$status_type = 'ok';
+				$audit_status = self::delivery_audit_status( $config, $target_results );
+				$status = $audit_status['status'];
+				$status_type = $audit_status['status_type'];
 			}
 
 			$rows[] = array(
@@ -468,7 +450,19 @@ final class Admin {
 
 		$status = (int) wp_remote_retrieve_response_code( $response );
 
-		if ( $status < 200 || $status >= 400 ) {
+		if ( $status >= 300 && $status < 400 ) {
+			return array(
+				'ok'      => false,
+				'headers' => array(),
+				'error'   => sprintf(
+					/* translators: %d: HTTP redirect status code. */
+					__( 'The target returned HTTP redirect status %d. Redirects are not followed during verification.', 'playful-sparkle-security-headers' ),
+					$status
+				),
+			);
+		}
+
+		if ( $status < 200 || $status >= 300 ) {
 			return array(
 				'ok'      => false,
 				'headers' => array(),
@@ -518,17 +512,32 @@ final class Admin {
 		}
 
 		if ( 'Content-Security-Policy' === $name || 'Content-Security-Policy-Report-Only' === $name ) {
-			if ( count( $detected ) !== 1 ) {
-				return array( 'state' => 'conflict', 'detected' => $detected, 'error' => '' );
+			$expected = self::normalize_csp_comparison_value( (string) $config['value'] );
+			$normalized = array();
+			foreach ( $detected as $policy ) {
+				$normalized[] = self::normalize_csp_comparison_value( $policy );
 			}
 
-			if ( ! empty( $config['enabled'] )
-				&& self::normalize_csp_comparison_value( $detected[0] ) === self::normalize_csp_comparison_value( (string) $config['value'] )
-			) {
+			$matching_count = count( array_filter(
+				$normalized,
+				static function ( string $policy ) use ( $expected ): bool {
+					return $policy === $expected;
+				}
+			) );
+
+			if ( ! empty( $config['enabled'] ) && count( array_unique( $normalized ) ) === 1 && $matching_count === count( $normalized ) ) {
 				return array( 'state' => 'match', 'detected' => $detected, 'error' => '' );
 			}
 
-			return array( 'state' => 'mismatch', 'detected' => $detected, 'error' => '' );
+			if ( count( $normalized ) > 1 && $matching_count > 0 && $matching_count !== count( $normalized ) ) {
+				return array( 'state' => 'conflict', 'detected' => $detected, 'error' => '' );
+			}
+
+			return array(
+				'state' => ! empty( $config['enabled'] ) ? 'mismatch' : 'mismatch',
+				'detected' => $detected,
+				'error' => '',
+			);
 		}
 
 		if ( count( $detected ) !== 1 ) {
@@ -540,6 +549,79 @@ final class Admin {
 		}
 
 		return array( 'state' => 'mismatch', 'detected' => $detected, 'error' => '' );
+	}
+
+	/**
+	 * Select the overall delivery-audit status from independently inspected targets.
+	 *
+	 * @param array<string,mixed> $config Enabled/configured state.
+	 * @param array<string,array<string,mixed>> $targets Target results.
+	 * @return array<string,string>
+	 */
+	private static function delivery_audit_status( array $config, array $targets ): array {
+		$frontend = $targets['frontend']['state'] ?? 'inconclusive';
+		$static = $targets['static']['state'] ?? 'inconclusive';
+
+		if ( 'inconclusive' === $frontend || 'inconclusive' === $static ) {
+			return array(
+				'status' => __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' ),
+				'status_type' => 'warning',
+			);
+		}
+
+		if ( ! empty( $config['enabled'] ) ) {
+			if ( 'match' === $frontend && 'match' === $static ) {
+				return array(
+					'status' => __( 'Enabled and detected with matching value', 'playful-sparkle-security-headers' ),
+					'status_type' => 'ok',
+				);
+			}
+
+			if ( 'mismatch' === $frontend || 'conflict' === $frontend || 'mismatch' === $static || 'conflict' === $static ) {
+				return array(
+					'status' => __( 'Enabled with a mismatched or conflicting value', 'playful-sparkle-security-headers' ),
+					'status_type' => 'error',
+				);
+			}
+
+			if ( 'match' === $frontend && 'missing' === $static ) {
+				return array(
+					'status' => __( 'Enabled and matching on the frontend only', 'playful-sparkle-security-headers' ),
+					'status_type' => 'warning',
+				);
+			}
+
+			if ( 'match' === $static && 'missing' === $frontend ) {
+				return array(
+					'status' => __( 'Enabled and matching on the static asset only', 'playful-sparkle-security-headers' ),
+					'status_type' => 'warning',
+				);
+			}
+
+			if ( 'missing' === $frontend && 'missing' === $static ) {
+				return array(
+					'status' => __( 'Enabled but not detected', 'playful-sparkle-security-headers' ),
+					'status_type' => 'error',
+				);
+			}
+
+			return array(
+				'status' => __( 'Enabled with a mismatched value', 'playful-sparkle-security-headers' ),
+				'status_type' => 'error',
+			);
+		}
+
+		$detected = ! empty( $targets['frontend']['detected'] ) || ! empty( $targets['static']['detected'] );
+
+		return $detected
+			? array(
+				'status' => __( 'Disabled but detected externally', 'playful-sparkle-security-headers' ),
+				'status_type' => 'warning',
+			)
+			: array(
+				'status' => __( 'Disabled and not detected', 'playful-sparkle-security-headers' ),
+				'status_type' => 'ok',
+			);
 	}
 
 	/**

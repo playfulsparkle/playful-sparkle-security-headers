@@ -80,7 +80,7 @@ final class Server_Delivery {
 	public static function invalidate_response_managed_snapshot(): void {
 		self::$response_managed_headers = null;
 		self::$response_managed_hash = null;
-		self::invalidate_response_managed_snapshot();
+		self::$managed_block_current = null;
 		self::$managed_block_current_key = '';
 	}
 

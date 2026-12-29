@@ -1,6 +1,8 @@
 <?php
 
 define( 'ABSPATH', dirname( __DIR__ ) . DIRECTORY_SEPARATOR );
+define( 'MINUTE_IN_SECONDS', 60 );
+define( 'HOUR_IN_SECONDS', 3600 );
 
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( $name, $default = false ) {
@@ -11,6 +13,7 @@ if ( ! function_exists( 'get_option' ) ) {
 if ( ! function_exists( 'update_option' ) ) {
 	function update_option( $name, $value, $autoload = null ) {
 		$GLOBALS['security_headers_test_options'][ $name ] = $value;
+		$GLOBALS['security_headers_test_option_writes'] = ( $GLOBALS['security_headers_test_option_writes'] ?? 0 ) + 1;
 		return true;
 	}
 }
@@ -82,9 +85,100 @@ if ( ! function_exists( 'wp_json_encode' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $key ) {
+		return $GLOBALS['security_headers_test_transients'][ $key ] ?? false;
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	function set_transient( $key, $value, $expiration = 0 ) {
+		$GLOBALS['security_headers_test_transients'][ $key ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'delete_transient' ) ) {
+	function delete_transient( $key ) {
+		unset( $GLOBALS['security_headers_test_transients'][ $key ] );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_salt' ) ) {
+	function wp_salt( $scheme = 'auth' ) {
+		return 'test-secret';
+	}
+}
+
+if ( ! function_exists( 'wp_using_ext_object_cache' ) ) {
+	function wp_using_ext_object_cache() {
+		return ! empty( $GLOBALS['security_headers_test_external_cache'] );
+	}
+}
+
+if ( ! function_exists( 'wp_cache_add' ) ) {
+	function wp_cache_add( $key, $value, $group = '', $expiration = 0 ) {
+		if ( isset( $GLOBALS['security_headers_test_cache'][ $key ] ) ) {
+			return false;
+		}
+		$GLOBALS['security_headers_test_cache'][ $key ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_cache_get' ) ) {
+	function wp_cache_get( $key, $group = '' ) {
+		return $GLOBALS['security_headers_test_cache'][ $key ] ?? false;
+	}
+}
+
+if ( ! function_exists( 'wp_cache_incr' ) ) {
+	function wp_cache_incr( $key, $offset = 1, $group = '' ) {
+		if ( array_key_exists( 'security_headers_test_cache_incr_result', $GLOBALS ) ) {
+			return $GLOBALS['security_headers_test_cache_incr_result'];
+		}
+		if ( ! isset( $GLOBALS['security_headers_test_cache'][ $key ] ) ) {
+			return false;
+		}
+		$GLOBALS['security_headers_test_cache'][ $key ] += $offset;
+		return $GLOBALS['security_headers_test_cache'][ $key ];
+	}
+}
+
+if ( ! function_exists( 'is_wp_error' ) ) {
+	function is_wp_error( $thing ) {
+		return $thing instanceof \WP_Error;
+	}
+}
+
+if ( ! function_exists( 'wp_safe_remote_get' ) ) {
+	function wp_safe_remote_get( $url, $args = array() ) {
+		return $GLOBALS['security_headers_test_http_response'] ?? array(
+			'response' => array( 'code' => 200 ),
+			'headers' => array(),
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
+	function wp_remote_retrieve_response_code( $response ) {
+		return (int) ( $response['response']['code'] ?? 0 );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_headers' ) ) {
+	function wp_remote_retrieve_headers( $response ) {
+		return $response['headers'] ?? array();
+	}
+}
+
 $GLOBALS['security_headers_test_options'] = array(
 	'admin_email' => 'admin@example.test',
 );
+$GLOBALS['security_headers_test_transients'] = array();
+$GLOBALS['security_headers_test_cache'] = array();
+$GLOBALS['security_headers_test_option_writes'] = 0;
 
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-server-delivery.php';
