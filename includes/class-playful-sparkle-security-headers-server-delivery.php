@@ -37,6 +37,52 @@ final class Server_Delivery {
 	 * @var bool|null
 	 */
 	private static $managed_block_current = null;
+	private static $managed_block_current_key = '';
+	private static $response_managed_headers = null;
+	private static $response_managed_hash = null;
+
+	/**
+	 * Build and cache the managed-header snapshot for the current response.
+	 *
+	 * Callers may pass the already validated Settings::get() snapshot once.
+	 * Applying or saving settings invalidates this cache explicitly.
+	 *
+	 * @param array|null $settings Validated settings snapshot.
+	 * @return array<string,mixed>
+	 */
+	public static function get_response_managed_snapshot( $settings = null ): array {
+		if ( null === $settings ) {
+			if ( null !== self::$response_managed_headers && null !== self::$response_managed_hash ) {
+				return array(
+					'headers' => self::$response_managed_headers,
+					'settings_hash' => self::$response_managed_hash,
+				);
+			}
+			$settings = Settings::get();
+		}
+
+		$headers = self::get_server_managed_headers( $settings );
+		$hash = hash( 'sha256', wp_json_encode( $headers ) );
+		self::$response_managed_headers = $headers;
+		self::$response_managed_hash = $hash;
+
+		return array(
+			'headers' => $headers,
+			'settings_hash' => $hash,
+		);
+	}
+
+	/**
+	 * Invalidate request-local delivery calculation caches.
+	 *
+	 * @return void
+	 */
+	public static function invalidate_response_managed_snapshot(): void {
+		self::$response_managed_headers = null;
+		self::$response_managed_hash = null;
+		self::invalidate_response_managed_snapshot();
+		self::$managed_block_current_key = '';
+	}
 
 	/**
 	 * Register administrative actions and settings synchronization.
@@ -44,9 +90,11 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function init(): void {
-		add_action( 'admin_post_playful_sparkle_security_headers_apply_server_delivery', array( __CLASS__, 'apply_action' ) );
-		add_action( 'admin_post_playful_sparkle_security_headers_remove_server_delivery', array( __CLASS__, 'remove_action' ) );
-		add_action( 'admin_post_playful_sparkle_security_headers_verify_server_delivery', array( __CLASS__, 'verify_action' ) );
+		if ( is_admin() ) {
+			add_action( 'admin_post_playful_sparkle_security_headers_apply_server_delivery', array( __CLASS__, 'apply_action' ) );
+			add_action( 'admin_post_playful_sparkle_security_headers_remove_server_delivery', array( __CLASS__, 'remove_action' ) );
+			add_action( 'admin_post_playful_sparkle_security_headers_verify_server_delivery', array( __CLASS__, 'verify_action' ) );
+		}
 		add_action( 'update_option_' . Settings::OPTION_NAME, array( __CLASS__, 'settings_updated' ), 10, 2 );
 	}
 
@@ -416,7 +464,7 @@ final class Server_Delivery {
 	 * @param string $name Header name.
 	 * @return bool
 	 */
-	public static function is_header_managed( string $name ): bool {
+	public static function is_header_managed( string $name, $snapshot = null ): bool {
 		$state = get_option( self::STATE_OPTION, array() );
 
 		if ( is_array( $state )
@@ -426,7 +474,10 @@ final class Server_Delivery {
 			&& in_array( $name, $state['managed_headers'], true )
 			&& self::is_managed_block_current( $state )
 		) {
-			$settings_hash = hash( 'sha256', wp_json_encode( self::get_server_managed_headers() ) );
+			$snapshot = is_array( $snapshot )
+				? $snapshot
+				: self::get_response_managed_snapshot();
+			$settings_hash = isset( $snapshot['settings_hash'] ) ? (string) $snapshot['settings_hash'] : '';
 
 			return isset( $state['settings_hash'] )
 				&& is_string( $state['settings_hash'] )
@@ -449,11 +500,18 @@ final class Server_Delivery {
 	 * @return bool
 	 */
 	private static function is_managed_block_current( array $state ): bool {
-		if ( null !== self::$managed_block_current ) {
+		$key = hash( 'sha256', wp_json_encode( array(
+			'state' => $state,
+			'abspath' => defined( 'ABSPATH' ) ? wp_normalize_path( ABSPATH ) : '',
+			'server_software' => isset( $_SERVER['SERVER_SOFTWARE'] ) ? (string) $_SERVER['SERVER_SOFTWARE'] : '',
+		) ) );
+
+		if ( null !== self::$managed_block_current && hash_equals( self::$managed_block_current_key, $key ) ) {
 			return self::$managed_block_current;
 		}
 
 		self::$managed_block_current = false;
+		self::$managed_block_current_key = $key;
 
 		if ( empty( $state['file_path'] ) || empty( $state['managed_block_hash'] ) || empty( $state['server'] ) ) {
 			return false;
@@ -717,7 +775,7 @@ final class Server_Delivery {
 		}
 
 		if ( ! self::write_file( $filesystem, $path, $updated ) ) {
-			self::$managed_block_current = null;
+			self::invalidate_response_managed_snapshot();
 			$after_write = $filesystem->get_contents( $path );
 			$unchanged   = is_string( $after_write ) && hash_equals( hash( 'sha256', $current ), hash( 'sha256', $after_write ) );
 
@@ -742,7 +800,7 @@ final class Server_Delivery {
 				}
 			}
 
-			self::$managed_block_current = null;
+			self::invalidate_response_managed_snapshot();
 
 			return new \WP_Error(
 				'playful_sparkle_security_headers_server_verification_failed',
@@ -761,7 +819,7 @@ final class Server_Delivery {
 			return new \WP_Error( 'playful_sparkle_security_headers_managed_block_hash_failed', __( 'The managed server block could not be extracted for integrity tracking. PHP delivery remains enabled.', 'playful-sparkle-security-headers' ) );
 		}
 
-		self::$managed_block_current = null;
+		self::invalidate_response_managed_snapshot();
 		$file_metadata = self::get_file_metadata( $path );
 
 		update_option(
@@ -809,7 +867,7 @@ final class Server_Delivery {
 				$state['last_error']  = '';
 
 				update_option( self::STATE_OPTION, $state, false );
-				self::$managed_block_current = null;
+				self::invalidate_response_managed_snapshot();
 				self::is_managed_block_current( get_option( self::STATE_OPTION, array() ) );
 			}
 		}
@@ -855,7 +913,7 @@ final class Server_Delivery {
 		if ( ! $filesystem->exists( $path ) ) {
 			delete_option( self::STATE_OPTION );
 			delete_option( self::BACKUP_OPTION );
-			self::$managed_block_current = null;
+			self::invalidate_response_managed_snapshot();
 			return true;
 		}
 
@@ -882,7 +940,7 @@ final class Server_Delivery {
 		delete_option( self::STATE_OPTION );
 		delete_option( self::BACKUP_OPTION );
 
-		self::$managed_block_current = null;
+		self::invalidate_response_managed_snapshot();
 
 		return true;
 	}
@@ -924,6 +982,7 @@ final class Server_Delivery {
 	 * @return void
 	 */
 	public static function settings_updated( $old_value, $new_value ): void {
+		self::invalidate_response_managed_snapshot();
 		$old_headers = self::get_server_managed_headers( is_array( $old_value ) ? $old_value : array() );
 		$new_headers = self::get_server_managed_headers( is_array( $new_value ) ? $new_value : array() );
 

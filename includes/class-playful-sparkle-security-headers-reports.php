@@ -40,8 +40,10 @@ final class Reports {
 	 */
 	public static function init(): void {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_route' ) );
-		add_action( 'admin_post_playful_sparkle_security_headers_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
-		add_action( 'admin_post_playful_sparkle_security_headers_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
+		if ( is_admin() ) {
+			add_action( 'admin_post_playful_sparkle_security_headers_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
+			add_action( 'admin_post_playful_sparkle_security_headers_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
+		}
 	}
 
 	/**
@@ -130,6 +132,11 @@ final class Reports {
 
 		$body = $request->get_body();
 
+		// WordPress/PHP may already have buffered the ingress body before this
+		// application-level length check. It does not replace web-server or PHP
+		// request-body limits, but avoids decoding or retaining oversized bodies
+		// once WordPress exposes them to the plugin.
+
 		if ( ! is_string( $body ) || '' === $body || strlen( $body ) > self::MAX_BODY_BYTES ) {
 			return new WP_Error(
 				'playful_sparkle_security_headers_invalid_report_size',
@@ -187,10 +194,7 @@ final class Reports {
 		}
 
 		self::store_reports( $reports );
-
-		foreach ( $reports as $report ) {
-			self::maybe_send_notification( $report );
-		}
+		self::maybe_send_notification( $reports[0], $settings );
 
 		return new WP_REST_Response(
 			array(
@@ -313,13 +317,52 @@ final class Reports {
 			return '';
 		}
 
-		$host = strtolower( $parts['host'] );
-
-		if ( preg_match( '/[^a-z0-9.\-:\[\]]/', $host ) ) {
+		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) ) {
 			return '';
 		}
 
-		$port = isset( $parts['port'] ) ? ':' . absint( $parts['port'] ) : '';
+		$host = strtolower( trim( (string) $parts['host'] ) );
+
+		if ( '' === $host || strlen( $host ) > 253 ) {
+			return '';
+		}
+
+		$is_ipv6 = false !== strpos( $host, ':' );
+		if ( $is_ipv6 ) {
+			$ip_host = trim( $host, '[]' );
+			if ( ! filter_var( $ip_host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+				return '';
+			}
+			$host = '[' . strtolower( $ip_host ) . ']';
+		} elseif ( false !== strpos( $host, '.' ) && filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			if ( ! filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+				return '';
+			}
+		} else {
+			if ( preg_match( '/^[0-9.]+$/', $host ) ) {
+				return '';
+			}
+			if ( strlen( $host ) > 253 ) {
+				return '';
+			}
+			foreach ( explode( '.', $host ) as $label ) {
+				if ( '' === $label || strlen( $label ) > 63
+					|| 0 === preg_match( '/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])$/', $label )
+				) {
+					return '';
+				}
+			}
+		}
+
+		if ( isset( $parts['port'] ) ) {
+			$port_number = (int) $parts['port'];
+			if ( $port_number < 1 || $port_number > 65535 ) {
+				return '';
+			}
+			$port = ':' . $port_number;
+		} else {
+			$port = '';
+		}
 
 		return $scheme . '://' . $host . $port;
 	}
@@ -335,33 +378,99 @@ final class Reports {
 	private static function allow_request(): bool {
 		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		$key     = '';
-		$count   = 0;
 
 		if ( filter_var( $address, FILTER_VALIDATE_IP ) ) {
 			$secret = wp_salt( 'nonce' );
 			$key    = 'playful_sparkle_security_headers_csp_ip_' . substr( hash_hmac( 'sha256', $address, $secret ), 0, 32 );
-			$count  = (int) get_transient( $key );
-
-			if ( $count >= 30 ) {
-				return false;
-			}
 		}
 
-		// Check both limits before incrementing either counter. A client already
-		// over its own limit must not consume the site's shared request budget.
-		$global_count = (int) get_transient( 'playful_sparkle_security_headers_csp_global_rate' );
-
-		if ( $global_count >= 300 ) {
+		// Preflight both limits. A client already over its own limit must not
+		// consume the site's shared request budget.
+		if ( '' !== $key && self::counter_value( $key ) >= 30 ) {
+			return false;
+		}
+		if ( self::counter_value( 'playful_sparkle_security_headers_csp_global_rate' ) >= 300 ) {
 			return false;
 		}
 
-		if ( '' !== $key ) {
-			set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+		// Persistent object caches provide atomic add/increment operations.
+		// Transients remain supported as a fallback; WordPress transient storage
+		// cannot guarantee atomic read-modify-write across PHP processes.
+		if ( '' !== $key && ! self::increment_counter( $key, 30 ) ) {
+			return false;
+		}
+		if ( ! self::increment_counter( 'playful_sparkle_security_headers_csp_global_rate', 300 ) ) {
+			return false;
 		}
 
-		set_transient( 'playful_sparkle_security_headers_csp_global_rate', $global_count + 1, MINUTE_IN_SECONDS );
+		self::cleanup_expired_client_counters();
+		if ( '' !== $key ) {
+			self::remember_client_counter( $key );
+		}
 
 		return true;
+	}
+
+	private static function counter_value( string $key ): int {
+		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache()
+			&& function_exists( 'wp_cache_get' )
+		) {
+			$value = wp_cache_get( $key, 'playful-sparkle-security-headers' );
+			return false === $value ? 0 : (int) $value;
+		}
+		return (int) get_transient( $key );
+	}
+
+	private static function increment_counter( string $key, int $limit ): bool {
+		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache()
+			&& function_exists( 'wp_cache_add' )
+			&& function_exists( 'wp_cache_incr' )
+		) {
+			wp_cache_add( $key, 0, 'playful-sparkle-security-headers', MINUTE_IN_SECONDS );
+			$count = (int) wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
+			if ( $count > $limit ) {
+				return false;
+			}
+			return true;
+		}
+
+		$count = (int) get_transient( $key );
+		if ( $count >= $limit ) {
+			return false;
+		}
+		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+		return true;
+	}
+
+	private static function remember_client_counter( string $key ): void {
+		$registry = get_option( 'playful_sparkle_security_headers_csp_client_counters', array() );
+		if ( ! is_array( $registry ) ) {
+			$registry = array();
+		}
+		$registry[ $key ] = time() + MINUTE_IN_SECONDS;
+		if ( count( $registry ) > 200 ) {
+			$registry = array_slice( $registry, -200, 200, true );
+		}
+		update_option( 'playful_sparkle_security_headers_csp_client_counters', $registry, false );
+	}
+
+	private static function cleanup_expired_client_counters(): void {
+		$registry = get_option( 'playful_sparkle_security_headers_csp_client_counters', array() );
+		if ( ! is_array( $registry ) ) {
+			return;
+		}
+		$now = time();
+		$changed = false;
+		foreach ( $registry as $key => $expires ) {
+			if ( (int) $expires <= $now ) {
+				delete_transient( $key );
+				unset( $registry[ $key ] );
+				$changed = true;
+			}
+		}
+		if ( $changed ) {
+			update_option( 'playful_sparkle_security_headers_csp_client_counters', $registry, false );
+		}
 	}
 
 	/**
@@ -389,8 +498,8 @@ final class Reports {
 	 * @param array $report Normalized report.
 	 * @return void
 	 */
-	private static function maybe_send_notification( array $report ): void {
-		$settings = Settings::get();
+	private static function maybe_send_notification( array $report, $settings = null ): void {
+		$settings = is_array( $settings ) ? $settings : Settings::get();
 
 		if ( empty( $settings['notifications_enabled'] ) || get_transient( 'playful_sparkle_security_headers_notification_attempt' ) ) {
 			return;

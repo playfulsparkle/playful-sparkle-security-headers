@@ -41,8 +41,8 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Resolve PHP test dependencies
-        run: composer update --no-interaction --prefer-dist
+      - name: Install locked PHP test dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Validate Composer configuration
         run: composer validate --strict
@@ -77,8 +77,8 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Resolve PHP test dependencies
-        run: composer update --no-interaction --prefer-dist
+      - name: Install locked PHP test dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Run complete local build
         run: npm run build

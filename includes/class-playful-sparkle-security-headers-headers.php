@@ -51,43 +51,44 @@ final class Headers {
 		self::$sent = true;
 
 		$settings          = Settings::get();
+		$server_snapshot   = Server_Delivery::get_response_managed_snapshot( $settings );
 		$headers           = array();
 		$is_admin_context  = is_admin() || self::is_login_request();
 		$is_frontend_html  = ! $is_admin_context && self::is_frontend_html_request();
 
-		if ( ! empty( $settings['enable_x_content_type_options'] ) && ! Server_Delivery::is_header_managed( 'X-Content-Type-Options' ) ) {
+		if ( ! empty( $settings['enable_x_content_type_options'] ) && ! Server_Delivery::is_header_managed( 'X-Content-Type-Options', $server_snapshot ) ) {
 			$headers['X-Content-Type-Options'] = 'nosniff';
 		}
 
-		if ( ! empty( $settings['enable_referrer_policy'] ) && ! Server_Delivery::is_header_managed( 'Referrer-Policy' ) ) {
+		if ( ! empty( $settings['enable_referrer_policy'] ) && ! Server_Delivery::is_header_managed( 'Referrer-Policy', $server_snapshot ) ) {
 			$headers['Referrer-Policy'] = $settings['referrer_policy'];
 		}
 
 		// Advanced browser policies are restricted to front-end HTML. WordPress
 		// core owns its own administration and login framing policies.
-		if ( $is_frontend_html && ! empty( $settings['enable_x_frame_options'] ) && ! Server_Delivery::is_header_managed( 'X-Frame-Options' ) ) {
+		if ( $is_frontend_html && ! empty( $settings['enable_x_frame_options'] ) && ! Server_Delivery::is_header_managed( 'X-Frame-Options', $server_snapshot ) ) {
 			$headers['X-Frame-Options'] = $settings['x_frame_options'];
 		}
 
-		if ( $is_frontend_html && ! empty( $settings['enable_permissions_policy'] ) && '' !== $settings['permissions_policy'] && ! Server_Delivery::is_header_managed( 'Permissions-Policy' ) ) {
+		if ( $is_frontend_html && ! empty( $settings['enable_permissions_policy'] ) && '' !== $settings['permissions_policy'] && ! Server_Delivery::is_header_managed( 'Permissions-Policy', $server_snapshot ) ) {
 			$headers['Permissions-Policy'] = $settings['permissions_policy'];
 		}
 
-		if ( $is_frontend_html && ! empty( $settings['enable_coop'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Opener-Policy' ) ) {
+		if ( $is_frontend_html && ! empty( $settings['enable_coop'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Opener-Policy', $server_snapshot ) ) {
 			$headers['Cross-Origin-Opener-Policy'] = $settings['coop'];
 		}
 
-		if ( $is_frontend_html && ! empty( $settings['enable_corp'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Resource-Policy' ) ) {
+		if ( $is_frontend_html && ! empty( $settings['enable_corp'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Resource-Policy', $server_snapshot ) ) {
 			$headers['Cross-Origin-Resource-Policy'] = $settings['corp'];
 		}
 
-		if ( $is_frontend_html && ! empty( $settings['enable_coep'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Embedder-Policy' ) ) {
+		if ( $is_frontend_html && ! empty( $settings['enable_coep'] ) && ! Server_Delivery::is_header_managed( 'Cross-Origin-Embedder-Policy', $server_snapshot ) ) {
 			$headers['Cross-Origin-Embedder-Policy'] = $settings['coep'];
 		}
 
 		// HSTS must only be sent over a request WordPress recognizes as HTTPS.
 		// Do not trust an arbitrary X-Forwarded-Proto request header here.
-		if ( ! empty( $settings['enable_hsts'] ) && is_ssl() && ! Server_Delivery::is_header_managed( 'Strict-Transport-Security' ) ) {
+		if ( ! empty( $settings['enable_hsts'] ) && is_ssl() && ! Server_Delivery::is_header_managed( 'Strict-Transport-Security', $server_snapshot ) ) {
 			$hsts = 'max-age=' . (int) $settings['hsts_max_age'];
 
 			if ( (int) $settings['hsts_max_age'] > 0 && ! empty( $settings['hsts_include_subdomains'] ) ) {

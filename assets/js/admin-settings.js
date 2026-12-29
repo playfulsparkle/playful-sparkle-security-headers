@@ -309,11 +309,41 @@
 						configuredValueCell.appendChild( configuredCode );
 
 						const detectedCell = document.createElement( 'td' );
-						const detectedCode = document.createElement( 'code' );
-						detectedCode.textContent = row.detected.length
-							? row.detected.join( ' | ' )
-							: i18n.notDetected;
-						detectedCell.appendChild( detectedCode );
+						[ 'frontend', 'static' ].forEach( ( targetName ) => {
+							const target = row.targets_status
+								? row.targets_status[ targetName ]
+								: null;
+							const label = document.createElement( 'div' );
+							const targetLabel =
+								'frontend' === targetName
+									? i18n.frontendTarget
+									: i18n.staticTarget;
+							const detectedCode =
+								document.createElement( 'code' );
+							const hasDetected =
+								target &&
+								Array.isArray( target.detected ) &&
+								target.detected.length;
+							detectedCode.textContent = hasDetected
+								? target.detected.join( ' | ' )
+								: i18n.notDetected;
+							const stateLabels = {
+								match: i18n.targetMatch,
+								missing: i18n.targetMissing,
+								mismatch: i18n.targetMismatch,
+								conflict: i18n.targetConflict,
+								inconclusive: i18n.targetInconclusive,
+							};
+							label.textContent =
+								targetLabel +
+								': ' +
+								( target
+									? stateLabels[ target.state ] ||
+										i18n.targetInconclusive
+									: i18n.targetInconclusive );
+							detectedCell.appendChild( label );
+							detectedCell.appendChild( detectedCode );
+						} );
 
 						const statusCell = document.createElement( 'td' );
 						statusCell.textContent = row.status;

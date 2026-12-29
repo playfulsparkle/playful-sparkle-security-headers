@@ -76,6 +76,12 @@ if ( ! function_exists( 'wp_normalize_path' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_json_encode' ) ) {
+	function wp_json_encode( $value ) {
+		return json_encode( $value );
+	}
+}
+
 $GLOBALS['security_headers_test_options'] = array(
 	'admin_email' => 'admin@example.test',
 );
@@ -83,3 +89,4 @@ $GLOBALS['security_headers_test_options'] = array(
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-server-delivery.php';
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php';
+require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-reports.php';

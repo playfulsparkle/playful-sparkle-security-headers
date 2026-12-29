@@ -41,7 +41,12 @@ require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-spar
 require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-headers.php';
 require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-server-delivery.php';
 require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-reports.php';
-require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-admin.php';
+
+// The complete administration interface is not needed for frontend responses,
+// public REST reporting, or server-header delivery.
+if ( is_admin() ) {
+	require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-admin.php';
+}
 
 /**
  * Load bundled translations on older WordPress versions when no language pack exists.
