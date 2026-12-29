@@ -269,8 +269,8 @@ final class SecurityHeadersTest extends TestCase {
 
 	public function test_uninstall_removes_csp_client_counter_registry(): void {
 		$source = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
-		$this->assertStringContainsString( "delete_option( 'playful_sparkle_security_headers_csp_client_counters' );", $source );
-		$this->assertStringContainsString( "delete_transient( 'playful_sparkle_security_headers_csp_counter_cleanup' );", $source );
+		$this->assertStringNotContainsString( 'csp_client_counters', $source );
+		$this->assertStringNotContainsString( 'csp_counter_cleanup', $source );
 	}
 
 	public function test_audit_http_status_handling_distinguishes_success_redirect_and_failure(): void {
@@ -335,30 +335,98 @@ final class SecurityHeadersTest extends TestCase {
 	public function test_external_object_cache_failed_increment_is_rejected(): void {
 		$GLOBALS['security_headers_test_external_cache'] = true;
 		$GLOBALS['security_headers_test_cache_incr_result'] = false;
+		$GLOBALS['security_headers_test_cache']['test-rate-key'] = 1;
+		$GLOBALS['security_headers_test_cache_expirations']['test-rate-key'] = time() + 60;
 
 		$method = new \ReflectionMethod( Reports::class, 'increment_counter' );
 		if ( PHP_VERSION_ID < 80500 ) {
 			$method->setAccessible( true );
 		}
 
-		$this->assertFalse( $method->invoke( null, 'test-rate-key', 30 ) );
-
-		unset( $GLOBALS['security_headers_test_external_cache'], $GLOBALS['security_headers_test_cache_incr_result'] );
+		$result = $method->invoke( null, 'test-rate-key', 30 );
+		unset(
+			$GLOBALS['security_headers_test_external_cache'],
+			$GLOBALS['security_headers_test_cache_incr_result'],
+			$GLOBALS['security_headers_test_cache']['test-rate-key'],
+			$GLOBALS['security_headers_test_cache_expirations']['test-rate-key']
+		);
+		$this->assertFalse( $result );
 	}
 
-	public function test_client_counter_registry_is_not_written_when_cleanup_is_throttled(): void {
-		$GLOBALS['security_headers_test_transients']['playful_sparkle_security_headers_csp_counter_cleanup'] = 1;
-		$GLOBALS['security_headers_test_option_writes'] = 0;
-
-		$method = new \ReflectionMethod( Reports::class, 'maybe_cleanup_client_counters' );
+	public function test_transient_counter_uses_fixed_sixty_second_window(): void {
+		$property = new \ReflectionProperty( Reports::class, 'rate_limit_now_override' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$property->setAccessible( true );
+		}
+		$method = new \ReflectionMethod( Reports::class, 'increment_counter' );
 		if ( PHP_VERSION_ID < 80500 ) {
 			$method->setAccessible( true );
 		}
-		$method->invoke( null, 'keyed-client-counter' );
+		unset( $GLOBALS['security_headers_test_transients']['fixed-window-key'] );
 
-		$this->assertSame( 0, $GLOBALS['security_headers_test_option_writes'] );
-		unset( $GLOBALS['security_headers_test_transients']['playful_sparkle_security_headers_csp_counter_cleanup'] );
+		$property->setValue( null, 1000 );
+		$this->assertTrue( $method->invoke( null, 'fixed-window-key', 30 ) );
+		$first = $GLOBALS['security_headers_test_transients']['fixed-window-key'];
+		$this->assertSame( 1060, $first['expires'] );
+
+		$property->setValue( null, 1010 );
+		$this->assertTrue( $method->invoke( null, 'fixed-window-key', 30 ) );
+		$second = $GLOBALS['security_headers_test_transients']['fixed-window-key'];
+		$this->assertSame( 1060, $second['expires'] );
+		$this->assertSame( 2, $second['count'] );
+
+		$property->setValue( null, 1061 );
+		$this->assertTrue( $method->invoke( null, 'fixed-window-key', 30 ) );
+		$reset = $GLOBALS['security_headers_test_transients']['fixed-window-key'];
+		$this->assertSame( 1121, $reset['expires'] );
+		$this->assertSame( 1, $reset['count'] );
+
+		$property->setValue( null, null );
 	}
+
+	public function test_client_and_global_counter_windows_are_independent(): void {
+		$property = new \ReflectionProperty( Reports::class, 'rate_limit_now_override' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$property->setAccessible( true );
+		}
+		$property->setValue( null, 2000 );
+		$GLOBALS['security_headers_test_transients']['client-window'] = array( 'count' => 1, 'expires' => 2060 );
+		$GLOBALS['security_headers_test_transients']['global-window'] = array( 'count' => 299, 'expires' => 2050 );
+
+		$method = new \ReflectionMethod( Reports::class, 'counter_value' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$this->assertSame( 1, $method->invoke( null, 'client-window' ) );
+		$this->assertSame( 299, $method->invoke( null, 'global-window' ) );
+
+		$property->setValue( null, 2061 );
+		$this->assertSame( 0, $method->invoke( null, 'client-window' ) );
+		$this->assertSame( 0, $method->invoke( null, 'global-window' ) );
+		$property->setValue( null, null );
+	}
+
+	public function test_external_object_cache_first_increment_preserves_initial_expiry(): void {
+		$GLOBALS['security_headers_test_external_cache'] = true;
+		unset( $GLOBALS['security_headers_test_cache_incr_result'] );
+		unset( $GLOBALS['security_headers_test_cache']['object-window'] );
+		unset( $GLOBALS['security_headers_test_cache_expirations']['object-window'] );
+
+		$method = new \ReflectionMethod( Reports::class, 'increment_counter' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$this->assertTrue( $method->invoke( null, 'object-window', 30 ) );
+		$expiry = $GLOBALS['security_headers_test_cache_expirations']['object-window'];
+
+		$this->assertTrue( $method->invoke( null, 'object-window', 30 ) );
+		$this->assertSame( $expiry, $GLOBALS['security_headers_test_cache_expirations']['object-window'] );
+		$this->assertSame( 2, $GLOBALS['security_headers_test_cache']['object-window'] );
+
+		unset( $GLOBALS['security_headers_test_external_cache'] );
+		unset( $GLOBALS['security_headers_test_cache']['object-window'], $GLOBALS['security_headers_test_cache_expirations']['object-window'] );
+	}
+
 
 	public function test_translation_catalogs_contain_new_audit_status_strings(): void {
 		$strings = array(

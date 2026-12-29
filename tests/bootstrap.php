@@ -126,12 +126,19 @@ if ( ! function_exists( 'wp_cache_add' ) ) {
 			return false;
 		}
 		$GLOBALS['security_headers_test_cache'][ $key ] = $value;
+		$GLOBALS['security_headers_test_cache_expirations'][ $key ] = time() + (int) $expiration;
 		return true;
 	}
 }
 
 if ( ! function_exists( 'wp_cache_get' ) ) {
 	function wp_cache_get( $key, $group = '' ) {
+		if ( isset( $GLOBALS['security_headers_test_cache_expirations'][ $key ] )
+			&& $GLOBALS['security_headers_test_cache_expirations'][ $key ] <= time()
+		) {
+			unset( $GLOBALS['security_headers_test_cache'][ $key ], $GLOBALS['security_headers_test_cache_expirations'][ $key ] );
+			return false;
+		}
 		return $GLOBALS['security_headers_test_cache'][ $key ] ?? false;
 	}
 }
@@ -181,6 +188,7 @@ $GLOBALS['security_headers_test_options'] = array(
 );
 $GLOBALS['security_headers_test_transients'] = array();
 $GLOBALS['security_headers_test_cache'] = array();
+$GLOBALS['security_headers_test_cache_expirations'] = array();
 $GLOBALS['security_headers_test_option_writes'] = 0;
 
 require_once dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-settings.php';

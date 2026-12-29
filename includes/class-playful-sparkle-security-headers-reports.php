@@ -33,6 +33,8 @@ final class Reports {
 
 	const MAX_REPORTS_PER_REQUEST = 10;
 
+	private static $rate_limit_now_override = null;
+
 	/**
 	 * Register the public reporting route and admin actions.
 	 *
@@ -393,13 +395,10 @@ final class Reports {
 			return false;
 		}
 
-		// Run bounded, throttled registry cleanup before incrementing counters
-		// so cleanup can never erase a counter created by this request.
-		self::maybe_cleanup_client_counters( $key );
-
 		// Persistent object caches provide atomic add/increment operations.
 		// Transients remain supported as a fallback; WordPress transient storage
-		// cannot guarantee atomic read-modify-write across PHP processes.
+		// cannot guarantee atomic read-modify-write across PHP processes. Transient
+		// counters store their original expiration and preserve remaining lifetime.
 		if ( '' !== $key && ! self::increment_counter( $key, 30 ) ) {
 			return false;
 		}
@@ -417,7 +416,15 @@ final class Reports {
 			$value = wp_cache_get( $key, 'playful-sparkle-security-headers' );
 			return false === $value ? 0 : (int) $value;
 		}
-		return (int) get_transient( $key );
+
+		$value = get_transient( $key );
+		if ( is_array( $value ) && isset( $value['count'] ) ) {
+			if ( isset( $value['expires'] ) && (int) $value['expires'] <= self::rate_limit_now() ) {
+				return 0;
+			}
+			return (int) $value['count'];
+		}
+		return (int) $value;
 	}
 
 	private static function increment_counter( string $key, int $limit ): bool {
@@ -425,11 +432,21 @@ final class Reports {
 			&& function_exists( 'wp_cache_add' )
 			&& function_exists( 'wp_cache_incr' )
 		) {
-			wp_cache_add( $key, 0, 'playful-sparkle-security-headers', MINUTE_IN_SECONDS );
-			$count = wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
-			if ( false === $count ) {
-				// A failed atomic increment must not silently bypass the limit.
-				return false;
+			$existing = wp_cache_get( $key, 'playful-sparkle-security-headers' );
+			if ( false === $existing ) {
+				if ( true !== wp_cache_add( $key, 1, 'playful-sparkle-security-headers', MINUTE_IN_SECONDS ) ) {
+					$count = wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
+					if ( false === $count ) {
+						return false;
+					}
+				} else {
+					return true;
+				}
+			} else {
+				$count = wp_cache_incr( $key, 1, 'playful-sparkle-security-headers' );
+				if ( false === $count ) {
+					return false;
+				}
 			}
 			$count = (int) $count;
 			if ( $count > $limit ) {
@@ -438,63 +455,38 @@ final class Reports {
 			return true;
 		}
 
-		$count = (int) get_transient( $key );
-		if ( $count >= $limit ) {
-			return false;
-		}
-		return false !== set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
-	}
+		$now = self::rate_limit_now();
+		$value = get_transient( $key );
+		$count = 0;
+		$expires = $now + MINUTE_IN_SECONDS;
 
-	/**
-	 * Perform throttled cleanup of the bounded keyed-counter registry.
-	 *
-	 * This registry is used only to find transient client keys for cleanup.
-	 * It is not read or written on every report; cleanup is attempted at most
-	 * every ten minutes. External object-cache keys expire independently.
-	 *
-	 * @param string $current_key Keyed client counter for the current request.
-	 * @return void
-	 */
-	private static function maybe_cleanup_client_counters( string $current_key ): void {
-		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() ) {
-			return;
-		}
-
-		$marker = 'playful_sparkle_security_headers_csp_counter_cleanup';
-		if ( get_transient( $marker ) ) {
-			return;
-		}
-
-		$registry = get_option( 'playful_sparkle_security_headers_csp_client_counters', array() );
-		if ( ! is_array( $registry ) ) {
-			$registry = array();
-		}
-
-		$now = time();
-		$changed = false;
-		foreach ( $registry as $key => $expires ) {
-			if ( (int) $expires <= $now ) {
-				delete_transient( $key );
-				unset( $registry[ $key ] );
-				$changed = true;
+		if ( is_array( $value ) && isset( $value['count'], $value['expires'] ) ) {
+			$count = (int) $value['count'];
+			$expires = (int) $value['expires'];
+			if ( $expires <= $now ) {
+				$count = 0;
+				$expires = $now + MINUTE_IN_SECONDS;
 			}
 		}
 
-		if ( '' !== $current_key ) {
-			$registry[ $current_key ] = $now + MINUTE_IN_SECONDS;
-			$changed = true;
+		if ( $count >= $limit ) {
+			return false;
 		}
+		$remaining = max( 1, $expires - $now );
+		return false !== set_transient(
+			$key,
+			array(
+				'count' => $count + 1,
+				'expires' => $expires,
+			),
+			$remaining
+		);
+	}
 
-		if ( count( $registry ) > 200 ) {
-			$registry = array_slice( $registry, -200, 200, true );
-			$changed = true;
-		}
-
-		if ( $changed ) {
-			update_option( 'playful_sparkle_security_headers_csp_client_counters', $registry, false );
-		}
-
-		set_transient( $marker, 1, 10 * MINUTE_IN_SECONDS );
+	private static function rate_limit_now(): int {
+		return null !== self::$rate_limit_now_override
+			? (int) self::$rate_limit_now_override
+			: time();
 	}
 
 	/**
