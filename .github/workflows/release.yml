@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: Existing version tag to build, for example v1.0.2
+        description: Existing version tag to build, for example v1.0.3
         required: true
         type: string
 

@@ -4,12 +4,13 @@ msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
+"Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T20:18:09+00:00\n"
-"Project-Id-Version: Playful Sparkle Security Headers 1.0.2\n"
+"POT-Creation-Date: 2026-12-29T20:36:00+00:00\n"
+"Project-Id-Version: Playful Sparkle Security Headers 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-security-headers\n"
 "X-Domain: playful-sparkle-security-headers\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -358,9 +359,9 @@ msgstr ""
 
 #: includes/class-playful-sparkle-security-headers-admin.php:804
 #: includes/class-playful-sparkle-security-headers-admin.php:805
-#: includes/class-playful-sparkle-security-headers-reports.php:552
-#: includes/class-playful-sparkle-security-headers-reports.php:557
-#: includes/class-playful-sparkle-security-headers-reports.php:562
+#: includes/class-playful-sparkle-security-headers-reports.php:544
+#: includes/class-playful-sparkle-security-headers-reports.php:549
+#: includes/class-playful-sparkle-security-headers-reports.php:554
 msgid "Not supplied"
 msgstr ""
 
@@ -1241,86 +1242,86 @@ msgstr ""
 msgid "Frequently asked questions"
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:96
+#: includes/class-playful-sparkle-security-headers-reports.php:98
 msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:97
+#: includes/class-playful-sparkle-security-headers-reports.php:99
 msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:116
+#: includes/class-playful-sparkle-security-headers-reports.php:118
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:128
+#: includes/class-playful-sparkle-security-headers-reports.php:130
 msgid "The report content type is not supported."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:143
+#: includes/class-playful-sparkle-security-headers-reports.php:145
 msgid "The report payload is empty or too large."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:153
+#: includes/class-playful-sparkle-security-headers-reports.php:155
 msgid "The report body must contain valid JSON."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:163
+#: includes/class-playful-sparkle-security-headers-reports.php:165
 msgid "The report format is not a supported CSP violation report."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:183
+#: includes/class-playful-sparkle-security-headers-reports.php:185
 msgid "The report does not contain recognizable violation information."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:191
+#: includes/class-playful-sparkle-security-headers-reports.php:193
 msgid "Too many reports were received. Try again later."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/class-playful-sparkle-security-headers-reports.php:540
+#: includes/class-playful-sparkle-security-headers-reports.php:532
 #, php-format
 msgid "[%s] Content Security Policy report received"
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:547
+#: includes/class-playful-sparkle-security-headers-reports.php:539
 msgid "A Content Security Policy violation report was received."
 msgstr ""
 
 #. translators: %s: Content Security Policy directive name.
-#: includes/class-playful-sparkle-security-headers-reports.php:551
+#: includes/class-playful-sparkle-security-headers-reports.php:543
 #, php-format
 msgid "Directive: %s"
 msgstr ""
 
 #. translators: %s: Origin of the resource blocked by the Content Security Policy.
-#: includes/class-playful-sparkle-security-headers-reports.php:556
+#: includes/class-playful-sparkle-security-headers-reports.php:548
 #, php-format
 msgid "Blocked origin: %s"
 msgstr ""
 
 #. translators: %s: Origin of the document that reported the Content Security Policy violation.
-#: includes/class-playful-sparkle-security-headers-reports.php:561
+#: includes/class-playful-sparkle-security-headers-reports.php:553
 #, php-format
 msgid "Document origin: %s"
 msgstr ""
 
 #. translators: %s: Content Security Policy report disposition, such as report or enforce.
-#: includes/class-playful-sparkle-security-headers-reports.php:566
+#: includes/class-playful-sparkle-security-headers-reports.php:558
 #, php-format
 msgid "Disposition: %s"
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:626
-#: includes/class-playful-sparkle-security-headers-reports.php:648
+#: includes/class-playful-sparkle-security-headers-reports.php:618
+#: includes/class-playful-sparkle-security-headers-reports.php:640
 msgid "You are not allowed to perform this action."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:659
+#: includes/class-playful-sparkle-security-headers-reports.php:651
 msgid "Playful Sparkle Security Headers: test notification"
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-reports.php:660
+#: includes/class-playful-sparkle-security-headers-reports.php:652
 msgid "Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers."
 msgstr ""
 
