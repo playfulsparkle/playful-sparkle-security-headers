@@ -124,7 +124,7 @@ final class SecurityHeadersTest extends TestCase {
 			'Content-Security-Policy'
 		);
 
-		$this->assertSame( 'conflict', $result['state'] );
+		$this->assertSame( 'additional', $result['state'] );
 	}
 
 	public function test_report_origins_accept_valid_addresses_and_reject_malformed_values(): void {
@@ -136,8 +136,12 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'https://example.com', $method->invoke( null, 'https://example.com/path?q=1#fragment' ) );
 		$this->assertSame( 'http://192.0.2.10:8080', $method->invoke( null, 'http://192.0.2.10:8080/path' ) );
 		$this->assertSame( 'https://[2001:db8::1]:8443', $method->invoke( null, 'https://[2001:db8::1]:8443/path' ) );
+		$this->assertSame( 'https://a.example', $method->invoke( null, 'https://a.example/path' ) );
+		$this->assertSame( 'https://x1.ab-c.example', $method->invoke( null, 'https://x1.ab-c.example/path' ) );
 		$this->assertSame( '', $method->invoke( null, 'https://user:pass@example.com/path' ) );
 		$this->assertSame( '', $method->invoke( null, 'https://bad_host.example/path' ) );
+		$this->assertSame( '', $method->invoke( null, 'https://-bad.example/path' ) );
+		$this->assertSame( '', $method->invoke( null, 'https://bad-.example/path' ) );
 		$this->assertSame( '', $method->invoke( null, 'https://999.1.1.1/path' ) );
 		$this->assertSame( '', $method->invoke( null, 'https://example.com:70000/path' ) );
 	}
@@ -239,12 +243,34 @@ final class SecurityHeadersTest extends TestCase {
 			"default-src 'self'",
 			"default-src 'none'",
 		), $config, 'Content-Security-Policy' );
-		$this->assertSame( 'conflict', $additional['state'] );
+		$this->assertSame( 'additional', $additional['state'] );
+	}
+
+	public function test_csp_multiplicity_preserves_report_only_and_missing_configured_policy(): void {
+		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$config = array( 'enabled' => true, 'value' => "default-src 'self'" );
+
+		$report_only = $method->invoke( null, array( 'ok' => true ), array(
+			"default-src 'self'",
+			"default-src 'none'",
+		), $config, 'Content-Security-Policy-Report-Only' );
+		$this->assertSame( 'additional', $report_only['state'] );
+		$this->assertCount( 2, $report_only['detected'] );
+
+		$missing = $method->invoke( null, array( 'ok' => true ), array(
+			"default-src 'none'",
+			"object-src 'none'",
+		), $config, 'Content-Security-Policy' );
+		$this->assertSame( 'mismatch', $missing['state'] );
 	}
 
 	public function test_uninstall_removes_csp_client_counter_registry(): void {
 		$source = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
 		$this->assertStringContainsString( "delete_option( 'playful_sparkle_security_headers_csp_client_counters' );", $source );
+		$this->assertStringContainsString( "delete_transient( 'playful_sparkle_security_headers_csp_counter_cleanup' );", $source );
 	}
 
 	public function test_audit_http_status_handling_distinguishes_success_redirect_and_failure(): void {
@@ -275,6 +301,35 @@ final class SecurityHeadersTest extends TestCase {
 		$failure = $method->invoke( null, 'https://example.test/' );
 		$this->assertFalse( $failure['ok'] );
 		unset( $GLOBALS['security_headers_test_http_response'] );
+	}
+
+	public function test_failed_transient_counter_write_rejects_request(): void {
+		$GLOBALS['security_headers_test_transient_write_failure'] = true;
+		unset( $GLOBALS['security_headers_test_transients']['test-rate-key'] );
+
+		$method = new \ReflectionMethod( Reports::class, 'increment_counter' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+
+		$this->assertFalse( $method->invoke( null, 'test-rate-key', 30 ) );
+		$this->assertArrayNotHasKey( 'test-rate-key', $GLOBALS['security_headers_test_transients'] );
+
+		unset( $GLOBALS['security_headers_test_transient_write_failure'] );
+	}
+
+	public function test_failed_transient_write_does_not_bypass_global_limit(): void {
+		$GLOBALS['security_headers_test_transient_write_failure'] = true;
+
+		$method = new \ReflectionMethod( Reports::class, 'allow_request' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$_SERVER['REMOTE_ADDR'] = '192.0.2.50';
+
+		$this->assertFalse( $method->invoke( null ) );
+
+		unset( $GLOBALS['security_headers_test_transient_write_failure'], $_SERVER['REMOTE_ADDR'] );
 	}
 
 	public function test_external_object_cache_failed_increment_is_rejected(): void {
@@ -327,6 +382,26 @@ final class SecurityHeadersTest extends TestCase {
 			$po = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers-' . $locale . '.po' );
 			foreach ( $strings as $string ) {
 				$this->assertStringContainsString( 'msgid "' . $string . '"', $po );
+			}
+		}
+	}
+
+	public function test_new_interface_translations_are_populated(): void {
+		$strings = array(
+			'Verification failed.',
+			'Enabled and matching on the frontend only',
+			'Enabled and matching on the static asset only',
+			'Configured policy present with additional policies',
+			'Enabled and matching, with additional policies detected',
+		);
+
+		foreach ( array( 'de_DE', 'hu_HU', 'sk_SK' ) as $locale ) {
+			$po = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers-' . $locale . '.po' );
+			foreach ( $strings as $string ) {
+				$pattern = '/msgid "' . preg_quote( $string, '/' ) . '"\nmsgstr "([^"]*)"/';
+				$this->assertMatchesRegularExpression( $pattern, $po );
+				preg_match( $pattern, $po, $matches );
+				$this->assertNotSame( '', $matches[1] ?? '', $locale . ' translation is empty: ' . $string );
 			}
 		}
 	}

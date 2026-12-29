@@ -93,6 +93,9 @@ if ( ! function_exists( 'get_transient' ) ) {
 
 if ( ! function_exists( 'set_transient' ) ) {
 	function set_transient( $key, $value, $expiration = 0 ) {
+		if ( ! empty( $GLOBALS['security_headers_test_transient_write_failure'] ) ) {
+			return false;
+		}
 		$GLOBALS['security_headers_test_transients'][ $key ] = $value;
 		return true;
 	}

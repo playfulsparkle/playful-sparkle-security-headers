@@ -332,6 +332,7 @@
 								missing: i18n.targetMissing,
 								mismatch: i18n.targetMismatch,
 								conflict: i18n.targetConflict,
+								additional: i18n.targetAdditional,
 								inconclusive: i18n.targetInconclusive,
 							};
 							label.textContent =

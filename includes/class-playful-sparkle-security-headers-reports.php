@@ -347,7 +347,7 @@ final class Reports {
 			}
 			foreach ( explode( '.', $host ) as $label ) {
 				if ( '' === $label || strlen( $label ) > 63
-					|| 0 === preg_match( '/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])$/', $label )
+					|| 0 === preg_match( '/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $label )
 				) {
 					return '';
 				}
@@ -442,8 +442,7 @@ final class Reports {
 		if ( $count >= $limit ) {
 			return false;
 		}
-		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
-		return true;
+		return false !== set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
 	}
 
 	/**

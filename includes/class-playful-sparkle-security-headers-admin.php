@@ -99,6 +99,7 @@ final class Admin {
 					'targetMismatch'           => __( 'Mismatched value', 'playful-sparkle-security-headers' ),
 					'targetConflict'           => __( 'Conflicting values', 'playful-sparkle-security-headers' ),
 					'targetInconclusive'       => __( 'Verification inconclusive', 'playful-sparkle-security-headers' ),
+					'targetAdditional'         => __( 'Configured policy present with additional policies', 'playful-sparkle-security-headers' ),
 					'auditComplete'            => __( 'Scan completed for the frontend and representative static asset.', 'playful-sparkle-security-headers' ),
 					'auditInconclusive'        => __( 'Scan completed with one or more inconclusive targets.', 'playful-sparkle-security-headers' ),
 					'cspAnalysisFailed'        => __( 'CSP analysis could not be completed.', 'playful-sparkle-security-headers' ),
@@ -529,8 +530,8 @@ final class Admin {
 				return array( 'state' => 'match', 'detected' => $detected, 'error' => '' );
 			}
 
-			if ( count( $normalized ) > 1 && $matching_count > 0 && $matching_count !== count( $normalized ) ) {
-				return array( 'state' => 'conflict', 'detected' => $detected, 'error' => '' );
+			if ( count( array_unique( $normalized ) ) > 1 && $matching_count > 0 ) {
+				return array( 'state' => 'additional', 'detected' => $detected, 'error' => '' );
 			}
 
 			return array(
@@ -570,7 +571,16 @@ final class Admin {
 		}
 
 		if ( ! empty( $config['enabled'] ) ) {
-			if ( 'match' === $frontend && 'match' === $static ) {
+			$frontend_complete = in_array( $frontend, array( 'match', 'additional' ), true );
+			$static_complete = in_array( $static, array( 'match', 'additional' ), true );
+
+			if ( $frontend_complete && $static_complete ) {
+				if ( 'additional' === $frontend || 'additional' === $static ) {
+					return array(
+						'status' => __( 'Enabled and matching, with additional policies detected', 'playful-sparkle-security-headers' ),
+						'status_type' => 'warning',
+					);
+				}
 				return array(
 					'status' => __( 'Enabled and detected with matching value', 'playful-sparkle-security-headers' ),
 					'status_type' => 'ok',
@@ -584,14 +594,14 @@ final class Admin {
 				);
 			}
 
-			if ( 'match' === $frontend && 'missing' === $static ) {
+			if ( in_array( $frontend, array( 'match', 'additional' ), true ) && 'missing' === $static ) {
 				return array(
 					'status' => __( 'Enabled and matching on the frontend only', 'playful-sparkle-security-headers' ),
 					'status_type' => 'warning',
 				);
 			}
 
-			if ( 'match' === $static && 'missing' === $frontend ) {
+			if ( in_array( $static, array( 'match', 'additional' ), true ) && 'missing' === $frontend ) {
 				return array(
 					'status' => __( 'Enabled and matching on the static asset only', 'playful-sparkle-security-headers' ),
 					'status_type' => 'warning',
