@@ -6,7 +6,17 @@ use PlayfulSparkle\SecurityHeaders\Reports;
 use PlayfulSparkle\SecurityHeaders\Server_Delivery;
 use PlayfulSparkle\SecurityHeaders\Settings;
 
+/**
+ * PHPUnit coverage for settings, reporting, delivery and administration behavior.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
+ */
 final class SecurityHeadersTest extends TestCase {
+	/**
+	 * Verify notification report pagination and invalid-page clamping.
+	 *
+	 * @return void
+	 */
 	public function test_recent_reports_are_paginated_and_invalid_pages_are_clamped(): void {
 		$render = new \ReflectionMethod( Admin::class, 'render_notifications' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -20,6 +30,11 @@ final class SecurityHeadersTest extends TestCase {
 			$reports[] = array( 'directive' => sprintf( 'report-%02d', $i ) );
 		}
 		$GLOBALS['security_headers_test_options'][ Reports::OPTION_NAME ] = $reports;
+		/**
+		 * Render notification report rows and return their visible text.
+		 *
+		 * @return string[] Parsed table-row text.
+		 */
 		$render_rows = static function () use ( $render ): array {
 			ob_start();
 			$render->invoke( null );
@@ -51,6 +66,12 @@ final class SecurityHeadersTest extends TestCase {
 				$this->assertCount( $case[2], $rows );
 				preg_match_all( '/\breport-\d{2}\b/', implode( "\n", $rows ), $matches );
 				$expected = array_map(
+					/**
+					 * Format one report directive label from a numeric index.
+					 *
+					 * @param int $number Report index.
+					 * @return string
+					 */
 					static function ( $number ) {
 						return sprintf( 'report-%02d', $number );
 					},
@@ -72,6 +93,11 @@ final class SecurityHeadersTest extends TestCase {
 		}
 	}
 
+	/**
+	 * Verify the CSP reporting REST route accepts only POST requests.
+	 *
+	 * @return void
+	 */
 	public function test_csp_reporting_route_only_accepts_post(): void {
 		Reports::register_route();
 		list( $namespace, $route, $handlers ) = $GLOBALS['security_headers_test_rest_route'];
@@ -84,6 +110,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '__return_true', $handlers[0]['permission_callback'] );
 	}
 
+	/**
+	 * Verify recognized web-server software families are detected.
+	 *
+	 * @return void
+	 */
 	public function test_detects_supported_server_families(): void {
 		$this->assertSame( 'apache', Server_Delivery::detect_server( 'Apache/2.4.62' ) );
 		$this->assertSame( 'litespeed', Server_Delivery::detect_server( 'LiteSpeed' ) );
@@ -92,6 +123,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'unknown', Server_Delivery::detect_server( '' ) );
 	}
 
+	/**
+	 * Verify server delivery includes only headers suitable for static server rules.
+	 *
+	 * @return void
+	 */
 	public function test_builds_only_static_safe_headers(): void {
 		$settings = Settings::defaults();
 		$settings['enable_hsts'] = true;
@@ -109,6 +145,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertArrayNotHasKey( 'Content-Security-Policy', $headers );
 	}
 
+	/**
+	 * Verify invalid persisted values fall back to conservative settings.
+	 *
+	 * @return void
+	 */
 	public function test_rejects_invalid_stored_security_values(): void {
 		$GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] = array(
 			'hsts_max_age'       => '-1',
@@ -125,6 +166,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '', $stored['permissions_policy'] );
 	}
 
+	/**
+	 * Verify duplicate CSP source tokens are removed during normalization.
+	 *
+	 * @return void
+	 */
 	public function test_removes_duplicate_csp_source_tokens(): void {
 		$policy = "default-src 'self' https://cdn.example https://cdn.example; script-src 'self' 'self'";
 
@@ -134,6 +180,11 @@ final class SecurityHeadersTest extends TestCase {
 		);
 	}
 
+	/**
+	 * Verify duplicate Permissions-Policy tokens are removed during normalization.
+	 *
+	 * @return void
+	 */
 	public function test_removes_duplicate_permissions_policy_tokens(): void {
 		$policy = 'camera=("https://camera.example" "https://camera.example"), microphone=(*)';
 
@@ -143,6 +194,11 @@ final class SecurityHeadersTest extends TestCase {
 		);
 	}
 
+	/**
+	 * Verify the managed Apache block replaces plugin rules without removing host rules.
+	 *
+	 * @return void
+	 */
 	public function test_managed_apache_block_preserves_and_replaces_host_rules(): void {
 		$block = Server_Delivery::build_htaccess_block(
 			array( 'X-Content-Type-Options' => 'nosniff' )
@@ -158,6 +214,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( $original, $stripped['contents'] );
 	}
 
+	/**
+	 * Verify CSP audit comparison ignores plugin-appended reporting directives.
+	 *
+	 * @return void
+	 */
 	public function test_csp_delivery_comparison_ignores_appended_reporting_directives(): void {
 		$method = new \ReflectionMethod( Admin::class, 'normalize_csp_comparison_value' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -172,6 +233,11 @@ final class SecurityHeadersTest extends TestCase {
 		);
 	}
 
+	/**
+	 * Verify delivery audit state is calculated independently per response target.
+	 *
+	 * @return void
+	 */
 	public function test_audit_evaluates_each_target_independently(): void {
 		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -186,6 +252,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'missing', $static['state'] );
 	}
 
+	/**
+	 * Verify normalized CSP report origins accept valid addresses and reject malformed values.
+	 *
+	 * @return void
+	 */
 	public function test_report_origins_accept_valid_addresses_and_reject_malformed_values(): void {
 		$method = new \ReflectionMethod( Reports::class, 'origin_only' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -205,6 +276,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '', $method->invoke( null, 'https://example.com:70000/path' ) );
 	}
 
+	/**
+	 * Verify settings updates invalidate delivery snapshots consistently.
+	 *
+	 * @return void
+	 */
 	public function test_settings_update_invalidates_snapshot_for_changed_and_unchanged_settings(): void {
 		$original_options = $GLOBALS['security_headers_test_options'];
 		$old = Settings::defaults();
@@ -229,6 +305,11 @@ final class SecurityHeadersTest extends TestCase {
 		}
 	}
 
+	/**
+	 * Verify conflicting audit states follow the documented precedence.
+	 *
+	 * @return void
+	 */
 	public function test_delivery_audit_status_precedence(): void {
 		$method = new \ReflectionMethod( Admin::class, 'delivery_audit_status' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -253,6 +334,11 @@ final class SecurityHeadersTest extends TestCase {
 		}
 	}
 
+	/**
+	 * Verify multiple and duplicate detected CSP policies retain distinct status.
+	 *
+	 * @return void
+	 */
 	public function test_multiple_csp_policies_and_identical_duplicates_are_distinguished(): void {
 		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -273,6 +359,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'additional', $additional['state'] );
 	}
 
+	/**
+	 * Verify CSP multiplicity preserves report-only and missing-policy distinctions.
+	 *
+	 * @return void
+	 */
 	public function test_csp_multiplicity_preserves_report_only_and_missing_configured_policy(): void {
 		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -294,6 +385,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'mismatch', $missing['state'] );
 	}
 
+	/**
+	 * Verify delivery probes distinguish successful, redirected and failed responses.
+	 *
+	 * @return void
+	 */
 	public function test_audit_http_status_handling_distinguishes_success_redirect_and_failure(): void {
 		$method = new \ReflectionMethod( Admin::class, 'bounded_same_origin_request' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -324,6 +420,11 @@ final class SecurityHeadersTest extends TestCase {
 		unset( $GLOBALS['security_headers_test_http_response'] );
 	}
 
+	/**
+	 * Verify a failed transient counter write rejects the report request.
+	 *
+	 * @return void
+	 */
 	public function test_failed_transient_counter_write_rejects_request(): void {
 		$GLOBALS['security_headers_test_transient_write_failure'] = true;
 		unset( $GLOBALS['security_headers_test_transients']['test-rate-key'] );
@@ -339,6 +440,11 @@ final class SecurityHeadersTest extends TestCase {
 		unset( $GLOBALS['security_headers_test_transient_write_failure'] );
 	}
 
+	/**
+	 * Verify a failed transient write cannot bypass the global report limit.
+	 *
+	 * @return void
+	 */
 	public function test_failed_transient_write_does_not_bypass_global_limit(): void {
 		$GLOBALS['security_headers_test_transient_write_failure'] = true;
 		$transients = $GLOBALS['security_headers_test_transients'];
@@ -361,6 +467,11 @@ final class SecurityHeadersTest extends TestCase {
 		}
 	}
 
+	/**
+	 * Verify failed external-object-cache increments reject report requests.
+	 *
+	 * @return void
+	 */
 	public function test_external_object_cache_failed_increment_is_rejected(): void {
 		$GLOBALS['security_headers_test_external_cache'] = true;
 		$GLOBALS['security_headers_test_cache_incr_result'] = false;
@@ -382,6 +493,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertFalse( $result );
 	}
 
+	/**
+	 * Verify transient report counters retain a fixed sixty-second window.
+	 *
+	 * @return void
+	 */
 	public function test_transient_counter_uses_fixed_sixty_second_window(): void {
 		$property = new \ReflectionProperty( Reports::class, 'rate_limit_now_override' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -413,6 +529,11 @@ final class SecurityHeadersTest extends TestCase {
 		$property->setValue( null, null );
 	}
 
+	/**
+	 * Verify client and global rate-limit counter windows remain independent.
+	 *
+	 * @return void
+	 */
 	public function test_client_and_global_counter_windows_are_independent(): void {
 		$property = new \ReflectionProperty( Reports::class, 'rate_limit_now_override' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -437,6 +558,11 @@ final class SecurityHeadersTest extends TestCase {
 		$property->setValue( null, null );
 	}
 
+	/**
+	 * Verify the first external-cache increment preserves the window expiry.
+	 *
+	 * @return void
+	 */
 	public function test_external_object_cache_first_increment_preserves_initial_expiry(): void {
 		$GLOBALS['security_headers_test_external_cache'] = true;
 		unset( $GLOBALS['security_headers_test_cache_incr_result'] );
@@ -459,6 +585,11 @@ final class SecurityHeadersTest extends TestCase {
 	}
 
 
+	/**
+	 * Verify managed .htaccess block integrity detects external modifications.
+	 *
+	 * @return void
+	 */
 	public function test_managed_block_integrity_detects_external_modification(): void {
 		$directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-integrity-' . bin2hex( random_bytes( 6 ) );
 		mkdir( $directory );
@@ -504,6 +635,11 @@ final class SecurityHeadersTest extends TestCase {
 		unset( $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ] );
 	}
 
+	/**
+	 * Verify legacy option migration preserves existing current settings.
+	 *
+	 * @return void
+	 */
 	public function test_migrates_legacy_settings_without_overwriting_current_settings(): void {
 		unset( $GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] );
 		$GLOBALS['security_headers_test_options']['pssh_settings'] = array(

@@ -29,13 +29,13 @@
 
 namespace PlayfulSparkle\SecurityHeaders;
 
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
-define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.5' );
-define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE', __FILE__ );
-define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR', plugin_dir_path( __FILE__ ) );
+define('PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.5');
+define('PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE', __FILE__);
+define('PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR', plugin_dir_path(__FILE__));
 
 require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-settings.php';
 require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-headers.php';
@@ -44,7 +44,7 @@ require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-spar
 
 // The complete administration interface is not needed for frontend responses,
 // public REST reporting, or server-header delivery.
-if ( is_admin() ) {
+if (is_admin()) {
 	require_once PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'includes/class-playful-sparkle-security-headers-admin.php';
 }
 
@@ -58,44 +58,47 @@ if ( is_admin() ) {
  *
  * @return void
  */
-function maybe_load_bundled_translations(): void {
-	if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || is_textdomain_loaded( 'playful-sparkle-security-headers' ) ) {
+function maybe_load_bundled_translations(): void
+{
+	if (version_compare(get_bloginfo('version'), '6.8', '>=') || is_textdomain_loaded('playful-sparkle-security-headers')) {
 		return;
 	}
 
 	$locale = determine_locale();
-	$wp_language_file = trailingslashit( WP_LANG_DIR ) . 'plugins/playful-sparkle-security-headers-' . $locale . '.mo';
+	
+	$wp_language_file = trailingslashit(WP_LANG_DIR) . 'plugins/playful-sparkle-security-headers-' . $locale . '.mo';
 
-	if ( is_readable( $wp_language_file ) ) {
+	if (is_readable($wp_language_file)) {
 		return;
 	}
 
 	$bundled_language_file = PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . 'languages/playful-sparkle-security-headers-' . $locale . '.mo';
 
-	if ( is_readable( $bundled_language_file ) ) {
-		load_textdomain( 'playful-sparkle-security-headers', $bundled_language_file );
+	if (is_readable($bundled_language_file)) {
+		load_textdomain('playful-sparkle-security-headers', $bundled_language_file);
 	}
 }
 
-add_action( 'init', __NAMESPACE__ . '\\maybe_load_bundled_translations', 0 );
+add_action('init', __NAMESPACE__ . '\\maybe_load_bundled_translations', 0);
 
 /**
  * Initialize the plugin services.
  *
  * @return void
  */
-function init(): void {
+function init(): void
+{
 	Settings::migrate_legacy_options();
 	Headers::init();
 	Server_Delivery::init();
 	Reports::init();
 
-	if ( is_admin() ) {
+	if (is_admin()) {
 		Admin::init();
 	}
 }
 
-add_action( 'plugins_loaded', __NAMESPACE__ . '\\init' );
+add_action('plugins_loaded', __NAMESPACE__ . '\\init');
 
-register_activation_hook( __FILE__, array( Settings::class, 'activate' ) );
-register_deactivation_hook( __FILE__, array( Server_Delivery::class, 'deactivate' ) );
+register_activation_hook(__FILE__, array(Settings::class, 'activate'));
+register_deactivation_hook(__FILE__, array(Server_Delivery::class, 'deactivate'));

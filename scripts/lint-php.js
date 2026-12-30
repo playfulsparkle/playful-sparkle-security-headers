@@ -14,6 +14,14 @@ const ignoredDirectories = new Set( [
 ] );
 const phpFiles = [];
 
+/**
+ * Collect maintainable PHP source files below the repository root.
+ *
+ * Dependency and build directories are excluded by the ignored-directory set.
+ *
+ * @param {string} directory Absolute directory to scan.
+ * @return {void}
+ */
 function collectPhpFiles( directory ) {
 	for ( const entry of fs.readdirSync( directory, {
 		withFileTypes: true,

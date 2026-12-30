@@ -6,6 +6,11 @@ const path = require( 'node:path' );
 const vm = require( 'node:vm' );
 
 class FakeElement {
+	/**
+	 * Create a minimal browser-element substitute for the admin script test.
+	 *
+	 * @param {Object<string,string>} dataset Element data attributes.
+	 */
 	constructor( dataset = {} ) {
 		this.dataset = dataset;
 		this.listeners = {};
@@ -17,24 +22,55 @@ class FakeElement {
 		this.attributes = {};
 	}
 
+	/**
+	 * Register an event callback in the fake event system.
+	 *
+	 * @param {string}   eventName Event name.
+	 * @param {Function} callback  Listener callback.
+	 * @return {void}
+	 */
 	addEventListener( eventName, callback ) {
 		this.listeners[ eventName ] = callback;
 	}
 
+	/**
+	 * Invoke a registered listener with a target-shaped event.
+	 *
+	 * @param {string} eventName Event name.
+	 * @return {void}
+	 */
 	trigger( eventName ) {
 		if ( this.listeners[ eventName ] ) {
 			this.listeners[ eventName ]( { target: this } );
 		}
 	}
 
+	/**
+	 * Record that the element was focused.
+	 *
+	 * @return {void}
+	 */
 	focus() {
 		this.focused = true;
 	}
 
+	/**
+	 * Store an attribute value in the fake DOM.
+	 *
+	 * @param {string} name  Attribute name.
+	 * @param {string} value Attribute value.
+	 * @return {void}
+	 */
 	setAttribute( name, value ) {
 		this.attributes[ name ] = value;
 	}
 
+	/**
+	 * Read an attribute value from the fake DOM.
+	 *
+	 * @param {string} name Attribute name.
+	 * @return {string|null} Attribute value or null.
+	 */
 	getAttribute( name ) {
 		return this.attributes[ name ] || null;
 	}
@@ -60,14 +96,33 @@ const toggles = features.map(
 
 const document = {
 	readyCallback: null,
+	/**
+	 * Capture DOMContentLoaded or ignore other event registrations.
+	 *
+	 * @param {string}   eventName Event name.
+	 * @param {Function} callback  DOM-ready callback.
+	 * @return {void}
+	 */
 	addEventListener( eventName, callback ) {
 		if ( 'DOMContentLoaded' === eventName ) {
 			this.readyCallback = callback;
 		}
 	},
+	/**
+	 * Return a fake element by its test identifier.
+	 *
+	 * @param {string} id Element identifier.
+	 * @return {FakeElement|null} Matching fake element.
+	 */
 	getElementById( id ) {
 		return elements[ id ] || null;
 	},
+	/**
+	 * Return fake feature toggles for the permissions-policy selector.
+	 *
+	 * @param {string} selector CSS selector.
+	 * @return {FakeElement[]} Matching elements.
+	 */
 	querySelectorAll( selector ) {
 		return '[data-playful-sparkle-security-headers-permission-feature]' ===
 			selector
@@ -96,6 +151,12 @@ elements[ 'playful-sparkle-security-headers-csp-enforce-confirm' ].checked =
 
 document.readyCallback();
 
+/**
+ * Find a Permissions-Policy fake toggle by feature name.
+ *
+ * @param {string} feature Feature identifier.
+ * @return {FakeElement|undefined} Matching fake toggle.
+ */
 const toggle = ( feature ) =>
 	toggles.find(
 		( item ) =>

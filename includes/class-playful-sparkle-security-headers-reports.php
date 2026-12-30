@@ -373,6 +373,16 @@ final class Reports {
 		return true;
 	}
 
+	/**
+	 * Read the current count for a report rate-limit counter.
+	 *
+	 * Uses the external object cache when available and falls back to a
+	 * transient. Expired transient-shaped values are treated as having a zero
+	 * count.
+	 *
+	 * @param string $key Rate-limit counter key.
+	 * @return int Current counter value.
+	 */
 	private static function counter_value( string $key ): int {
 		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache()
 			&& function_exists( 'wp_cache_get' )
@@ -391,6 +401,17 @@ final class Reports {
 		return (int) $value;
 	}
 
+	/**
+	 * Atomically or best-effort increment a report rate-limit counter.
+	 *
+	 * External object caches use cache add/increment operations. Transient
+	 * storage retains an explicit count and fixed sixty-second expiry because
+	 * WordPress transient writes are not guaranteed to be atomic.
+	 *
+	 * @param string $key   Rate-limit counter key.
+	 * @param int    $limit Maximum accepted count for the counter window.
+	 * @return bool Whether the request may consume this counter.
+	 */
 	private static function increment_counter( string $key, int $limit ): bool {
 		if ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache()
 			&& function_exists( 'wp_cache_add' )
@@ -447,6 +468,11 @@ final class Reports {
 		);
 	}
 
+	/**
+	 * Return the current time, allowing tests to control the rate-limit clock.
+	 *
+	 * @return int Unix timestamp used for rate-limit windows.
+	 */
 	private static function rate_limit_now(): int {
 		return null !== self::$rate_limit_now_override
 			? (int) self::$rate_limit_now_override

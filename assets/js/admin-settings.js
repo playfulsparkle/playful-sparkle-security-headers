@@ -5,6 +5,8 @@
 	 * Keep simple Permissions-Policy feature buttons synchronized with the
 	 * editable policy field. Custom allowlists are never overwritten by a toggle.
 	 * All explanatory text is rendered and translated in PHP, not JavaScript.
+	 *
+	 * @return {void} Initializes controls when the required form fields exist.
 	 */
 	function initPermissionsPolicyControls() {
 		const policyField = document.getElementById(
@@ -18,6 +20,12 @@
 			return;
 		}
 
+		/**
+		 * Parse the editable policy into normalized directive records.
+		 *
+		 * @return {Array<{raw:string, feature:string|null, allowlist:string|null}>}
+		 * Policy directives in their original comma-separated field order.
+		 */
 		function parseDirectives() {
 			return policyField.value
 				.split( ',' )
@@ -36,6 +44,11 @@
 				.filter( ( directive ) => directive.raw !== '' );
 		}
 
+		/**
+		 * Synchronize toggle states, labels and custom-allowlist locking.
+		 *
+		 * @return {void}
+		 */
 		function updateToggleStates() {
 			const directives = parseDirectives();
 
@@ -121,6 +134,8 @@
 	/**
 	 * Apply a CSP starter policy. Presets always switch to Report-Only so the
 	 * administrator can review violations before considering enforcement.
+	 *
+	 * @return {void} Initializes preset controls when all required fields exist.
 	 */
 	function initCspPresets() {
 		const presetSelect = document.getElementById(
@@ -178,6 +193,14 @@
 		} );
 	}
 
+	/**
+	 * Set the disabled and active-loading states of a diagnostic control.
+	 *
+	 * @param {HTMLButtonElement|null} button         Button that submits the diagnostic request.
+	 * @param {HTMLElement|null}       loadingElement Optional loading indicator.
+	 * @param {boolean}                loading        Whether the request is in progress.
+	 * @return {void}
+	 */
 	function setLoading( button, loadingElement, loading ) {
 		if ( button ) {
 			button.disabled = loading;
@@ -188,12 +211,26 @@
 		}
 	}
 
+	/**
+	 * Retrieve translated strings exposed by the WordPress admin page.
+	 *
+	 * @return {Object<string,string>} Localized diagnostic labels or an empty object.
+	 */
 	function getI18n() {
 		return window.playfulSparkleSecurityHeadersAdmin
 			? window.playfulSparkleSecurityHeadersAdmin.i18n
 			: {};
 	}
 
+	/**
+	 * Append a header-based HTML table to a diagnostic results container.
+	 *
+	 * @param {HTMLElement}          container Results container.
+	 * @param {string}               title     Table heading.
+	 * @param {string[]}             headers   Column headings.
+	 * @param {Array<Array<string>>} rows      Table cell values.
+	 * @return {void}
+	 */
 	function appendTable( container, title, headers, rows ) {
 		const heading = document.createElement( 'h3' );
 		heading.textContent = title;
@@ -229,6 +266,11 @@
 		container.appendChild( table );
 	}
 
+	/**
+	 * Initialize the same-origin delivery audit request and result rendering.
+	 *
+	 * @return {void}
+	 */
 	function initDeliveryAudit() {
 		const button = document.getElementById(
 			'playful-sparkle-security-headers-run-audit'
@@ -246,6 +288,12 @@
 		);
 		const i18n = getI18n();
 
+		/**
+		 * Submit the AJAX audit and render its frontend and static-asset results.
+		 *
+		 * @param {MouseEvent} event Click event from the audit button.
+		 * @return {void}
+		 */
 		button.addEventListener( 'click', function () {
 			setLoading( button, loading, true );
 			message.textContent = '';
@@ -374,6 +422,11 @@
 		} );
 	}
 
+	/**
+	 * Initialize the CSP response-header analysis request and table rendering.
+	 *
+	 * @return {void}
+	 */
 	function initCspAnalysis() {
 		const button = document.getElementById(
 			'playful-sparkle-security-headers-run-csp-analysis'
@@ -396,6 +449,12 @@
 		);
 		const i18n = getI18n();
 
+		/**
+		 * Submit the AJAX CSP analysis and replace the results container.
+		 *
+		 * @param {MouseEvent} event Click event from the analysis button.
+		 * @return {void}
+		 */
 		button.addEventListener( 'click', function () {
 			setLoading( button, loading, true );
 			container.textContent = '';

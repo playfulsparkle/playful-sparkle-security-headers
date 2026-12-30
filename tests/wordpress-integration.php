@@ -12,6 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $failures = array();
+/**
+ * Add a failed assertion message to the integration-test accumulator.
+ *
+ * @param bool   $condition Whether the assertion passed.
+ * @param string $message Failure description.
+ * @return void
+ */
 $assert   = static function ( $condition, $message ) use ( &$failures ) {
 	if ( ! $condition ) {
 		$failures[] = $message;

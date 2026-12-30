@@ -393,6 +393,12 @@ final class Admin {
 					'frontend' => $targets['frontend'],
 					'static'   => $targets['static'],
 				),
+				/**
+				 * Count targets whose HTTP response was obtained successfully.
+				 *
+				 * @param array<string,mixed> $response Target response.
+				 * @return bool
+				 */
 				'completed' => count( array_filter( $responses, static function ( $response ) {
 					return ! empty( $response['ok'] );
 				} ) ),
@@ -524,6 +530,12 @@ final class Admin {
 
 			$matching_count = count( array_filter(
 				$normalized,
+				/**
+				 * Match a normalized detected policy against the configured policy.
+				 *
+				 * @param string $policy Detected policy.
+				 * @return bool
+				 */
 				static function ( string $policy ) use ( $expected ): bool {
 					return $policy === $expected;
 				}
@@ -830,6 +842,13 @@ final class Admin {
 		$violations = array_values( $violations );
 		usort(
 			$violations,
+			/**
+			 * Sort violation summaries from highest to lowest occurrence count.
+			 *
+			 * @param array<string,mixed> $left Left violation.
+			 * @param array<string,mixed> $right Right violation.
+			 * @return int
+			 */
 			static function ( array $left, array $right ): int {
 				return $right['occurrences'] <=> $left['occurrences'];
 			}

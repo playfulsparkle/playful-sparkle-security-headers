@@ -30,10 +30,21 @@ const requiredFiles = [
 	'LICENSE',
 ];
 
+/**
+ * Stop packaging with a concise user-facing error.
+ *
+ * @param {string} message Validation or packaging failure.
+ * @return {never} Throws an Error to the surrounding try/catch block.
+ */
 function fail( message ) {
 	throw new Error( message );
 }
 
+/**
+ * Verify plugin metadata and version values agree across packaging inputs.
+ *
+ * @return {void}
+ */
 function validateMetadata() {
 	const pluginHeader = fs.readFileSync(
 		path.join( root, `${ pluginSlug }.php` ),
@@ -82,6 +93,11 @@ function validateMetadata() {
 	}
 }
 
+/**
+ * Stage and copy the plugin's installation files into the dist directory.
+ *
+ * @return {void}
+ */
 function copyPluginFiles() {
 	fs.rmSync( distDirectory, { recursive: true, force: true } );
 	fs.mkdirSync( pluginDirectory, { recursive: true } );
@@ -137,6 +153,13 @@ function copyPluginFiles() {
 	}
 }
 
+/**
+ * Recursively copy a source directory while excluding cache and staging paths.
+ *
+ * @param {string} source      Absolute source directory.
+ * @param {string} destination Absolute destination directory.
+ * @return {void}
+ */
 function copyDirectory( source, destination ) {
 	fs.mkdirSync( destination, { recursive: true } );
 
@@ -159,6 +182,11 @@ function copyDirectory( source, destination ) {
 	}
 }
 
+/**
+ * Create the installation ZIP and corresponding SHA-256 checksum.
+ *
+ * @return {{archiveSize:number, digest:string}} Archive size and checksum.
+ */
 function createZip() {
 	const zip = new AdmZip();
 	zip.addLocalFolder( pluginDirectory, pluginSlug );
