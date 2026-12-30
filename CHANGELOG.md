@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- Fixed PHPUnit test compatibility with array and object inputs in the WordPress sanitization stub.
+- Locked development dependencies against the minimum supported PHP version.
+
 ## 1.0.4
 
 - Added pagination and WordPress-style controls to the recent CSP reports list.

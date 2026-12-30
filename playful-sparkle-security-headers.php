@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Playful Sparkle Security Headers
  * Description: Manage modern HTTP security headers, HSTS and Content Security Policy with cautious defaults.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Playful Sparkle
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.4' );
+define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.5' );
 define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE', __FILE__ );
 define( 'PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR', plugin_dir_path( __FILE__ ) );
 

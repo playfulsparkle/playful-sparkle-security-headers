@@ -3,8 +3,10 @@
 Configure, deliver, and inspect WordPress security headers, HSTS, and Content Security Policy from a native administration screen.
 
 **Requirements:** WordPress 6.6 or later · PHP 7.4 or later  
-**Version:** 1.0.4<br>
+**Version:** 1.0.5<br>
 **License:** GPL-2.0-or-later
+
+Composer resolves development dependencies against PHP 7.4.0 so the committed lock file remains compatible with the minimum supported PHP version.
 
 ## Features
 

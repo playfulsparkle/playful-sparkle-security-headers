@@ -4,7 +4,7 @@ Tags: security, http headers, content security policy, hsts, hardening
 Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,10 @@ CSP reports are normalized before storage. The plugin retains up to 100 report s
 Stored summaries include origins and policy directives, not full URLs, query strings, raw request bodies, or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Optional email alerts use the site's configured WordPress mail system.
 
 == Changelog ==
+
+= 1.0.5 =
+* Fixed PHPUnit test compatibility with array and object inputs in the WordPress sanitization stub.
+* Locked development dependencies against the minimum supported PHP version.
 
 = 1.0.4 =
 * Added pagination and WordPress-style controls to the recent CSP reports list.

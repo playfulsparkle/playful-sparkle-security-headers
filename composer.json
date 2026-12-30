@@ -7,6 +7,9 @@
 		"phpunit/phpunit": "^9.6 || ^10.5"
 	},
 	"config": {
+		"platform": {
+			"php": "7.4.0"
+		},
 		"sort-packages": true
 	},
 	"scripts": {

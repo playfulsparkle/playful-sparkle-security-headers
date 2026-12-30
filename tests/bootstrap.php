@@ -46,6 +46,9 @@ if ( ! function_exists( 'register_rest_route' ) ) {
 
 if ( ! function_exists( 'sanitize_text_field' ) ) {
 	function sanitize_text_field( $value ) {
+		if ( is_object( $value ) || is_array( $value ) ) {
+			return '';
+		}
 		return trim( strip_tags( (string) $value ) );
 	}
 }
