@@ -31,6 +31,19 @@ if ( ! function_exists( 'add_action' ) ) {
 	}
 }
 
+if ( ! class_exists( 'WP_REST_Server' ) ) {
+	class WP_REST_Server {
+		const CREATABLE = 'POST';
+	}
+}
+
+if ( ! function_exists( 'register_rest_route' ) ) {
+	function register_rest_route( $namespace, $route, $args ) {
+		$GLOBALS['security_headers_test_rest_route'] = array( $namespace, $route, $args );
+		return true;
+	}
+}
+
 if ( ! function_exists( 'sanitize_text_field' ) ) {
 	function sanitize_text_field( $value ) {
 		return trim( strip_tags( (string) $value ) );

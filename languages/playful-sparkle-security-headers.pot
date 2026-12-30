@@ -1096,12 +1096,8 @@ msgstr ""
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr ""
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1494
-msgid "Check endpoint status"
-msgstr ""
-
 #: includes/class-playful-sparkle-security-headers-admin.php:1495
-msgid "Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
+msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
 msgstr ""
 
 #: includes/class-playful-sparkle-security-headers-admin.php:1496
@@ -1240,14 +1236,6 @@ msgstr ""
 
 #: includes/class-playful-sparkle-security-headers-admin.php:1603
 msgid "Frequently asked questions"
-msgstr ""
-
-#: includes/class-playful-sparkle-security-headers-reports.php:98
-msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
-msgstr ""
-
-#: includes/class-playful-sparkle-security-headers-reports.php:99
-msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
 msgstr ""
 
 #: includes/class-playful-sparkle-security-headers-reports.php:118

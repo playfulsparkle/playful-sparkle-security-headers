@@ -54,52 +54,16 @@ final class Reports {
 	 * @return void
 	 */
 	public static function register_route(): void {
-		// Register the read-only status endpoint unconditionally so administrators
-		// can open the URL in a browser to verify REST routing. Reports are accepted
-		// only while CSP reporting is enabled, as checked by receive_report().
 		register_rest_route(
 			'playful-sparkle-security-headers/v1',
 			'/csp-report',
 			array(
-				array(
-					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => array( __CLASS__, 'endpoint_status' ),
-					'permission_callback' => '__return_true',
-				),
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( __CLASS__, 'receive_report' ),
 					'permission_callback' => '__return_true',
 				),
 			)
-		);
-	}
-
-	/**
-	 * Return a non-sensitive status response for browser-based endpoint checks.
-	 *
-	 * Browsers submit CSP reports using POST. GET is intentionally read-only and
-	 * returns status information rather than attempting to accept a report.
-	 *
-	 * @return WP_REST_Response
-	 */
-	public static function endpoint_status(): WP_REST_Response {
-		$settings = Settings::get();
-		$enabled  = in_array( $settings['csp_mode'], array( 'report-only', 'enforce' ), true ) && '' !== $settings['csp_policy'];
-
-		return new WP_REST_Response(
-			array(
-				'name'                  => 'Playful Sparkle Security Headers CSP reporting endpoint',
-				'status'                => $enabled ? 'ready' : 'disabled',
-				'enabled'               => $enabled,
-				'report_method'         => 'POST',
-				'accepted_content_types' => array( 'application/reports+json', 'application/csp-report', 'application/json' ),
-				'message'               => $enabled
-					? __( 'The CSP reporting endpoint is ready to receive browser reports using POST.', 'playful-sparkle-security-headers' )
-					: __( 'The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports.', 'playful-sparkle-security-headers' ),
-			),
-			200,
-			array( 'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0' )
 		);
 	}
 

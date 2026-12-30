@@ -1096,13 +1096,9 @@ msgstr "Helyi jelentésküldési végpont"
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr "A CSP engedélyezésekor a bővítmény egy azonos webhelyhez tartozó Reporting API-végpontot tesz közzé. A jelentéseket normalizálja és helyben tárolja. A nyers adatokat és a látogatók IP-címeit nem őrzi meg."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1494
-msgid "Check endpoint status"
-msgstr "Végpont állapotának ellenőrzése"
-
 #: includes/class-playful-sparkle-security-headers-admin.php:1495
-msgid "Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
-msgstr "Az URL megnyitása GET-kérést használ, és csak olvasható állapotválaszt ad vissza. A böngészők a tényleges CSP-jelentéseket POST-kéréssel küldik el. A rendszer csak akkor fogad jelentéseket, ha a CSP Report-Only vagy Kényszerítés módban engedélyezve van. A végpont szándékosan nyilvános, mivel a böngészők WordPress-bejelentkezés nélkül küldik a jelentéseket. A rendszer korlátozza a kérések méretét és gyakoriságát, és behatárolja a jelentések tárolását."
+msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
+msgstr "A böngészők a tényleges CSP-jelentéseket POST-kéréssel küldik el. A rendszer csak akkor fogad jelentéseket, ha a CSP Report-Only vagy Kényszerítés módban engedélyezve van. A végpont szándékosan nyilvános, mivel a böngészők WordPress-bejelentkezés nélkül küldik a jelentéseket. A rendszer korlátozza a kérések méretét és gyakoriságát, és behatárolja a jelentések tárolását."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:1496
 msgid "Save CSP settings"
@@ -1241,14 +1237,6 @@ msgstr "Nem. A Playful Sparkle Security Headers minden funkciója ingyenes. A b�
 #: includes/class-playful-sparkle-security-headers-admin.php:1603
 msgid "Frequently asked questions"
 msgstr "Gyakran ismételt kérdések"
-
-#: includes/class-playful-sparkle-security-headers-reports.php:98
-msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
-msgstr "A CSP-jelentési végpont készen áll a böngészőjelentések POST-kéréssel történő fogadására."
-
-#: includes/class-playful-sparkle-security-headers-reports.php:99
-msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
-msgstr "A végpont elérhető, de a CSP-jelentésküldés jelenleg ki van kapcsolva. A jelentések fogadásához engedélyezd a CSP-t Report-Only vagy Kényszerítés módban."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:118
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."

@@ -1491,8 +1491,7 @@ final class Admin {
 			<h3><?php esc_html_e( 'Local reporting endpoint', 'playful-sparkle-security-headers' ); ?></h3>
 			<p><?php esc_html_e( 'When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained.', 'playful-sparkle-security-headers' ); ?></p>
 			<p><code><?php echo esc_html( $endpoint ); ?></code></p>
-			<p><a class="button button-secondary" href="<?php echo esc_url( $endpoint ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Check endpoint status', 'playful-sparkle-security-headers' ); ?></a></p>
-			<p><?php esc_html_e( 'Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied.', 'playful-sparkle-security-headers' ); ?></p>
+			<p><?php esc_html_e( 'Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied.', 'playful-sparkle-security-headers' ); ?></p>
 			<?php submit_button( __( 'Save CSP settings', 'playful-sparkle-security-headers' ) ); ?>
 		</form>
 		<?php

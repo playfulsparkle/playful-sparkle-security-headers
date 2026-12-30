@@ -1096,13 +1096,9 @@ msgstr "Lokálny koncový bod na odosielanie hlásení"
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr "Keď je CSP zapnuté, doplnok sprístupní koncový bod Reporting API v rámci rovnakej lokality. Hlásenia sa normalizujú a ukladajú lokálne. Nespracované údaje ani IP adresy návštevníkov sa neuchovávajú."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1494
-msgid "Check endpoint status"
-msgstr "Skontrolovať stav koncového bodu"
-
 #: includes/class-playful-sparkle-security-headers-admin.php:1495
-msgid "Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
-msgstr "Otvorením tejto URL sa použije metóda GET a vráti sa odpoveď so stavom iba na čítanie. Prehliadače odosielajú skutočné hlásenia CSP pomocou metódy POST. Hlásenia sa prijímajú iba vtedy, keď je CSP zapnuté v režime Report-Only alebo Vynucovať. Koncový bod je zámerne verejný, pretože prehliadače odosielajú hlásenia bez prihlásenia do WordPress. Uplatňujú sa limity veľkosti a frekvencie požiadaviek a obmedzené uchovávanie hlásení."
+msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
+msgstr "Prehliadače odosielajú skutočné hlásenia CSP pomocou metódy POST. Hlásenia sa prijímajú iba vtedy, keď je CSP zapnuté v režime Report-Only alebo Vynucovať. Koncový bod je zámerne verejný, pretože prehliadače odosielajú hlásenia bez prihlásenia do WordPress. Uplatňujú sa limity veľkosti a frekvencie požiadaviek a obmedzené uchovávanie hlásení."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:1496
 msgid "Save CSP settings"
@@ -1241,14 +1237,6 @@ msgstr "Nie. Všetky funkcie obsiahnuté v Playful Sparkle Security Headers sú 
 #: includes/class-playful-sparkle-security-headers-admin.php:1603
 msgid "Frequently asked questions"
 msgstr "Často kladené otázky"
-
-#: includes/class-playful-sparkle-security-headers-reports.php:98
-msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
-msgstr "Koncový bod na hlásenia CSP je pripravený prijímať hlásenia prehliadača pomocou metódy POST."
-
-#: includes/class-playful-sparkle-security-headers-reports.php:99
-msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
-msgstr "Koncový bod je dostupný, ale zaznamenávanie hlásení CSP je momentálne vypnuté. Ak chcete prijímať hlásenia, zapnite CSP v režime Report-Only alebo Vynucovať."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:118
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."

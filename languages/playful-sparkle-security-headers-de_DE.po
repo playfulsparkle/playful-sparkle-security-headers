@@ -1096,13 +1096,9 @@ msgstr "Lokaler Melde-Endpunkt"
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr "Wenn CSP aktiviert ist, stellt dieses Plugin einen same-site-Endpunkt der Reporting API bereit. Berichte werden normalisiert und lokal gespeichert; rohe Nutzdaten und IP-Adressen von Besuchern werden nicht aufbewahrt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1494
-msgid "Check endpoint status"
-msgstr "Endpunktstatus prüfen"
-
 #: includes/class-playful-sparkle-security-headers-admin.php:1495
-msgid "Opening this URL uses GET and returns a read-only status response. Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
-msgstr "Das Öffnen dieser URL verwendet GET und gibt eine schreibgeschützte Statusantwort zurück. Browser übermitteln tatsächliche CSP-Berichte per POST. Berichte werden nur angenommen, wenn CSP im Report-Only- oder Erzwingen-Modus aktiviert ist. Der Endpunkt ist absichtlich öffentlich, da Browser Berichte ohne WordPress-Anmeldung senden; es gelten Beschränkungen für Anfragegröße und -häufigkeit sowie eine begrenzte Aufbewahrung der Berichte."
+msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
+msgstr "Browser übermitteln tatsächliche CSP-Berichte per POST. Berichte werden nur angenommen, wenn CSP im Report-Only- oder Erzwingen-Modus aktiviert ist. Der Endpunkt ist absichtlich öffentlich, da Browser Berichte ohne WordPress-Anmeldung senden; es gelten Beschränkungen für Anfragegröße und -häufigkeit sowie eine begrenzte Aufbewahrung der Berichte."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:1496
 msgid "Save CSP settings"
@@ -1241,14 +1237,6 @@ msgstr "Nein. Alle in Playful Sparkle Security Headers enthaltenen Funktionen si
 #: includes/class-playful-sparkle-security-headers-admin.php:1603
 msgid "Frequently asked questions"
 msgstr "Häufig gestellte Fragen"
-
-#: includes/class-playful-sparkle-security-headers-reports.php:98
-msgid "The CSP reporting endpoint is ready to receive browser reports using POST."
-msgstr "Der CSP-Melde-Endpunkt ist bereit, Browserberichte per POST zu empfangen."
-
-#: includes/class-playful-sparkle-security-headers-reports.php:99
-msgid "The endpoint is available, but CSP reporting is currently disabled. Enable CSP in Report-Only or Enforce mode to accept reports."
-msgstr "Der Endpunkt ist verfügbar, aber die CSP-Berichterstellung ist derzeit deaktiviert. Aktivieren Sie CSP im Report-Only- oder Erzwingen-Modus, um Berichte anzunehmen."
 
 #: includes/class-playful-sparkle-security-headers-reports.php:118
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."

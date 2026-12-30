@@ -7,6 +7,18 @@ use PlayfulSparkle\SecurityHeaders\Server_Delivery;
 use PlayfulSparkle\SecurityHeaders\Settings;
 
 final class SecurityHeadersTest extends TestCase {
+	public function test_csp_reporting_route_only_accepts_post(): void {
+		Reports::register_route();
+		list( $namespace, $route, $handlers ) = $GLOBALS['security_headers_test_rest_route'];
+
+		$this->assertSame( 'playful-sparkle-security-headers/v1', $namespace );
+		$this->assertSame( '/csp-report', $route );
+		$this->assertCount( 1, $handlers );
+		$this->assertSame( 'POST', $handlers[0]['methods'] );
+		$this->assertSame( array( Reports::class, 'receive_report' ), $handlers[0]['callback'] );
+		$this->assertSame( '__return_true', $handlers[0]['permission_callback'] );
+	}
+
 	public function test_detects_supported_server_families(): void {
 		$this->assertSame( 'apache', Server_Delivery::detect_server( 'Apache/2.4.62' ) );
 		$this->assertSame( 'litespeed', Server_Delivery::detect_server( 'LiteSpeed' ) );
