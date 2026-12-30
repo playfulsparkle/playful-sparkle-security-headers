@@ -4,7 +4,7 @@ Tags: security, http headers, content security policy, hsts, hardening
 Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,11 +99,10 @@ Stored summaries include origins and policy directives, not full URLs, query str
 
 == Changelog ==
 
-= 1.0.3 =
-* Improved security header configuration and delivery, including cached managed-header snapshots, clearer frontend/static audit results, nonce and tab handling, and frontend-only loading outside the admin context.
-* Hardened CSP reporting and rate limiting, with report-origin validation, transient write failure handling, external-cache counter rejection, and cleanup of CSP client counters during uninstall.
-* Added comprehensive PHPUnit coverage for snapshot updates and invalidation, dashboard and CSP diagnostics, multiple CSP policies, audit status precedence, HTTP status handling, uninstall cleanup, and transient failure scenarios.
-* Expanded test and build compatibility for JSON encoding, cache and transient handling, locked PHP dependencies, packaging exclusions, and translation catalogs.
+= 1.0.4 =
+* Added pagination and WordPress-style controls to the recent CSP reports list.
+* Removed the diagnostic GET status response while retaining CSP report submission and rate limiting.
+* Improved WordPress integration and JavaScript tests for endpoint behavior and admin functionality.
 
 == Support ==
 

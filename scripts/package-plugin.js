@@ -26,6 +26,7 @@ const requiredFiles = [
 	'assets/css/admin.css',
 	'assets/js/admin-settings.js',
 	'readme.txt',
+	'CHANGELOG.md',
 	'LICENSE',
 ];
 

@@ -1510,7 +1510,10 @@ final class Admin {
 		$reports  = Reports::get_reports();
 		$per_page = 20;
 		$pages    = max( 1, (int) ceil( count( $reports ) / $per_page ) );
-		$requested_page = isset( $_GET['reports_page'] ) && is_string( $_GET['reports_page'] ) ? wp_unslash( $_GET['reports_page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$requested_page = '';
+		if ( isset( $_GET['reports_page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$requested_page = sanitize_text_field( wp_unslash( $_GET['reports_page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
 		$current_page   = ctype_digit( $requested_page ) ? min( $pages, max( 1, (int) $requested_page ) ) : 1;
 		$page_reports   = array_slice( $reports, ( $current_page - 1 ) * $per_page, $per_page );
 		$columns = array(
@@ -1586,7 +1589,7 @@ final class Admin {
 						<tr>
 							<th scope="row" class="time column-time column-primary" data-colname="<?php echo esc_attr( $columns['time'] ); ?>">
 								<?php echo esc_html( $report['time'] ); ?>
-								<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details' ); ?></span></button>
+								<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'playful-sparkle-security-headers' ); ?></span></button>
 							</th>
 							<td class="directive column-directive" data-colname="<?php echo esc_attr( $columns['directive'] ); ?>"><code><?php echo esc_html( $report['directive'] ); ?></code></td>
 							<td class="blocked_origin column-blocked_origin" data-colname="<?php echo esc_attr( $columns['blocked_origin'] ); ?>"><?php echo esc_html( $report['blocked_origin'] ); ?></td>
@@ -1624,37 +1627,39 @@ final class Admin {
 				<span class="displaying-num"><?php
 				printf(
 					/* translators: %s: Number of items. */
-					esc_html( _n( '%s item', '%s items', $total ) ),
+					esc_html( _n( '%s item', '%s items', $total, 'playful-sparkle-security-headers' ) ),
 					esc_html( number_format_i18n( $total ) )
 				);
 				?></span>
 				<?php if ( $pages > 1 ) : ?>
 					<span class="pagination-links">
-						<?php self::render_report_page_link( 'first-page', __( 'First page' ), '&laquo;', 1, 1 === $current ); ?>
-						<?php self::render_report_page_link( 'prev-page', __( 'Previous page' ), '&lsaquo;', $current - 1, 1 === $current ); ?>
+						<?php self::render_report_page_link( 'first-page', __( 'First page', 'playful-sparkle-security-headers' ), "\u{00AB}", 1, 1 === $current ); ?>
+						<?php self::render_report_page_link( 'prev-page', __( 'Previous page', 'playful-sparkle-security-headers' ), "\u{2039}", $current - 1, 1 === $current ); ?>
 						<span class="paging-input"<?php echo 'bottom' === $position ? ' id="table-paging"' : ''; ?>>
 							<?php
 							if ( 'top' === $position ) {
-								$current_markup = sprintf(
-									'<label for="current-page-selector" class="screen-reader-text">%1$s</label><input class="current-page" id="current-page-selector" type="text" name="reports_page" value="%2$s" size="%3$s" aria-describedby="table-paging"><span class="tablenav-paging-text">',
-									esc_html__( 'Current Page' ),
-									esc_attr( (string) $current ),
-									esc_attr( (string) strlen( (string) $pages ) )
-								);
+								?>
+								<label for="current-page-selector" class="screen-reader-text"><?php esc_html_e( 'Current Page', 'playful-sparkle-security-headers' ); ?></label>
+								<input class="current-page" id="current-page-selector" type="text" name="reports_page" value="<?php echo esc_attr( (string) $current ); ?>" size="<?php echo esc_attr( (string) strlen( (string) $pages ) ); ?>" aria-describedby="table-paging">
+								<span class="tablenav-paging-text">
+								<?php esc_html_e( 'of', 'playful-sparkle-security-headers' ); ?>
+								<span class="total-pages"><?php echo esc_html( number_format_i18n( $pages ) ); ?></span>
+								</span>
+								<?php
 							} else {
-								$current_markup = '<span class="tablenav-paging-text"><span class="screen-reader-text">' . esc_html__( 'Current Page' ) . '</span>' . esc_html( number_format_i18n( $current ) );
+								?>
+								<span class="tablenav-paging-text">
+									<span class="screen-reader-text"><?php esc_html_e( 'Current Page', 'playful-sparkle-security-headers' ); ?></span>
+									<?php echo esc_html( number_format_i18n( $current ) ); ?>
+									<?php esc_html_e( 'of', 'playful-sparkle-security-headers' ); ?>
+									<span class="total-pages"><?php echo esc_html( number_format_i18n( $pages ) ); ?></span>
+								</span>
+								<?php
 							}
-							printf(
-								/* translators: 1: Current page, 2: Total pages. */
-								esc_html_x( '%1$s of %2$s', 'paging' ),
-								$current_markup,
-								'<span class="total-pages">' . esc_html( number_format_i18n( $pages ) ) . '</span>'
-							);
-							echo '</span>';
 							?>
 						</span>
-						<?php self::render_report_page_link( 'next-page', __( 'Next page' ), '&rsaquo;', $current + 1, $current === $pages ); ?>
-						<?php self::render_report_page_link( 'last-page', __( 'Last page' ), '&raquo;', $pages, $current === $pages ); ?>
+						<?php self::render_report_page_link( 'next-page', __( 'Next page', 'playful-sparkle-security-headers' ), "\u{203A}", $current + 1, $current === $pages ); ?>
+						<?php self::render_report_page_link( 'last-page', __( 'Last page', 'playful-sparkle-security-headers' ), "\u{00BB}", $pages, $current === $pages ); ?>
 					</span>
 				<?php endif; ?>
 			</div>
@@ -1675,7 +1680,7 @@ final class Admin {
 	 */
 	private static function render_report_page_link( string $class, string $label, string $symbol, int $page, bool $disabled ): void {
 		if ( $disabled ) {
-			printf( '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">%s</span>', $symbol );
+			printf( '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">%s</span>', esc_html( $symbol ) );
 			return;
 		}
 
@@ -1684,7 +1689,7 @@ final class Admin {
 			esc_attr( $class ),
 			esc_url( add_query_arg( 'reports_page', $page, self::tab_url( 'notifications' ) ) . '#recent-csp-reports' ),
 			esc_html( $label ),
-			$symbol
+			esc_html( $symbol )
 		);
 	}
 

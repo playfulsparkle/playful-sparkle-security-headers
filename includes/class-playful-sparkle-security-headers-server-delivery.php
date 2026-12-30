@@ -503,7 +503,9 @@ final class Server_Delivery {
 		$key = hash( 'sha256', wp_json_encode( array(
 			'state' => $state,
 			'abspath' => defined( 'ABSPATH' ) ? wp_normalize_path( ABSPATH ) : '',
-			'server_software' => isset( $_SERVER['SERVER_SOFTWARE'] ) ? (string) $_SERVER['SERVER_SOFTWARE'] : '',
+			'server_software' => isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] )
+				? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) )
+				: '',
 		) ) );
 
 		if ( null !== self::$managed_block_current && hash_equals( self::$managed_block_current_key, $key ) ) {
