@@ -1,4 +1,9 @@
 /* Scoped layout helpers for the native WordPress admin interface. */
+.playful-sparkle-security-headers-reports-heading {
+	display: inline-block;
+	margin-right: 5px;
+}
+
 .playful-sparkle-security-headers-delivery-status-table {
 	max-width: 900px;
 }

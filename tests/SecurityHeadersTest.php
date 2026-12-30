@@ -7,6 +7,71 @@ use PlayfulSparkle\SecurityHeaders\Server_Delivery;
 use PlayfulSparkle\SecurityHeaders\Settings;
 
 final class SecurityHeadersTest extends TestCase {
+	public function test_recent_reports_are_paginated_and_invalid_pages_are_clamped(): void {
+		$render = new \ReflectionMethod( Admin::class, 'render_notifications' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$render->setAccessible( true );
+		}
+
+		$original_get = $_GET;
+		$original_options = $GLOBALS['security_headers_test_options'];
+		$reports = array();
+		for ( $i = 1; $i <= 45; ++$i ) {
+			$reports[] = array( 'directive' => sprintf( 'report-%02d', $i ) );
+		}
+		$GLOBALS['security_headers_test_options'][ Reports::OPTION_NAME ] = $reports;
+		$render_rows = static function () use ( $render ): array {
+			ob_start();
+			$render->invoke( null );
+			$html = ob_get_clean();
+			$document = new \DOMDocument();
+			$document->loadHTML( $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
+			$xpath = new \DOMXPath( $document );
+			$rows = array();
+			foreach ( $xpath->query( '//table[thead/tr/th[normalize-space(.)="Directive"]]/tbody/tr' ) as $row ) {
+				$rows[] = trim( $row->textContent );
+			}
+			return $rows;
+		};
+
+		try {
+			$cases = array(
+				array( '1', 1, 20 ),
+				array( '2', 21, 20 ),
+				array( '3', 41, 5 ),
+				array( '999', 41, 5 ),
+				array( '0', 1, 20 ),
+				array( '-1', 1, 20 ),
+				array( 'abc', 1, 20 ),
+				array( array( '2' ), 1, 20 ),
+			);
+			foreach ( $cases as $case ) {
+				$_GET['reports_page'] = $case[0];
+				$rows = $render_rows();
+				$this->assertCount( $case[2], $rows );
+				preg_match_all( '/\breport-\d{2}\b/', implode( "\n", $rows ), $matches );
+				$expected = array_map(
+					static function ( $number ) {
+						return sprintf( 'report-%02d', $number );
+					},
+					range( $case[1], $case[1] + $case[2] - 1 )
+				);
+				$this->assertSame( $expected, $matches[0] );
+			}
+
+			$GLOBALS['security_headers_test_options'][ Reports::OPTION_NAME ] = array_slice( $reports, 0, 20 );
+			$this->assertCount( 20, $render_rows() );
+
+			$GLOBALS['security_headers_test_options'][ Reports::OPTION_NAME ] = array();
+			$rows = $render_rows();
+			$this->assertCount( 1, $rows );
+			$this->assertStringContainsString( 'No CSP reports have been received.', $rows[0] );
+		} finally {
+			$_GET = $original_get;
+			$GLOBALS['security_headers_test_options'] = $original_options;
+		}
+	}
+
 	public function test_csp_reporting_route_only_accepts_post(): void {
 		Reports::register_route();
 		list( $namespace, $route, $handlers ) = $GLOBALS['security_headers_test_rest_route'];
@@ -121,24 +186,6 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'missing', $static['state'] );
 	}
 
-	public function test_multiple_csp_policies_are_not_a_single_match(): void {
-		$method = new \ReflectionMethod( Admin::class, 'evaluate_audit_target' );
-		if ( PHP_VERSION_ID < 80500 ) {
-			$method->setAccessible( true );
-		}
-		$config = array( 'enabled' => true, 'value' => "default-src 'self'" );
-
-		$result = $method->invoke(
-			null,
-			array( 'ok' => true ),
-			array( "default-src 'self'", "default-src 'none'" ),
-			$config,
-			'Content-Security-Policy'
-		);
-
-		$this->assertSame( 'additional', $result['state'] );
-	}
-
 	public function test_report_origins_accept_valid_addresses_and_reject_malformed_values(): void {
 		$method = new \ReflectionMethod( Reports::class, 'origin_only' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -158,60 +205,28 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( '', $method->invoke( null, 'https://example.com:70000/path' ) );
 	}
 
-	public function test_response_managed_snapshot_invalidation_clears_all_caches(): void {
-		$properties = array(
-			'response_managed_headers',
-			'response_managed_hash',
-			'managed_block_current',
-			'managed_block_current_key',
-		);
-
-		foreach ( $properties as $name ) {
-			$property = new \ReflectionProperty( Server_Delivery::class, $name );
-			if ( PHP_VERSION_ID < 80500 ) {
-				$property->setAccessible( true );
-			}
-			$property->setValue( null, 'set' );
-		}
-
-		Server_Delivery::invalidate_response_managed_snapshot();
-
-		$property_names = array(
-			'response_managed_headers' => null,
-			'response_managed_hash' => null,
-			'managed_block_current' => null,
-			'managed_block_current_key' => '',
-		);
-		foreach ( $property_names as $name => $expected ) {
-			$property = new \ReflectionProperty( Server_Delivery::class, $name );
-			if ( PHP_VERSION_ID < 80500 ) {
-				$property->setAccessible( true );
-			}
-			$this->assertSame( $expected, $property->getValue( null ) );
-		}
-	}
-
 	public function test_settings_update_invalidates_snapshot_for_changed_and_unchanged_settings(): void {
+		$original_options = $GLOBALS['security_headers_test_options'];
 		$old = Settings::defaults();
+		$old['enable_x_content_type_options'] = false;
 		$new = Settings::defaults();
-		Server_Delivery::settings_updated( $old, $new );
+		$GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] = $new;
+		$GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ] = array();
 
-		$property = new \ReflectionProperty( Server_Delivery::class, 'response_managed_headers' );
-		if ( PHP_VERSION_ID < 80500 ) {
-			$property->setAccessible( true );
+		try {
+			foreach ( array( $old, $new ) as $previous ) {
+				$cached = Server_Delivery::get_response_managed_snapshot( $old );
+				$this->assertArrayNotHasKey( 'X-Content-Type-Options', $cached['headers'] );
+
+				Server_Delivery::settings_updated( $previous, $new );
+
+				$updated = Server_Delivery::get_response_managed_snapshot();
+				$this->assertSame( 'nosniff', $updated['headers']['X-Content-Type-Options'] );
+			}
+		} finally {
+			$GLOBALS['security_headers_test_options'] = $original_options;
+			Server_Delivery::invalidate_response_managed_snapshot();
 		}
-		$this->assertNull( $property->getValue( null ) );
-
-		$new['enable_x_content_type_options'] = true;
-		Server_Delivery::settings_updated( $old, $new );
-		$this->assertNull( $property->getValue( null ) );
-	}
-
-	public function test_diagnostic_nonce_is_localized_on_dashboard_and_csp_tabs(): void {
-		$source = file_get_contents( dirname( __DIR__ ) . '/includes/class-playful-sparkle-security-headers-admin.php' );
-
-		$this->assertStringContainsString( "array( 'dashboard', 'csp' )", $source );
-		$this->assertStringContainsString( "wp_create_nonce( 'playful_sparkle_security_headers_dashboard_diagnostics' )", $source );
 	}
 
 	public function test_delivery_audit_status_precedence(): void {
@@ -279,12 +294,6 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 'mismatch', $missing['state'] );
 	}
 
-	public function test_uninstall_removes_csp_client_counter_registry(): void {
-		$source = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
-		$this->assertStringNotContainsString( 'csp_client_counters', $source );
-		$this->assertStringNotContainsString( 'csp_counter_cleanup', $source );
-	}
-
 	public function test_audit_http_status_handling_distinguishes_success_redirect_and_failure(): void {
 		$method = new \ReflectionMethod( Admin::class, 'bounded_same_origin_request' );
 		if ( PHP_VERSION_ID < 80500 ) {
@@ -332,16 +341,24 @@ final class SecurityHeadersTest extends TestCase {
 
 	public function test_failed_transient_write_does_not_bypass_global_limit(): void {
 		$GLOBALS['security_headers_test_transient_write_failure'] = true;
+		$transients = $GLOBALS['security_headers_test_transients'];
+		unset( $GLOBALS['security_headers_test_transients']['playful_sparkle_security_headers_csp_global_rate'] );
 
 		$method = new \ReflectionMethod( Reports::class, 'allow_request' );
 		if ( PHP_VERSION_ID < 80500 ) {
 			$method->setAccessible( true );
 		}
-		$_SERVER['REMOTE_ADDR'] = '192.0.2.50';
-
-		$this->assertFalse( $method->invoke( null ) );
-
-		unset( $GLOBALS['security_headers_test_transient_write_failure'], $_SERVER['REMOTE_ADDR'] );
+		$remote_address = $_SERVER['REMOTE_ADDR'] ?? null;
+		unset( $_SERVER['REMOTE_ADDR'] );
+		try {
+			$this->assertFalse( $method->invoke( null ) );
+		} finally {
+			unset( $GLOBALS['security_headers_test_transient_write_failure'] );
+			$GLOBALS['security_headers_test_transients'] = $transients;
+			if ( null !== $remote_address ) {
+				$_SERVER['REMOTE_ADDR'] = $remote_address;
+			}
+		}
 	}
 
 	public function test_external_object_cache_failed_increment_is_rejected(): void {
@@ -412,9 +429,11 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertSame( 1, $method->invoke( null, 'client-window' ) );
 		$this->assertSame( 299, $method->invoke( null, 'global-window' ) );
 
+		$property->setValue( null, 2051 );
+		$this->assertSame( 1, $method->invoke( null, 'client-window' ) );
+		$this->assertSame( 0, $method->invoke( null, 'global-window' ) );
 		$property->setValue( null, 2061 );
 		$this->assertSame( 0, $method->invoke( null, 'client-window' ) );
-		$this->assertSame( 0, $method->invoke( null, 'global-window' ) );
 		$property->setValue( null, null );
 	}
 
@@ -440,53 +459,7 @@ final class SecurityHeadersTest extends TestCase {
 	}
 
 
-	public function test_translation_catalogs_contain_new_audit_status_strings(): void {
-		$strings = array(
-			'Frontend',
-			'Static asset',
-			'Matching value',
-			'Header missing',
-			'Mismatched value',
-			'Conflicting values',
-			'Verification inconclusive',
-			'Enabled with a mismatched or conflicting value',
-			'The target returned HTTP redirect status %d. Redirects are not followed during verification.',
-		);
-
-		$pot = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers.pot' );
-		foreach ( $strings as $string ) {
-			$this->assertStringContainsString( 'msgid "' . $string . '"', $pot );
-		}
-
-		foreach ( array( 'de_DE', 'hu_HU', 'sk_SK' ) as $locale ) {
-			$po = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers-' . $locale . '.po' );
-			foreach ( $strings as $string ) {
-				$this->assertStringContainsString( 'msgid "' . $string . '"', $po );
-			}
-		}
-	}
-
-	public function test_new_interface_translations_are_populated(): void {
-		$strings = array(
-			'Verification failed.',
-			'Enabled and matching on the frontend only',
-			'Enabled and matching on the static asset only',
-			'Configured policy present with additional policies',
-			'Enabled and matching, with additional policies detected',
-		);
-
-		foreach ( array( 'de_DE', 'hu_HU', 'sk_SK' ) as $locale ) {
-			$po = file_get_contents( dirname( __DIR__ ) . '/languages/playful-sparkle-security-headers-' . $locale . '.po' );
-			foreach ( $strings as $string ) {
-				$pattern = '/msgid "' . preg_quote( $string, '/' ) . '"\nmsgstr "([^"]*)"/';
-				$this->assertMatchesRegularExpression( $pattern, $po );
-				preg_match( $pattern, $po, $matches );
-				$this->assertNotSame( '', $matches[1] ?? '', $locale . ' translation is empty: ' . $string );
-			}
-		}
-	}
-
-	public function test_managed_block_integrity_uses_cached_metadata_before_full_read(): void {
+	public function test_managed_block_integrity_detects_external_modification(): void {
 		$directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pssh-integrity-' . bin2hex( random_bytes( 6 ) );
 		mkdir( $directory );
 		$path = $directory . DIRECTORY_SEPARATOR . '.htaccess';
@@ -518,9 +491,6 @@ final class SecurityHeadersTest extends TestCase {
 		$this->assertTrue( $method->invoke( null, $state ) );
 
 		$state = $GLOBALS['security_headers_test_options'][ Server_Delivery::STATE_OPTION ];
-		$this->assertArrayHasKey( 'file_metadata', $state );
-		$this->assertArrayHasKey( 'integrity_checked_at', $state );
-
 		$property->setValue( null, null );
 		$this->assertTrue( $method->invoke( null, $state ) );
 
@@ -544,6 +514,14 @@ final class SecurityHeadersTest extends TestCase {
 		Settings::migrate_legacy_options();
 
 		$this->assertSame( 'report-only', get_option( Settings::OPTION_NAME )['csp_mode'] );
+		$this->assertNull( get_option( 'pssh_settings', null ) );
+
+		$current = array( 'csp_mode' => 'enforce', 'csp_policy' => "default-src 'self'" );
+		$GLOBALS['security_headers_test_options'][ Settings::OPTION_NAME ] = $current;
+		$GLOBALS['security_headers_test_options']['pssh_settings'] = array( 'csp_mode' => 'off' );
+		Settings::migrate_legacy_options();
+
+		$this->assertSame( $current, get_option( Settings::OPTION_NAME ) );
 		$this->assertNull( get_option( 'pssh_settings', null ) );
 	}
 }

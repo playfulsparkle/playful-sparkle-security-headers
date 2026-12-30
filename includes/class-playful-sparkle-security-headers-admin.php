@@ -43,7 +43,7 @@ final class Admin {
 		}
 
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! in_array( $tab, array( 'dashboard', 'settings', 'csp' ), true ) ) {
+		if ( ! in_array( $tab, array( 'dashboard', 'settings', 'csp', 'notifications' ), true ) ) {
 			return;
 		}
 
@@ -59,8 +59,11 @@ final class Admin {
 			);
 		}
 
-		// Dashboard uses diagnostics, Settings uses permissions controls, and CSP
-		// uses presets. Delivery, Notifications and FAQ do not need this script.
+		// Dashboard uses diagnostics, Settings uses permissions controls, and CSP uses presets.
+		if ( 'notifications' === $tab ) {
+			return;
+		}
+
 		$relative_path = 'assets/js/admin-settings.js';
 		$asset_path    = PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR . $relative_path;
 
@@ -1505,6 +1508,18 @@ final class Admin {
 	private static function render_notifications(): void {
 		$settings = Settings::get();
 		$reports  = Reports::get_reports();
+		$per_page = 20;
+		$pages    = max( 1, (int) ceil( count( $reports ) / $per_page ) );
+		$requested_page = isset( $_GET['reports_page'] ) && is_string( $_GET['reports_page'] ) ? wp_unslash( $_GET['reports_page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$current_page   = ctype_digit( $requested_page ) ? min( $pages, max( 1, (int) $requested_page ) ) : 1;
+		$page_reports   = array_slice( $reports, ( $current_page - 1 ) * $per_page, $per_page );
+		$columns = array(
+			'time'            => __( 'Received (UTC)', 'playful-sparkle-security-headers' ),
+			'directive'       => __( 'Directive', 'playful-sparkle-security-headers' ),
+			'blocked_origin'  => __( 'Blocked origin', 'playful-sparkle-security-headers' ),
+			'document_origin' => __( 'Document origin', 'playful-sparkle-security-headers' ),
+			'disposition'     => __( 'Disposition', 'playful-sparkle-security-headers' ),
+		);
 		?>
 		<h2><?php esc_html_e( 'Email notifications', 'playful-sparkle-security-headers' ); ?></h2>
 		<p><?php esc_html_e( 'Notifications use the WordPress mail system configured by your site. No external monitoring account or paid service is required.', 'playful-sparkle-security-headers' ); ?></p>
@@ -1537,7 +1552,12 @@ final class Admin {
 		</form>
 
 		<hr>
-		<h2><?php esc_html_e( 'Recent CSP reports', 'playful-sparkle-security-headers' ); ?></h2>
+		<h2 id="recent-csp-reports" class="playful-sparkle-security-headers-reports-heading"><?php esc_html_e( 'Recent CSP reports', 'playful-sparkle-security-headers' ); ?></h2>
+		<button type="submit" class="page-title-action" form="playful-sparkle-security-headers-clear-reports"><?php esc_html_e( 'Clear stored reports', 'playful-sparkle-security-headers' ); ?></button>
+		<form id="playful-sparkle-security-headers-clear-reports" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="playful_sparkle_security_headers_clear_reports">
+			<?php wp_nonce_field( 'playful_sparkle_security_headers_clear_reports' ); ?>
+		</form>
 		<p><?php
 		printf(
 			/* translators: %1$s: Maximum number of normalized Content Security Policy reports stored by the plugin. */
@@ -1546,39 +1566,126 @@ final class Admin {
 		);
 		?></p>
 
-		<?php if ( empty( $reports ) ) : ?>
-			<p><?php esc_html_e( 'No CSP reports have been received.', 'playful-sparkle-security-headers' ); ?></p>
-		<?php else : ?>
-			<table class="widefat striped">
+		<form method="get" action="<?php echo esc_url( admin_url( 'options-general.php' ) . '#recent-csp-reports' ); ?>">
+			<input type="hidden" name="page" value="playful-sparkle-security-headers">
+			<input type="hidden" name="tab" value="notifications">
+			<?php self::render_report_pagination( count( $reports ), $current_page, $pages, 'top' ); ?>
+			<table class="wp-list-table widefat fixed striped table-view-list">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Received (UTC)', 'playful-sparkle-security-headers' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Directive', 'playful-sparkle-security-headers' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Blocked origin', 'playful-sparkle-security-headers' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Document origin', 'playful-sparkle-security-headers' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Disposition', 'playful-sparkle-security-headers' ); ?></th>
+						<?php foreach ( $columns as $key => $label ) : ?>
+							<th scope="col" class="manage-column column-<?php echo esc_attr( $key ); ?><?php echo 'time' === $key ? ' column-primary' : ''; ?>"><?php echo esc_html( $label ); ?></th>
+						<?php endforeach; ?>
 					</tr>
 				</thead>
-				<tbody>
-					<?php foreach ( $reports as $report ) : ?>
+				<tbody id="the-list">
+					<?php if ( empty( $page_reports ) ) : ?>
+						<tr class="no-items"><td colspan="<?php echo esc_attr( (string) count( $columns ) ); ?>"><?php esc_html_e( 'No CSP reports have been received.', 'playful-sparkle-security-headers' ); ?></td></tr>
+					<?php endif; ?>
+					<?php foreach ( $page_reports as $report ) : ?>
 						<tr>
-							<td><?php echo esc_html( $report['time'] ); ?></td>
-							<td><code><?php echo esc_html( $report['directive'] ); ?></code></td>
-							<td><?php echo esc_html( $report['blocked_origin'] ); ?></td>
-							<td><?php echo esc_html( $report['document_origin'] ); ?></td>
-							<td><?php echo esc_html( $report['disposition'] ); ?></td>
+							<th scope="row" class="time column-time column-primary" data-colname="<?php echo esc_attr( $columns['time'] ); ?>">
+								<?php echo esc_html( $report['time'] ); ?>
+								<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details' ); ?></span></button>
+							</th>
+							<td class="directive column-directive" data-colname="<?php echo esc_attr( $columns['directive'] ); ?>"><code><?php echo esc_html( $report['directive'] ); ?></code></td>
+							<td class="blocked_origin column-blocked_origin" data-colname="<?php echo esc_attr( $columns['blocked_origin'] ); ?>"><?php echo esc_html( $report['blocked_origin'] ); ?></td>
+							<td class="document_origin column-document_origin" data-colname="<?php echo esc_attr( $columns['document_origin'] ); ?>"><?php echo esc_html( $report['document_origin'] ); ?></td>
+							<td class="disposition column-disposition" data-colname="<?php echo esc_attr( $columns['disposition'] ); ?>"><?php echo esc_html( $report['disposition'] ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
+				<tfoot>
+					<tr>
+						<?php foreach ( $columns as $key => $label ) : ?>
+							<th scope="col" class="manage-column column-<?php echo esc_attr( $key ); ?><?php echo 'time' === $key ? ' column-primary' : ''; ?>"><?php echo esc_html( $label ); ?></th>
+						<?php endforeach; ?>
+					</tr>
+				</tfoot>
 			</table>
-		<?php endif; ?>
-
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="playful_sparkle_security_headers_clear_reports">
-			<?php wp_nonce_field( 'playful_sparkle_security_headers_clear_reports' ); ?>
-			<?php submit_button( __( 'Clear stored reports', 'playful-sparkle-security-headers' ), 'delete', 'submit', false ); ?>
+			<?php self::render_report_pagination( count( $reports ), $current_page, $pages, 'bottom' ); ?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * Render WordPress-style list table pagination.
+	 *
+	 * @param int    $total Number of reports.
+	 * @param int    $current Current page.
+	 * @param int    $pages Total pages.
+	 * @param string $position Table position.
+	 * @return void
+	 */
+	private static function render_report_pagination( int $total, int $current, int $pages, string $position ): void {
+		?>
+		<div class="tablenav <?php echo esc_attr( $position ); ?>">
+			<div class="tablenav-pages<?php echo 0 === $total ? ' no-pages' : ( $pages < 2 ? ' one-page' : '' ); ?>">
+				<span class="displaying-num"><?php
+				printf(
+					/* translators: %s: Number of items. */
+					esc_html( _n( '%s item', '%s items', $total ) ),
+					esc_html( number_format_i18n( $total ) )
+				);
+				?></span>
+				<?php if ( $pages > 1 ) : ?>
+					<span class="pagination-links">
+						<?php self::render_report_page_link( 'first-page', __( 'First page' ), '&laquo;', 1, 1 === $current ); ?>
+						<?php self::render_report_page_link( 'prev-page', __( 'Previous page' ), '&lsaquo;', $current - 1, 1 === $current ); ?>
+						<span class="paging-input"<?php echo 'bottom' === $position ? ' id="table-paging"' : ''; ?>>
+							<?php
+							if ( 'top' === $position ) {
+								$current_markup = sprintf(
+									'<label for="current-page-selector" class="screen-reader-text">%1$s</label><input class="current-page" id="current-page-selector" type="text" name="reports_page" value="%2$s" size="%3$s" aria-describedby="table-paging"><span class="tablenav-paging-text">',
+									esc_html__( 'Current Page' ),
+									esc_attr( (string) $current ),
+									esc_attr( (string) strlen( (string) $pages ) )
+								);
+							} else {
+								$current_markup = '<span class="tablenav-paging-text"><span class="screen-reader-text">' . esc_html__( 'Current Page' ) . '</span>' . esc_html( number_format_i18n( $current ) );
+							}
+							printf(
+								/* translators: 1: Current page, 2: Total pages. */
+								esc_html_x( '%1$s of %2$s', 'paging' ),
+								$current_markup,
+								'<span class="total-pages">' . esc_html( number_format_i18n( $pages ) ) . '</span>'
+							);
+							echo '</span>';
+							?>
+						</span>
+						<?php self::render_report_page_link( 'next-page', __( 'Next page' ), '&rsaquo;', $current + 1, $current === $pages ); ?>
+						<?php self::render_report_page_link( 'last-page', __( 'Last page' ), '&raquo;', $pages, $current === $pages ); ?>
+					</span>
+				<?php endif; ?>
+			</div>
+			<br class="clear">
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render a list-table pagination control.
+	 *
+	 * @param string $class Control class.
+	 * @param string $label Accessible label.
+	 * @param string $symbol Arrow entity.
+	 * @param int    $page Target page.
+	 * @param bool   $disabled Whether the control is unavailable.
+	 * @return void
+	 */
+	private static function render_report_page_link( string $class, string $label, string $symbol, int $page, bool $disabled ): void {
+		if ( $disabled ) {
+			printf( '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">%s</span>', $symbol );
+			return;
+		}
+
+		printf(
+			'<a class="%1$s button" href="%2$s"><span class="screen-reader-text">%3$s</span><span aria-hidden="true">%4$s</span></a>',
+			esc_attr( $class ),
+			esc_url( add_query_arg( 'reports_page', $page, self::tab_url( 'notifications' ) ) . '#recent-csp-reports' ),
+			esc_html( $label ),
+			$symbol
+		);
 	}
 
 	/**

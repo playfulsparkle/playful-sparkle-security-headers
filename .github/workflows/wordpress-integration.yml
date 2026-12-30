@@ -71,5 +71,5 @@ jobs:
       - name: Activate plugin
         run: wp plugin activate playful-sparkle-security-headers --path=wordpress
 
-      - name: Run integration smoke tests
+      - name: Run integration tests
         run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-integration.php" --path=wordpress
