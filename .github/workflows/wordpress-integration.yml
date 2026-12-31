@@ -39,10 +39,10 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -72,4 +72,19 @@ jobs:
         run: wp plugin activate playful-sparkle-security-headers --path=wordpress
 
       - name: Run integration tests
+        env:
+          PSSH_INTEGRATION_DESTRUCTIVE: '1'
+          WP_ENVIRONMENT_TYPE: local
         run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-integration.php" --path=wordpress
+
+      - name: Create multisite network
+        run: |
+          wp core multisite-convert --path=wordpress --title='Security Headers Multisite Test'
+          wp site create --path=wordpress --slug=language --title='Language Site'
+          wp plugin activate playful-sparkle-security-headers --network --path=wordpress
+
+      - name: Run multisite lifecycle tests
+        env:
+          PSSH_INTEGRATION_DESTRUCTIVE: '1'
+          WP_ENVIRONMENT_TYPE: local
+        run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress-multisite-integration.php" --path=wordpress

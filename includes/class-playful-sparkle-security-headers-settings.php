@@ -12,7 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles the plugin's single settings option.
+ * Registers, migrates, and validates the plugin's settings option.
+ *
+ * Header delivery, reporting, and administration consume the normalized
+ * snapshot returned by get(); form submissions may update only one tab.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
  */
 final class Settings {
 
@@ -20,13 +25,17 @@ final class Settings {
 
 	const OPTION_GROUP = 'playful_sparkle_security_headers_settings_group';
 
+	const MIGRATION_OPTION = 'playful_sparkle_security_headers_migration_version';
+
 	/**
 	 * Return the conservative first-install defaults.
 	 *
 	 * HSTS and CSP are intentionally disabled until the administrator
 	 * explicitly configures and enables them.
 	 *
-	 * @return array<string,mixed>
+	 * The notification address defaults to the current site's admin email.
+	 *
+	 * @return array<string,mixed> Default option values keyed by setting name.
 	 */
 	public static function defaults(): array {
 		return array(
@@ -55,7 +64,9 @@ final class Settings {
 	}
 
 	/**
-	 * Add default settings on activation without overwriting existing values.
+	 * Migrate legacy data and add defaults on plugin activation.
+	 *
+	 * The settings option is not overwritten if it already exists.
 	 *
 	 * @return void
 	 */
@@ -70,10 +81,15 @@ final class Settings {
 	 * The old option names are retained here only for upgrade compatibility.
 	 * Existing values are copied without overwriting data already stored under
 	 * the new names, and the old option is removed after the copy is confirmed.
+	 * A non-autoloaded version option suppresses later checks once all legacy
+	 * options have been removed; incomplete migrations are retried.
 	 *
 	 * @return void
 	 */
 	public static function migrate_legacy_options(): void {
+		if ( 1 === (int) get_option( self::MIGRATION_OPTION, 0 ) ) {
+			return;
+		}
 		$option_map = array(
 			'pssh_settings'                => self::OPTION_NAME,
 			'pssh_csp_reports'              => 'playful_sparkle_security_headers_csp_reports',
@@ -81,6 +97,7 @@ final class Settings {
 			'pssh_server_delivery_backup'   => 'playful_sparkle_security_headers_server_delivery_backup',
 		);
 
+		$complete = true;
 		foreach ( $option_map as $legacy_name => $new_name ) {
 			$legacy_value = get_option( $legacy_name, null );
 
@@ -95,11 +112,19 @@ final class Settings {
 			if ( null !== get_option( $new_name, null ) ) {
 				delete_option( $legacy_name );
 			}
+			if ( null !== get_option( $legacy_name, null ) ) {
+				$complete = false;
+			}
+		}
+		if ( $complete ) {
+			update_option( self::MIGRATION_OPTION, 1, false );
 		}
 	}
 
 	/**
-	 * Register the setting with WordPress.
+	 * Register the array option, defaults, and sanitize() callback with WordPress.
+	 *
+	 * Called on admin_init through Admin::init().
 	 *
 	 * @return void
 	 */
@@ -116,9 +141,12 @@ final class Settings {
 	}
 
 	/**
-	 * Get stored settings merged with defaults.
+	 * Read and revalidate the stored option, merged with defaults.
 	 *
-	 * @return array<string,mixed>
+	 * Unknown keys are discarded, invalid values are normalized, and CSP and
+	 * HSTS prerequisites are enforced without modifying the stored option.
+	 *
+	 * @return array<string,mixed> Normalized settings keyed by setting name.
 	 */
 	public static function get(): array {
 		$defaults = self::defaults();
@@ -215,17 +243,30 @@ final class Settings {
 	 * Sanitize a partial settings form submission.
 	 *
 	 * Each tab submits only its own fields, so existing values from other tabs
-	 * must be preserved. Only known keys are accepted.
+	 * must be preserved. Invalid nonempty policies retain their previous values
+	 * and add settings errors; empty policies clear them. New CSP enforcement
+	 * and HSTS preload require confirmation. A request-local last-result cache
+	 * preserves a confirmed result when WordPress sanitizes it a second time.
 	 *
 	 * @param mixed $input Submitted settings.
-	 * @return array<string,mixed>
+	 * @return array<string,mixed> Sanitized settings, or the current snapshot for non-array input.
 	 */
 	public static function sanitize( $input ): array {
+		static $last_baseline = null;
+		static $last_output = null;
 		$current = self::get();
 
 		if ( ! is_array( $input ) ) {
 			return $current;
 		}
+
+		// WordPress may sanitize a new option again before it is stored.
+		if ( $current === $last_baseline && $input === $last_output ) {
+			return $last_output;
+		}
+		$baseline = $current;
+		$previous_preload = $current['hsts_preload'];
+		$previous_csp_mode = $current['csp_mode'];
 
 		$boolean_keys = array(
 			'enable_x_content_type_options',
@@ -276,12 +317,17 @@ final class Settings {
 			$confirmed = isset( $input['hsts_preload_confirm'] ) && self::to_bool( $input['hsts_preload_confirm'] );
 			$valid_preload = $current['hsts_include_subdomains']
 				&& $current['hsts_max_age'] >= 31536000
-				&& $confirmed;
+				&& ( $confirmed || $previous_preload );
 			$current['hsts_preload'] = self::to_bool( $input['hsts_preload'] ) && $valid_preload;
 		}
 
 		if ( array_key_exists( 'permissions_policy', $input ) ) {
-			$current['permissions_policy'] = self::sanitize_permissions_policy( $input['permissions_policy'] );
+			$policy = self::sanitize_permissions_policy( $input['permissions_policy'] );
+			if ( '' === $policy && ( ! is_string( $input['permissions_policy'] ) || '' !== trim( $input['permissions_policy'], " \r\n\t" ) ) ) {
+				self::policy_error( 'invalid_permissions_policy', __( 'The Permissions-Policy is invalid. The previous policy was retained.', 'playful-sparkle-security-headers' ) );
+			} else {
+				$current['permissions_policy'] = $policy;
+			}
 		}
 
 		if ( array_key_exists( 'coop', $input ) ) {
@@ -302,18 +348,28 @@ final class Settings {
 			$current['coep'] = in_array( $value, $allowed, true ) ? $value : 'unsafe-none';
 		}
 
+		$invalid_csp = false;
 		if ( array_key_exists( 'csp_policy', $input ) ) {
-			$current['csp_policy'] = self::sanitize_csp_policy( $input['csp_policy'] );
+			$policy = self::sanitize_csp_policy( $input['csp_policy'] );
+			if ( '' === $policy && ( ! is_string( $input['csp_policy'] ) || '' !== trim( $input['csp_policy'], " \r\n\t" ) ) ) {
+				$invalid_csp = true;
+				self::policy_error( 'invalid_csp_policy', __( 'The Content Security Policy is invalid. The previous policy and mode were retained.', 'playful-sparkle-security-headers' ) );
+			} else {
+				$current['csp_policy'] = $policy;
+				if ( '' === $policy ) {
+					$current['csp_mode'] = 'off';
+				}
+			}
 		}
 
-		if ( array_key_exists( 'csp_mode', $input ) ) {
+		if ( ! $invalid_csp && array_key_exists( 'csp_mode', $input ) ) {
 			$value = is_string( $input['csp_mode'] ) ? $input['csp_mode'] : 'off';
 			if ( ! in_array( $value, array( 'off', 'report-only', 'enforce' ), true ) ) {
 				$value = 'off';
 			}
 
-			// Enforcing CSP requires an explicit confirmation on this submission.
-			if ( 'enforce' === $value && empty( $input['csp_enforce_confirm'] ) ) {
+			// A transition to enforcement requires explicit confirmation.
+			if ( 'enforce' === $value && 'enforce' !== $previous_csp_mode && empty( $input['csp_enforce_confirm'] ) ) {
 				$value = 'report-only';
 			}
 
@@ -337,7 +393,23 @@ final class Settings {
 			$current['hsts_preload'] = false;
 		}
 
+		$last_baseline = $baseline;
+		$last_output = $current;
 		return $current;
+	}
+
+	/**
+	 * Report a policy validation error, including outside wp-admin.
+	 *
+	 * @param string $code Error code.
+	 * @param string $message Error message.
+	 * @return void
+	 */
+	private static function policy_error( string $code, string $message ): void {
+		if ( ! function_exists( 'add_settings_error' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/template.php';
+		}
+		add_settings_error( self::OPTION_NAME, $code, $message );
 	}
 
 	/**
@@ -351,10 +423,10 @@ final class Settings {
 	}
 
 	/**
-	 * Accept an integer without coercing negative or malformed values.
+	 * Accept an integer or coerce a digits-only string without loose parsing.
 	 *
 	 * @param mixed $value Input value.
-	 * @return int
+	 * @return int The integer value, or -1 unless the input is an integer or digits-only string.
 	 */
 	private static function strict_integer( $value ): int {
 		if ( is_int( $value ) ) {
@@ -373,7 +445,7 @@ final class Settings {
 	 *
 	 * @param mixed $value Input value.
 	 * @param int   $max_length Maximum length.
-	 * @return string
+	 * @return string Trimmed printable ASCII value, or an empty string if invalid.
 	 */
 	public static function sanitize_header_value( $value, int $max_length ): string {
 		if ( ! is_string( $value ) ) {
@@ -399,17 +471,21 @@ final class Settings {
 	 *
 	 * The accepted grammar is intentionally limited to feature allowlists. It
 	 * rejects control characters, unknown syntax, duplicate features and values
-	 * that could escape the HTTP header context.
+	 * that could escape the HTTP header context. Line breaks and tabs become
+	 * spaces, except for header-like lines that are rejected before normalization.
 	 *
 	 * @param mixed $policy Submitted policy.
-	 * @return string
+	 * @return string Normalized directives, or an empty string for empty or invalid input.
 	 */
 	public static function sanitize_permissions_policy( $policy ): string {
 		if ( ! is_string( $policy ) ) {
 			return '';
 		}
 
-		$policy = trim( $policy );
+		if ( preg_match( '/[\r\n][ \t]*[a-z][a-z0-9-]*:[ \t]/i', $policy ) ) {
+			return '';
+		}
+		$policy = trim( str_replace( array( "\r", "\n", "\t" ), ' ', $policy ), ' ' );
 
 		if ( '' === $policy || strlen( $policy ) > 4096 || preg_match( '/[\x00-\x1F\x7F]/', $policy ) || preg_match( '/[^\x20-\x7E]/', $policy ) ) {
 			return '';
@@ -526,16 +602,21 @@ final class Settings {
 	 *
 	 * This validates header safety and a conservative token grammar. It does
 	 * not prove that the policy is logically safe or compatible with a site.
+	 * Line breaks and tabs become spaces, except for header-like lines that are
+	 * rejected; reporting directives are reserved for the plugin.
 	 *
 	 * @param mixed $policy Submitted policy.
-	 * @return string
+	 * @return string Normalized directives, or an empty string for empty or invalid input.
 	 */
 	public static function sanitize_csp_policy( $policy ): string {
 		if ( ! is_string( $policy ) ) {
 			return '';
 		}
 
-		$policy = trim( $policy );
+		if ( preg_match( '/[\r\n][ \t]*[a-z][a-z0-9-]*:[ \t]/i', $policy ) ) {
+			return '';
+		}
+		$policy = trim( str_replace( array( "\r", "\n", "\t" ), ' ', $policy ), ' ' );
 
 		if ( '' === $policy || strlen( $policy ) > 8192 || preg_match( '/[\x00-\x1F\x7F]/', $policy ) ) {
 			return '';

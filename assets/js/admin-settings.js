@@ -1,3 +1,12 @@
+/**
+ * Admin settings controls and on-demand AJAX diagnostics.
+ *
+ * The script consumes data localized by WordPress and updates only the
+ * controls present on the current plugin administration tab.
+ * Listeners remain registered for the lifetime of the page.
+ *
+ * @file
+ */
 ( function () {
 	'use strict';
 
@@ -21,7 +30,10 @@
 		}
 
 		/**
-		 * Parse the editable policy into normalized directive records.
+		 * Parse comma-separated policy text into normalized directive records.
+		 *
+		 * Each record preserves its trimmed raw text; unrecognized directives
+		 * have null feature and allowlist values.
 		 *
 		 * @return {Array<{raw:string, feature:string|null, allowlist:string|null}>}
 		 * Policy directives in their original comma-separated field order.
@@ -45,13 +57,19 @@
 		}
 
 		/**
-		 * Synchronize toggle states, labels and custom-allowlist locking.
+		 * Synchronize pressed states and custom-allowlist locking.
 		 *
 		 * @return {void}
 		 */
 		function updateToggleStates() {
 			const directives = parseDirectives();
 
+			/**
+			 * Reflect one directive on its matching button without editing the policy.
+			 *
+			 * @param {HTMLButtonElement} toggle Feature button.
+			 * @return {void}
+			 */
 			featureToggles.forEach( ( toggle ) => {
 				const feature =
 					toggle.dataset
@@ -59,16 +77,10 @@
 				const directive = directives.find(
 					( item ) => item.feature === feature
 				);
-				const label = toggle.dataset.label || feature;
-
 				if ( directive && directive.allowlist !== '' ) {
 					toggle.checked = false;
-					toggle.disabled = true;
+					toggle.setAttribute( 'aria-disabled', 'true' );
 					toggle.setAttribute( 'aria-pressed', 'false' );
-					toggle.setAttribute(
-						'aria-label',
-						toggle.dataset.customLabel || label
-					);
 					toggle.className = toggle.className.replace(
 						/ active/g,
 						''
@@ -76,17 +88,11 @@
 					return;
 				}
 
-				toggle.disabled = false;
+				toggle.setAttribute( 'aria-disabled', 'false' );
 				toggle.checked = Boolean( directive );
 				toggle.setAttribute(
 					'aria-pressed',
 					toggle.checked ? 'true' : 'false'
-				);
-				toggle.setAttribute(
-					'aria-label',
-					toggle.checked
-						? toggle.dataset.blockedLabel || label
-						: label
 				);
 				toggle.className = toggle.checked
 					? toggle.className.replace( / active/g, '' ) + ' active'
@@ -94,9 +100,20 @@
 			} );
 		}
 
+		/**
+		 * Attach the policy-editing click handler to one feature button.
+		 *
+		 * @param {HTMLButtonElement} toggle Feature button.
+		 * @return {void}
+		 */
 		featureToggles.forEach( ( toggle ) => {
+			/**
+			 * Toggle an empty allowlist without replacing custom directives.
+			 *
+			 * @return {void}
+			 */
 			toggle.addEventListener( 'click', () => {
-				if ( toggle.disabled ) {
+				if ( toggle.getAttribute( 'aria-disabled' ) === 'true' ) {
 					return;
 				}
 
@@ -132,17 +149,14 @@
 	}
 
 	/**
-	 * Apply a CSP starter policy. Presets always switch to Report-Only so the
-	 * administrator can review violations before considering enforcement.
+	 * Initialize CSP starter policy controls. Presets switch to Report-Only;
+	 * reset clears the field and switches CSP off.
 	 *
 	 * @return {void} Initializes preset controls when all required fields exist.
 	 */
 	function initCspPresets() {
 		const presetSelect = document.getElementById(
 			'playful-sparkle-security-headers-csp-preset'
-		);
-		const applyButton = document.getElementById(
-			'playful-sparkle-security-headers-apply-csp-preset'
 		);
 		const policyField = document.getElementById(
 			'playful-sparkle-security-headers-csp-policy'
@@ -151,12 +165,7 @@
 			'playful-sparkle-security-headers-csp-mode'
 		);
 
-		if (
-			! presetSelect ||
-			! applyButton ||
-			! policyField ||
-			! modeSelect
-		) {
+		if ( ! presetSelect || ! policyField || ! modeSelect ) {
 			return;
 		}
 
@@ -170,7 +179,12 @@
 				"default-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests",
 		};
 
-		applyButton.addEventListener( 'click', () => {
+		/**
+		 * Apply the selected preset or reset and clear enforcement confirmation.
+		 *
+		 * @return {void}
+		 */
+		presetSelect.addEventListener( 'change', () => {
 			const selectedPreset = presetSelect.value;
 
 			if ( 'reset' === selectedPreset ) {
@@ -188,13 +202,13 @@
 			if ( enforceConfirmation ) {
 				enforceConfirmation.checked = false;
 			}
-
-			policyField.focus();
 		} );
 	}
 
 	/**
-	 * Set the disabled and active-loading states of a diagnostic control.
+	 * Set the ARIA-disabled and active-loading states of a diagnostic control.
+	 *
+	 * The button remains focusable; click handlers prevent repeated requests.
 	 *
 	 * @param {HTMLButtonElement|null} button         Button that submits the diagnostic request.
 	 * @param {HTMLElement|null}       loadingElement Optional loading indicator.
@@ -203,7 +217,7 @@
 	 */
 	function setLoading( button, loadingElement, loading ) {
 		if ( button ) {
-			button.disabled = loading;
+			button.setAttribute( 'aria-disabled', loading ? 'true' : 'false' );
 		}
 
 		if ( loadingElement ) {
@@ -214,7 +228,7 @@
 	/**
 	 * Retrieve translated strings exposed by the WordPress admin page.
 	 *
-	 * @return {Object<string,string>} Localized diagnostic labels or an empty object.
+	 * @return {Object<string,string>|undefined} Localized labels, or an empty object when configuration is absent.
 	 */
 	function getI18n() {
 		return window.playfulSparkleSecurityHeadersAdmin
@@ -224,6 +238,8 @@
 
 	/**
 	 * Append a header-based HTML table to a diagnostic results container.
+	 *
+	 * Cell and heading text is assigned through textContent.
 	 *
 	 * @param {HTMLElement}          container Results container.
 	 * @param {string}               title     Table heading.
@@ -267,7 +283,7 @@
 	}
 
 	/**
-	 * Initialize the same-origin delivery audit request and result rendering.
+	 * Initialize the delivery-audit AJAX request and result rendering.
 	 *
 	 * @return {void}
 	 */
@@ -291,10 +307,12 @@
 		/**
 		 * Submit the AJAX audit and render its frontend and static-asset results.
 		 *
-		 * @param {MouseEvent} event Click event from the audit button.
 		 * @return {void}
 		 */
 		button.addEventListener( 'click', function () {
+			if ( button.getAttribute( 'aria-disabled' ) === 'true' ) {
+				return;
+			}
 			setLoading( button, loading, true );
 			message.textContent = '';
 
@@ -314,6 +332,15 @@
 				body: form,
 			} )
 				.then( ( response ) => response.json() )
+				/**
+				 * Render the WordPress JSON response and re-enable the control.
+				 *
+				 * Successful data contains rows, per-target results, and a
+				 * completed count; failures can provide a message in data.
+				 *
+				 * @param {Object} payload Decoded AJAX response.
+				 * @return {void}
+				 */
 				.then( ( payload ) => {
 					setLoading( button, loading, false );
 
@@ -333,6 +360,12 @@
 						tbody.replaceChildren();
 					}
 
+					/**
+					 * Render one header's configuration, target results, and status.
+					 *
+					 * @param {Object} row Audit result for a header.
+					 * @return {void}
+					 */
 					payload.data.rows.forEach( ( row ) => {
 						if ( ! tbody ) {
 							return;
@@ -415,6 +448,11 @@
 							? i18n.auditComplete
 							: i18n.auditInconclusive;
 				} )
+				/**
+				 * Restore the control and show a generic request or rendering error.
+				 *
+				 * @return {void}
+				 */
 				.catch( () => {
 					setLoading( button, loading, false );
 					message.textContent = i18n.auditFailed;
@@ -444,6 +482,12 @@
 			return;
 		}
 
+		const status = document.getElementById(
+			'playful-sparkle-security-headers-csp-analysis-status'
+		);
+		if ( ! status ) {
+			return;
+		}
 		const loading = document.getElementById(
 			'playful-sparkle-security-headers-csp-loading'
 		);
@@ -452,11 +496,14 @@
 		/**
 		 * Submit the AJAX CSP analysis and replace the results container.
 		 *
-		 * @param {MouseEvent} event Click event from the analysis button.
 		 * @return {void}
 		 */
 		button.addEventListener( 'click', function () {
+			if ( button.getAttribute( 'aria-disabled' ) === 'true' ) {
+				return;
+			}
 			setLoading( button, loading, true );
+			status.textContent = '';
 			container.textContent = '';
 
 			const form = new FormData();
@@ -475,25 +522,30 @@
 				body: form,
 			} )
 				.then( ( response ) => response.json() )
+				/**
+				 * Render policy comparisons, parsed directives, and violation counts.
+				 *
+				 * The response's completed flag controls the short status message;
+				 * server-supplied failures can include a message in data.
+				 *
+				 * @param {Object} payload Decoded AJAX response.
+				 * @return {void}
+				 */
 				.then( ( payload ) => {
 					setLoading( button, loading, false );
 
 					if ( ! payload.success ) {
-						const message = document.createElement( 'p' );
-						message.textContent =
+						status.textContent =
 							payload.data && payload.data.message
 								? payload.data.message
 								: i18n.cspAnalysisFailed;
-						container.appendChild( message );
 						return;
 					}
 
 					const data = payload.data;
-					const status = document.createElement( 'p' );
 					status.textContent = data.completed
 						? i18n.cspDetected
 						: i18n.cspInconclusive;
-					container.appendChild( status );
 
 					appendTable(
 						container,
@@ -523,6 +575,13 @@
 					);
 
 					if ( data.policies.length ) {
+						/**
+						 * Render one detected policy's parsed directive table.
+						 *
+						 * @param {Object} policy Detected policy and analysis.
+						 * @param {number} index  Zero-based policy position.
+						 * @return {void}
+						 */
 						data.policies.forEach( ( policy, index ) => {
 							const rows = Object.entries(
 								policy.analysis.directives
@@ -574,13 +633,23 @@
 						] )
 					);
 				} )
+				/**
+				 * Restore the control and announce a generic request or rendering error.
+				 *
+				 * @return {void}
+				 */
 				.catch( () => {
 					setLoading( button, loading, false );
-					container.textContent = i18n.cspAnalysisFailed;
+					status.textContent = i18n.cspAnalysisFailed;
 				} );
 		} );
 	}
 
+	/**
+	 * Initialize the controls belonging to the current admin tab after DOM load.
+	 *
+	 * @return {void}
+	 */
 	document.addEventListener( 'DOMContentLoaded', function () {
 		initPermissionsPolicyControls();
 		initCspPresets();

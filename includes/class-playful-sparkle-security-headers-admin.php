@@ -12,7 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers and renders the plugin's administration pages.
+ * Registers and renders settings pages, notices, and diagnostic AJAX actions.
+ *
+ * Diagnostic endpoints require an administrator capability and nonce and
+ * perform bounded same-origin HTTP requests before returning JSON.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
  */
 final class Admin {
 
@@ -43,7 +48,7 @@ final class Admin {
 		}
 
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! in_array( $tab, array( 'dashboard', 'settings', 'csp', 'notifications' ), true ) ) {
+		if ( ! in_array( $tab, array( 'dashboard', 'settings', 'delivery', 'csp', 'notifications' ), true ) ) {
 			return;
 		}
 
@@ -60,7 +65,7 @@ final class Admin {
 		}
 
 		// Dashboard uses diagnostics, Settings uses permissions controls, and CSP uses presets.
-		if ( 'notifications' === $tab ) {
+		if ( in_array( $tab, array( 'delivery', 'notifications' ), true ) ) {
 			return;
 		}
 
@@ -297,7 +302,10 @@ final class Admin {
 	}
 
 	/**
-	 * Run the on-demand server-header delivery audit.
+	 * Run the capability- and nonce-protected delivery audit AJAX action.
+	 *
+	 * Probes the frontend and a static asset, compares their response headers
+	 * with configured values, and sends a JSON result or error.
 	 *
 	 * @return void
 	 */
@@ -434,10 +442,13 @@ final class Admin {
 	}
 
 	/**
-	 * Perform one bounded same-origin response-header request.
+	 * Perform one bounded response-header request to a validated same-origin URL.
+	 *
+	 * Uses a five-second timeout, disables redirects, and limits response size.
+	 * Transport errors and non-success HTTP responses are returned as results.
 	 *
 	 * @param string $url Target URL.
-	 * @return array<string,mixed>
+	 * @return array<string,mixed> Result with ok, headers, and error fields.
 	 */
 	private static function bounded_same_origin_request( string $url ): array {
 		$response = wp_safe_remote_get(
@@ -676,7 +687,13 @@ final class Admin {
 			}
 		}
 
-		return array_values( array_filter( $values, static function ( $value ) {
+		return array_values( array_filter( $values, /**
+		 * Keep only nonempty header values.
+		 *
+		 * @param string $value Trimmed response header value.
+		 * @return bool Whether the value is nonempty.
+		 */
+		static function ( $value ) {
 			return '' !== $value;
 		} ) );
 	}
@@ -744,7 +761,10 @@ final class Admin {
 	}
 
 	/**
-	 * Analyze configured and detected CSP policies on demand.
+	 * Analyze configured and detected CSP policies via a protected AJAX action.
+	 *
+	 * Returns configured and separately detected policies, recommendations,
+	 * and retained violation counts as JSON after a bounded frontend request.
 	 *
 	 * @return void
 	 */
@@ -830,13 +850,9 @@ final class Admin {
 				);
 			}
 
-			++$violations[ $key ]['occurrences'];
-
-			if ( 'enforce' === $report['disposition'] ) {
-				++$violations[ $key ]['enforce_count'];
-			} else {
-				++$violations[ $key ]['report_count'];
-			}
+			$violations[ $key ]['enforce_count'] += $report['enforce_count'];
+			$violations[ $key ]['report_count'] += $report['report_count'];
+			$violations[ $key ]['occurrences'] += $report['enforce_count'] + $report['report_count'];
 		}
 
 		$violations = array_values( $violations );
@@ -1064,9 +1080,10 @@ final class Admin {
 				<button type="button" class="button button-primary" id="playful-sparkle-security-headers-run-csp-analysis">
 					<?php esc_html_e( 'Analyze CSP', 'playful-sparkle-security-headers' ); ?>
 				</button>
-				<span id="playful-sparkle-security-headers-csp-loading" class="spinner" aria-live="polite"></span>
+				<span id="playful-sparkle-security-headers-csp-loading" class="spinner" aria-hidden="true"></span>
 			</p>
-			<div id="playful-sparkle-security-headers-csp-analysis-results" aria-live="polite"></div>
+			<p id="playful-sparkle-security-headers-csp-analysis-status" aria-live="polite"></p>
+			<div id="playful-sparkle-security-headers-csp-analysis-results"></div>
 		</section>
 
 		<section class="playful-sparkle-security-headers-limitations" aria-labelledby="playful-sparkle-security-headers-limitations-heading">
@@ -1181,21 +1198,23 @@ final class Admin {
 
 		<?php if ( ! empty( $environment['automatic_supported'] ) ) : ?>
 			<?php if ( ! empty( $status['active'] ) ) : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
-					<input type="hidden" name="action" value="playful_sparkle_security_headers_apply_server_delivery">
-					<?php wp_nonce_field( 'playful_sparkle_security_headers_apply_server_delivery' ); ?>
-					<?php submit_button( __( 'Rebuild server rules now', 'playful-sparkle-security-headers' ), 'primary', 'submit', false ); ?>
-				</form>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
-					<input type="hidden" name="action" value="playful_sparkle_security_headers_verify_server_delivery">
-					<?php wp_nonce_field( 'playful_sparkle_security_headers_verify_server_delivery' ); ?>
-					<?php submit_button( __( 'Verify current rules', 'playful-sparkle-security-headers' ), 'secondary', 'submit', false ); ?>
-				</form>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
-					<input type="hidden" name="action" value="playful_sparkle_security_headers_remove_server_delivery">
-					<?php wp_nonce_field( 'playful_sparkle_security_headers_remove_server_delivery' ); ?>
-					<?php submit_button( __( 'Remove server-level rules and use PHP delivery', 'playful-sparkle-security-headers' ), 'delete', 'submit', false ); ?>
-				</form>
+				<div class="playful-sparkle-security-headers-actions playful-sparkle-security-headers-delivery-actions">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
+						<input type="hidden" name="action" value="playful_sparkle_security_headers_apply_server_delivery">
+						<?php wp_nonce_field( 'playful_sparkle_security_headers_apply_server_delivery' ); ?>
+						<?php submit_button( __( 'Rebuild server rules now', 'playful-sparkle-security-headers' ), 'primary', 'submit', false ); ?>
+					</form>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
+						<input type="hidden" name="action" value="playful_sparkle_security_headers_verify_server_delivery">
+						<?php wp_nonce_field( 'playful_sparkle_security_headers_verify_server_delivery' ); ?>
+						<?php submit_button( __( 'Verify current rules', 'playful-sparkle-security-headers' ), 'secondary', 'submit', false ); ?>
+					</form>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="playful-sparkle-security-headers-delivery-action">
+						<input type="hidden" name="action" value="playful_sparkle_security_headers_remove_server_delivery">
+						<?php wp_nonce_field( 'playful_sparkle_security_headers_remove_server_delivery' ); ?>
+						<?php submit_button( __( 'Remove server-level rules and use PHP delivery', 'playful-sparkle-security-headers' ), 'delete', 'submit', false ); ?>
+					</form>
+				</div>
 			<?php else : ?>
 				<div class="notice notice-warning inline playful-sparkle-security-headers-delivery-warning"><p><?php esc_html_e( 'Applying this option changes the root .htaccess file. The plugin will preserve unrelated content and roll back if its verification request fails. Review your backup and hosting access before proceeding.', 'playful-sparkle-security-headers' ); ?></p></div>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -1332,6 +1351,7 @@ final class Admin {
 								);
 							foreach ( $permission_features as $feature => $label ) :
 								$is_blocked = self::permission_feature_is_blocked( $settings['permissions_policy'], $feature );
+								$is_custom = self::permission_feature_has_custom_allowlist( $settings['permissions_policy'], $feature );
 								?>
 								<li>
 									<button
@@ -1339,14 +1359,11 @@ final class Admin {
 										class="button button-secondary<?php echo $is_blocked ? ' active' : ''; ?>"
 										id="<?php echo esc_attr( 'playful-sparkle-security-headers-permission-' . $feature ); ?>"
 										data-playful-sparkle-security-headers-permission-feature="<?php echo esc_attr( $feature ); ?>"
-										data-label="<?php echo esc_attr( $label ); ?>"
-										data-blocked-label="<?php echo esc_attr( sprintf( /* translators: %s: browser feature label. */ __( '%s (blocked)', 'playful-sparkle-security-headers' ), $label ) ); ?>"
-										data-custom-label="<?php echo esc_attr( sprintf( /* translators: %s: browser feature label. */ __( '%s (custom allowlist)', 'playful-sparkle-security-headers' ), $label ) ); ?>"
-										aria-label="<?php echo esc_attr( $is_blocked ? sprintf( /* translators: %s: browser feature label. */ __( '%s (blocked)', 'playful-sparkle-security-headers' ), $label ) : $label ); ?>"
 										aria-pressed="<?php echo $is_blocked ? 'true' : 'false'; ?>"
+										aria-disabled="<?php echo $is_custom ? 'true' : 'false'; ?>"
 										aria-describedby="playful-sparkle-security-headers-permissions-help"
 									>
-										<?php echo esc_html( $feature ); ?>
+										<?php echo esc_html( $label ); ?>
 									</button>
 								</li>
 							<?php endforeach; ?>
@@ -1431,6 +1448,8 @@ final class Admin {
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Subdomains and preload', 'playful-sparkle-security-headers' ); ?></th>
 						<td>
+							<fieldset>
+							<legend><?php esc_html_e( 'Subdomains and preload', 'playful-sparkle-security-headers' ); ?></legend>
 							<?php self::hidden_checkbox( 'hsts_include_subdomains', $settings ); ?>
 							<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[hsts_include_subdomains]" value="1" <?php checked( $settings['hsts_include_subdomains'] ); ?>> <?php esc_html_e( 'Include all subdomains', 'playful-sparkle-security-headers' ); ?></label>
 							<p class="description"><?php esc_html_e( 'Enable only when every current and future subdomain supports HTTPS with a valid certificate.', 'playful-sparkle-security-headers' ); ?></p>
@@ -1438,6 +1457,7 @@ final class Admin {
 							<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[hsts_preload]" value="1" <?php checked( $settings['hsts_preload'] ); ?>> <?php esc_html_e( 'Add the preload directive', 'playful-sparkle-security-headers' ); ?></label><br>
 							<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION_NAME ); ?>[hsts_preload_confirm]" value="1" <?php checked( $settings['hsts_preload'] ); ?>> <?php esc_html_e( 'I confirm that all subdomains support HTTPS and I understand preload removal can take time.', 'playful-sparkle-security-headers' ); ?></label>
 							<p class="description"><?php esc_html_e( 'Preload requires at least one year of max-age and includeSubDomains. Adding this token does not submit your domain to browser preload lists.', 'playful-sparkle-security-headers' ); ?> <a href="https://hstspreload.org/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Read the HSTS preload requirements', 'playful-sparkle-security-headers' ); ?></a>.</p>
+							</fieldset>
 						</td>
 					</tr>
 				</tbody>
@@ -1479,7 +1499,6 @@ final class Admin {
 								<option value="optimal"><?php esc_html_e( 'Optimal baseline — balanced HTTPS compatibility', 'playful-sparkle-security-headers' ); ?></option>
 								<option value="reset"><?php esc_html_e( 'Reset — clear the policy and disable CSP', 'playful-sparkle-security-headers' ); ?></option>
 							</select>
-							<button type="button" class="button" id="playful-sparkle-security-headers-apply-csp-preset"><?php esc_html_e( 'Apply preset', 'playful-sparkle-security-headers' ); ?></button>
 							<p class="description"><?php esc_html_e( 'There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically.', 'playful-sparkle-security-headers' ); ?></p>
 						</td>
 					</tr>
@@ -1546,7 +1565,7 @@ final class Admin {
 		<h2><?php esc_html_e( 'Email notifications', 'playful-sparkle-security-headers' ); ?></h2>
 		<p><?php esc_html_e( 'Notifications use the WordPress mail system configured by your site. No external monitoring account or paid service is required.', 'playful-sparkle-security-headers' ); ?></p>
 
-		<form method="post" action="options.php">
+		<form id="playful-sparkle-security-headers-notification-settings" method="post" action="options.php">
 			<?php settings_fields( Settings::OPTION_GROUP ); ?>
 			<table class="form-table" role="presentation">
 				<tbody>
@@ -1564,14 +1583,16 @@ final class Admin {
 					</tr>
 				</tbody>
 			</table>
-			<?php submit_button( __( 'Save notification settings', 'playful-sparkle-security-headers' ) ); ?>
 		</form>
 
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="playful_sparkle_security_headers_send_test_email">
-			<?php wp_nonce_field( 'playful_sparkle_security_headers_send_test_email' ); ?>
-			<?php submit_button( __( 'Send test email', 'playful-sparkle-security-headers' ), 'secondary', 'submit', false ); ?>
-		</form>
+		<div class="playful-sparkle-security-headers-actions playful-sparkle-security-headers-notification-actions">
+			<button type="submit" class="button button-primary" form="playful-sparkle-security-headers-notification-settings" name="submit"><?php esc_html_e( 'Save notification settings', 'playful-sparkle-security-headers' ); ?></button>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="playful_sparkle_security_headers_send_test_email">
+				<?php wp_nonce_field( 'playful_sparkle_security_headers_send_test_email' ); ?>
+				<?php submit_button( __( 'Send test email', 'playful-sparkle-security-headers' ), 'secondary', 'submit', false ); ?>
+			</form>
+		</div>
 
 		<hr>
 		<h2 id="recent-csp-reports" class="playful-sparkle-security-headers-reports-heading"><?php esc_html_e( 'Recent CSP reports', 'playful-sparkle-security-headers' ); ?></h2>
@@ -1754,6 +1775,22 @@ final class Admin {
 			}
 		}
 
+		return false;
+	}
+
+	/**
+	 * Determine whether a feature has a nonempty custom allowlist.
+	 *
+	 * @param string $policy Sanitized Permissions-Policy.
+	 * @param string $feature Feature identifier.
+	 * @return bool
+	 */
+	private static function permission_feature_has_custom_allowlist( string $policy, string $feature ): bool {
+		foreach ( explode( ',', $policy ) as $directive ) {
+			if ( preg_match( '/^\s*' . preg_quote( $feature, '/' ) . '\s*=\s*\(([^()]*)\)\s*$/iD', $directive, $matches ) ) {
+				return '' !== trim( $matches[1] );
+			}
+		}
 		return false;
 	}
 

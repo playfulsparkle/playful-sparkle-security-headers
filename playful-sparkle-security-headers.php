@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Playful Sparkle Security Headers
  * Description: Manage modern HTTP security headers, HSTS and Content Security Policy with cautious defaults.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Playful Sparkle
@@ -33,7 +33,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.5');
+define('PLAYFUL_SPARKLE_SECURITY_HEADERS_VERSION', '1.0.6');
 define('PLAYFUL_SPARKLE_SECURITY_HEADERS_FILE', __FILE__);
 define('PLAYFUL_SPARKLE_SECURITY_HEADERS_DIR', plugin_dir_path(__FILE__));
 
@@ -82,7 +82,10 @@ function maybe_load_bundled_translations(): void
 add_action('init', __NAMESPACE__ . '\\maybe_load_bundled_translations', 0);
 
 /**
- * Initialize the plugin services.
+ * Initialize services on plugins_loaded.
+ *
+ * Runs pending legacy migration, registers response, delivery, and report
+ * hooks, and loads administrative hooks only in an admin request.
  *
  * @return void
  */
@@ -102,3 +105,4 @@ add_action('plugins_loaded', __NAMESPACE__ . '\\init');
 
 register_activation_hook(__FILE__, array(Settings::class, 'activate'));
 register_deactivation_hook(__FILE__, array(Server_Delivery::class, 'deactivate'));
+register_deactivation_hook(__FILE__, array(Reports::class, 'deactivate'));

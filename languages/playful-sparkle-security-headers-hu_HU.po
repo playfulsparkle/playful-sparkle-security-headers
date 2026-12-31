@@ -1,26 +1,27 @@
 # Copyright (C) 2026 Playful Sparkle
 # This file is distributed under the GPL-2.0-or-later.
+#
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu_HU\n"
 "Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
 "Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
-"Language: hu_HU\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-12-31T08:48:57+00:00\n"
 "POT-Creation-Date: 2026-12-30T08:48:48+00:00\n"
-"Project-Id-Version: Playful Sparkle Security Headers 1.0.5\n"
+"Project-Id-Version: Playful Sparkle Security Headers 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-security-headers\n"
 "X-Domain: playful-sparkle-security-headers\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: playful-sparkle-security-headers.php:3
-#: includes/class-playful-sparkle-security-headers-admin.php:141
-#: includes/class-playful-sparkle-security-headers-admin.php:142
-#: includes/class-playful-sparkle-security-headers-admin.php:187
-#: includes/class-playful-sparkle-security-headers-admin.php:218
+#: includes/class-playful-sparkle-security-headers-admin.php:147
+#: includes/class-playful-sparkle-security-headers-admin.php:148
+#: includes/class-playful-sparkle-security-headers-admin.php:193
+#: includes/class-playful-sparkle-security-headers-admin.php:224
 msgid "Playful Sparkle Security Headers"
 msgstr "Playful Sparkle Security Headers"
 
@@ -44,1417 +45,1467 @@ msgstr "Playful Sparkle"
 msgid "https://playfulsparkle.com/"
 msgstr "https://playfulsparkle.com/"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:91
+#: includes/class-playful-sparkle-security-headers-admin.php:96
 msgid "The delivery audit could not be completed."
 msgstr "A kézbesítési auditot nem sikerült befejezni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:92
-#: includes/class-playful-sparkle-security-headers-admin.php:1026
+#: includes/class-playful-sparkle-security-headers-admin.php:97
+#: includes/class-playful-sparkle-security-headers-admin.php:1062
 msgid "Header or policy"
 msgstr "Fejléc vagy házirend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:93
-#: includes/class-playful-sparkle-security-headers-admin.php:1027
+#: includes/class-playful-sparkle-security-headers-admin.php:98
+#: includes/class-playful-sparkle-security-headers-admin.php:1063
 msgid "Plugin configuration"
 msgstr "Bővítmény konfigurációja"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:94
-#: includes/class-playful-sparkle-security-headers-admin.php:1028
+#: includes/class-playful-sparkle-security-headers-admin.php:99
+#: includes/class-playful-sparkle-security-headers-admin.php:1064
 msgid "Configured value"
 msgstr "Beállított érték"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:95
+#: includes/class-playful-sparkle-security-headers-admin.php:100
 msgid "Enabled"
 msgstr "Engedélyezve"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:96
+#: includes/class-playful-sparkle-security-headers-admin.php:101
 msgid "Disabled"
 msgstr "Letiltva"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:97
+#: includes/class-playful-sparkle-security-headers-admin.php:102
 msgid "Not detected"
 msgstr "Nem észlelhető"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:98
+#: includes/class-playful-sparkle-security-headers-admin.php:103
 msgid "Frontend"
 msgstr "Frontend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:99
+#: includes/class-playful-sparkle-security-headers-admin.php:104
 msgid "Static asset"
 msgstr "Statikus erőforrás"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:100
+#: includes/class-playful-sparkle-security-headers-admin.php:105
 msgid "Matching value"
 msgstr "Egyező érték"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:101
+#: includes/class-playful-sparkle-security-headers-admin.php:106
 msgid "Header missing"
 msgstr "Hiányzó fejléc"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:102
+#: includes/class-playful-sparkle-security-headers-admin.php:107
 msgid "Mismatched value"
 msgstr "Eltérő érték"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:103
+#: includes/class-playful-sparkle-security-headers-admin.php:108
 msgid "Conflicting values"
 msgstr "Ellentmondó értékek"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:104
+#: includes/class-playful-sparkle-security-headers-admin.php:109
 msgid "Verification inconclusive"
 msgstr "A vizsgálat nem egyértelmű"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:105
+#: includes/class-playful-sparkle-security-headers-admin.php:110
 msgid "Configured policy present with additional policies"
 msgstr "A beállított házirend további házirendekkel együtt van jelen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:106
+#: includes/class-playful-sparkle-security-headers-admin.php:111
 msgid "Scan completed for the frontend and representative static asset."
 msgstr "A frontend és egy jellemző statikus erőforrás vizsgálata befejeződött."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:107
+#: includes/class-playful-sparkle-security-headers-admin.php:112
 msgid "Scan completed with one or more inconclusive targets."
 msgstr "A vizsgálat egy vagy több nem egyértelműen ellenőrizhető céllal fejeződött be."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:108
+#: includes/class-playful-sparkle-security-headers-admin.php:113
 msgid "CSP analysis could not be completed."
 msgstr "A CSP-elemzést nem sikerült befejezni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:109
+#: includes/class-playful-sparkle-security-headers-admin.php:115
 msgid "CSP response headers were detected successfully."
 msgstr "A CSP válaszfejlécek észlelése sikeres volt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:110
+#: includes/class-playful-sparkle-security-headers-admin.php:116
 msgid "CSP detection was inconclusive because the frontend request failed."
 msgstr "A CSP észlelése nem volt egyértelmű, mert a frontend-kérés sikertelen volt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:111
+#: includes/class-playful-sparkle-security-headers-admin.php:117
 msgid "CSP policy comparison"
 msgstr "CSP-házirend összehasonlítása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:112
-#: includes/class-playful-sparkle-security-headers-admin.php:1521
+#: includes/class-playful-sparkle-security-headers-admin.php:118
+#: includes/class-playful-sparkle-security-headers-admin.php:1562
 msgid "Disposition"
 msgstr "Rendelkezés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:113
+#: includes/class-playful-sparkle-security-headers-admin.php:119
 msgid "Configured or detected"
 msgstr "Beállítva vagy észlelve"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:114
+#: includes/class-playful-sparkle-security-headers-admin.php:120
 msgid "Policy"
 msgstr "Házirend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:115
+#: includes/class-playful-sparkle-security-headers-admin.php:121
 msgid "Configured"
 msgstr "Beállítva"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:116
+#: includes/class-playful-sparkle-security-headers-admin.php:122
 msgid "Detected"
 msgstr "Észlelve"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:117
+#: includes/class-playful-sparkle-security-headers-admin.php:123
 msgid "Enforce"
 msgstr "Kényszerítés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:118
+#: includes/class-playful-sparkle-security-headers-admin.php:124
 msgid "Report-Only"
 msgstr "Csak jelentés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:119
-#: includes/class-playful-sparkle-security-headers-admin.php:1077
-#: includes/class-playful-sparkle-security-headers-admin.php:1082
-#: includes/class-playful-sparkle-security-headers-admin.php:1083
+#: includes/class-playful-sparkle-security-headers-admin.php:125
+#: includes/class-playful-sparkle-security-headers-admin.php:1114
+#: includes/class-playful-sparkle-security-headers-admin.php:1119
+#: includes/class-playful-sparkle-security-headers-admin.php:1120
 msgid "Not configured"
 msgstr "Nincs beállítva"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:120
+#: includes/class-playful-sparkle-security-headers-admin.php:126
 msgid "(directive without sources)"
 msgstr "(források nélküli direktíva)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:121
+#: includes/class-playful-sparkle-security-headers-admin.php:127
 msgid "Parsed directives"
 msgstr "Feldolgozott direktívák"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:122
-#: includes/class-playful-sparkle-security-headers-admin.php:1518
+#: includes/class-playful-sparkle-security-headers-admin.php:128
+#: includes/class-playful-sparkle-security-headers-admin.php:1559
 msgid "Directive"
 msgstr "Direktíva"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:123
+#: includes/class-playful-sparkle-security-headers-admin.php:129
 msgid "Sources"
 msgstr "Források"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:124
+#: includes/class-playful-sparkle-security-headers-admin.php:130
 msgid "Recommendations"
 msgstr "Javaslatok"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:125
+#: includes/class-playful-sparkle-security-headers-admin.php:131
 msgid "Recommendation"
 msgstr "Javaslat"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:126
+#: includes/class-playful-sparkle-security-headers-admin.php:132
 msgid "Collected CSP violations"
 msgstr "Rögzített CSP-sértések"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:127
-#: includes/class-playful-sparkle-security-headers-admin.php:1519
+#: includes/class-playful-sparkle-security-headers-admin.php:133
+#: includes/class-playful-sparkle-security-headers-admin.php:1560
 msgid "Blocked origin"
 msgstr "Blokkolt eredet"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:128
+#: includes/class-playful-sparkle-security-headers-admin.php:134
 msgid "Occurrences"
 msgstr "Előfordulások"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:160
-#: includes/class-playful-sparkle-security-headers-admin.php:203
+#: includes/class-playful-sparkle-security-headers-admin.php:166
+#: includes/class-playful-sparkle-security-headers-admin.php:209
 msgid "Dashboard"
 msgstr "Vezérlőpult"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:165
-#: includes/class-playful-sparkle-security-headers-admin.php:204
+#: includes/class-playful-sparkle-security-headers-admin.php:171
+#: includes/class-playful-sparkle-security-headers-admin.php:210
 msgid "Settings"
 msgstr "Beállítások"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:184
+#: includes/class-playful-sparkle-security-headers-admin.php:190
 msgid "Playful Sparkle Security Headers can receive Content Security Policy violation reports from visitors’ browsers when CSP reporting is enabled. The plugin stores a limited summary containing the document origin, blocked origin, directive, disposition and timestamp. It does not store the raw report payload or the visitor IP address in report records. A short-lived keyed hash derived from the remote address may be used for rate limiting. Reports remain on this WordPress site until an administrator clears them or newer reports displace them; the plugin stores no more than 100 records. If email notifications are enabled, a summary may be sent to the email address configured by the administrator using the site’s WordPress mail system. When an administrator explicitly enables Apache/LiteSpeed server-level delivery, the plugin stores the original .htaccess file contents in a non-autoloaded WordPress option so it can safely restore the file later. This backup remains until server-level delivery is removed or the plugin is uninstalled; if automatic cleanup fails, the backup is retained for manual recovery."
 msgstr "A Playful Sparkle Security Headers engedélyezett CSP-jelentésküldés esetén fogadhat Content Security Policy-sértésekről szóló jelentéseket a látogatók böngészőiből. A bővítmény korlátozott összefoglalót tárol, amely tartalmazza a dokumentum eredetét, a blokkolt eredetet, a direktívát, a rendelkezést és az időbélyeget. A nyers jelentésadatokat és a látogató IP-címét nem tárolja a jelentésrekordokban. A sebességkorlátozáshoz felhasználható a távoli címből származtatott, rövid élettartamú, kulcsolt hash. A jelentések ezen a WordPress-webhelyen maradnak, amíg egy adminisztrátor nem törli őket, vagy az újabb jelentések ki nem szorítják a régieket. A bővítmény legfeljebb 100 rekordot tárol. E-mailes értesítések engedélyezése esetén az összefoglaló elküldhető az adminisztrátor által megadott e-mail-címre a webhely WordPress levelezőrendszerén keresztül. Amikor az adminisztrátor kifejezetten engedélyezi az Apache/LiteSpeed szerveroldali kézbesítést, a bővítmény az eredeti .htaccess fájl tartalmát egy automatikusan be nem töltött WordPress-beállításban menti el, hogy később biztonságosan visszaállíthassa a fájlt. Ez a biztonsági másolat a szerveroldali kézbesítés eltávolításáig vagy a bővítmény törléséig megmarad. Ha az automatikus takarítás sikertelen, a biztonsági másolat manuális helyreállításhoz továbbra is rendelkezésre áll."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:199
+#: includes/class-playful-sparkle-security-headers-admin.php:205
 msgid "You do not have permission to access this page."
 msgstr "Nincs jogosultságod az oldal megtekintéséhez."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:205
+#: includes/class-playful-sparkle-security-headers-admin.php:211
 msgid "Delivery"
 msgstr "Kézbesítés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:206
-#: includes/class-playful-sparkle-security-headers-admin.php:1441
+#: includes/class-playful-sparkle-security-headers-admin.php:212
+#: includes/class-playful-sparkle-security-headers-admin.php:1479
 msgid "Content Security Policy"
 msgstr "Content Security Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:207
+#: includes/class-playful-sparkle-security-headers-admin.php:213
 msgid "Notifications"
 msgstr "Értesítések"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:208
+#: includes/class-playful-sparkle-security-headers-admin.php:214
 msgid "FAQ"
 msgstr "GYIK"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:219
+#: includes/class-playful-sparkle-security-headers-admin.php:225
 msgid "Manage HTTP security headers with clear controls, cautious defaults and local Content Security Policy reporting."
 msgstr "Kezeld a HTTP biztonsági fejléceket átlátható vezérlőkkel, körültekintő alapbeállításokkal és helyi Content Security Policy-jelentésekkel."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:234
+#: includes/class-playful-sparkle-security-headers-admin.php:240
 msgid "of the listed header policies are enabled in this plugin."
 msgstr "a felsorolt fejléc-házirendek közül engedélyezve van ebben a bővítményben."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:239
+#: includes/class-playful-sparkle-security-headers-admin.php:245
 msgid "HTTPS was not detected for this request."
 msgstr "A kérésnél nem észlelhető HTTPS."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:239
+#: includes/class-playful-sparkle-security-headers-admin.php:245
 msgid "HSTS will not be sent unless WordPress recognizes the current request as HTTPS. If TLS terminates at a reverse proxy, configure WordPress and the trusted proxy correctly. Do not solve this by trusting arbitrary forwarded headers."
 msgstr "A HSTS-fejlécet csak akkor küldi el a bővítmény, ha a WordPress HTTPS-kérésként ismeri fel az aktuális kérést. Ha a TLS-kapcsolat egy reverse proxynál ér véget, megfelelően konfiguráld a WordPresst és a megbízható proxyt. Ne úgy oldd meg a problémát, hogy tetszőleges továbbított fejlécekben bízol meg."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:244
+#: includes/class-playful-sparkle-security-headers-admin.php:250
 msgid "Playful Sparkle Security Headers sections"
 msgstr "Playful Sparkle Security Headers szakaszai"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:308
+#: includes/class-playful-sparkle-security-headers-admin.php:317
 msgid "You are not allowed to perform this scan."
 msgstr "Nincs jogosultságod a vizsgálat futtatásához."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:320
+#: includes/class-playful-sparkle-security-headers-admin.php:329
 msgid "The target origin could not be validated."
 msgstr "A cél eredetét nem sikerült ellenőrizni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:370
-#: includes/class-playful-sparkle-security-headers-admin.php:571
+#: includes/class-playful-sparkle-security-headers-admin.php:379
+#: includes/class-playful-sparkle-security-headers-admin.php:595
 msgid "Inconclusive because verification could not be completed"
 msgstr "Nem egyértelmű, mert az ellenőrzés nem fejeződött be"
 
 #. translators: %d: HTTP redirect status code.
-#: includes/class-playful-sparkle-security-headers-admin.php:463
+#: includes/class-playful-sparkle-security-headers-admin.php:481
 #, php-format
 msgid "The target returned HTTP redirect status %d. Redirects are not followed during verification."
 msgstr "A cél %d HTTP-átirányítási állapotkódot adott vissza. Az ellenőrzés során a rendszer nem követi az átirányításokat."
 
 #. translators: %d: HTTP status code.
-#: includes/class-playful-sparkle-security-headers-admin.php:475
+#: includes/class-playful-sparkle-security-headers-admin.php:493
 #, php-format
 msgid "The target returned HTTP status %d."
 msgstr "A cél %d HTTP-állapotkódot adott vissza."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:510
+#: includes/class-playful-sparkle-security-headers-admin.php:528
 msgid "Verification failed."
 msgstr "Az ellenőrzés nem sikerült."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:583
+#: includes/class-playful-sparkle-security-headers-admin.php:607
 msgid "Enabled and matching, with additional policies detected"
 msgstr "Engedélyezve és egyezik, további házirendek is észlelhetők"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:588
+#: includes/class-playful-sparkle-security-headers-admin.php:612
 msgid "Enabled and detected with matching value"
 msgstr "Engedélyezve, és az észlelt érték megegyezik"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:595
+#: includes/class-playful-sparkle-security-headers-admin.php:619
 msgid "Enabled with a mismatched or conflicting value"
 msgstr "Engedélyezve, de eltérő vagy ellentmondó értékkel"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:602
+#: includes/class-playful-sparkle-security-headers-admin.php:626
 msgid "Enabled and matching on the frontend only"
 msgstr "Engedélyezve, és csak a frontend esetében egyezik"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:609
+#: includes/class-playful-sparkle-security-headers-admin.php:633
 msgid "Enabled and matching on the static asset only"
 msgstr "Engedélyezve, és csak a statikus erőforrás esetében egyezik"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:616
+#: includes/class-playful-sparkle-security-headers-admin.php:640
 msgid "Enabled but not detected"
 msgstr "Engedélyezve, de nem észlelhető"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:622
+#: includes/class-playful-sparkle-security-headers-admin.php:646
 msgid "Enabled with a mismatched value"
 msgstr "Engedélyezve, de eltérő értékkel"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:631
+#: includes/class-playful-sparkle-security-headers-admin.php:655
 msgid "Disabled but detected externally"
 msgstr "Letiltva, de külsőleg észlelhető"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:635
+#: includes/class-playful-sparkle-security-headers-admin.php:659
 msgid "Disabled and not detected"
 msgstr "Letiltva és nem észlelhető"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:743
+#: includes/class-playful-sparkle-security-headers-admin.php:776
 msgid "You are not allowed to perform this analysis."
 msgstr "Nincs jogosultságod az elemzés futtatásához."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:749
+#: includes/class-playful-sparkle-security-headers-admin.php:782
 msgid "The WordPress origin could not be validated."
 msgstr "A WordPress eredetét nem sikerült ellenőrizni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:779
+#: includes/class-playful-sparkle-security-headers-admin.php:812
 msgid "CSP is not configured or enabled. Start in Report-Only mode and validate violations before enforcement."
 msgstr "A CSP nincs beállítva vagy engedélyezve. Kezdd Report-Only módban, és a kényszerítés előtt ellenőrizd a jelentett szabálysértéseket."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:781
+#: includes/class-playful-sparkle-security-headers-admin.php:814
 msgid "The configured policy is Report-Only; it does not block resources and provides monitoring only."
 msgstr "A beállított házirend Report-Only módban működik. Nem blokkol erőforrásokat, csak monitorozásra szolgál."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:783
+#: includes/class-playful-sparkle-security-headers-admin.php:816
 msgid "The configured policy is enforced. Confirm that Report-Only testing covered your critical workflows first."
 msgstr "A beállított házirend kényszerítve van. Előbb győződj meg arról, hogy a Report-Only tesztelés a kritikus munkafolyamatokat is lefedte."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:787
+#: includes/class-playful-sparkle-security-headers-admin.php:820
 msgid "Enforced and Report-Only CSP policies are both present. Test the difference carefully because enforced policies can block resources independently."
 msgstr "Kényszerített és Report-Only CSP-házirendek egyaránt jelen vannak. Alaposan teszteld a különbséget, mert a kényszerített házirendek egymástól függetlenül is blokkolhatnak erőforrásokat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:791
+#: includes/class-playful-sparkle-security-headers-admin.php:824
 msgid "Multiple enforced CSP policy instances were detected. Browser enforcement combines them and duplicate restrictions can block resources unexpectedly."
 msgstr "Több kényszerített CSP-házirendpéldányt észleltünk. A böngészők együttesen érvényesítik őket, az ismétlődő korlátozások pedig váratlanul blokkolhatják az erőforrásokat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:795
+#: includes/class-playful-sparkle-security-headers-admin.php:828
 msgid "Multiple Report-Only CSP policy instances were detected. They are preserved separately and should not be interpreted as enforced protection."
 msgstr "Több Report-Only CSP-házirendpéldányt észleltünk. Ezeket külön őrizzük meg, és nem szabad őket kényszerített védelemként értelmezni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:807
-#: includes/class-playful-sparkle-security-headers-admin.php:808
-#: includes/class-playful-sparkle-security-headers-reports.php:508
-#: includes/class-playful-sparkle-security-headers-reports.php:513
-#: includes/class-playful-sparkle-security-headers-reports.php:518
+#: includes/class-playful-sparkle-security-headers-admin.php:840
+#: includes/class-playful-sparkle-security-headers-admin.php:841
+#: includes/class-playful-sparkle-security-headers-reports.php:697
+#: includes/class-playful-sparkle-security-headers-reports.php:702
+#: includes/class-playful-sparkle-security-headers-reports.php:707
 msgid "Not supplied"
 msgstr "Nincs megadva"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:903
+#: includes/class-playful-sparkle-security-headers-admin.php:939
 msgid "Consider adding default-src as a restrictive fallback for resource types not otherwise defined."
 msgstr "Érdemes a default-src direktívát korlátozó tartalékként megadni azokhoz az erőforrástípusokhoz, amelyekre nincs külön szabály."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:907
+#: includes/class-playful-sparkle-security-headers-admin.php:943
 msgid "Consider adding object-src 'none' to block legacy plugins."
 msgstr "Érdemes hozzáadni az object-src 'none' direktívát az elavult bővítmények blokkolásához."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:911
+#: includes/class-playful-sparkle-security-headers-admin.php:947
 msgid "Consider adding base-uri 'self' or 'none' to restrict base tag injection."
 msgstr "Érdemes hozzáadni a base-uri 'self' vagy 'none' direktívát a base tagek beszúrásának korlátozásához."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:915
+#: includes/class-playful-sparkle-security-headers-admin.php:951
 msgid "Consider adding frame-ancestors to explicitly control embedding."
 msgstr "Érdemes hozzáadni a frame-ancestors direktívát a beágyazás kifejezett szabályozásához."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:919
+#: includes/class-playful-sparkle-security-headers-admin.php:955
 msgid "Consider adding form-action to restrict form submission destinations."
 msgstr "Érdemes hozzáadni a form-action direktívát az űrlapok beküldési céljainak korlátozásához."
 
 #. translators: %s: comma-separated CSP directive names.
-#: includes/class-playful-sparkle-security-headers-admin.php:925
+#: includes/class-playful-sparkle-security-headers-admin.php:961
 #, php-format
 msgid "Duplicate directives were found: %s. Remove duplicates to avoid ambiguous policy results."
 msgstr "Ismétlődő direktívák találhatók: %s. Távolítsd el az ismétlődéseket, hogy elkerüld a házirend félreérthető eredményeit."
 
 #. translators: %s: potentially unsafe CSP source expressions.
-#: includes/class-playful-sparkle-security-headers-admin.php:933
+#: includes/class-playful-sparkle-security-headers-admin.php:969
 #, php-format
 msgid "Potentially unsafe CSP expressions were found: %s."
 msgstr "Potenciálisan nem biztonságos CSP-kifejezések találhatók: %s."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:958
+#: includes/class-playful-sparkle-security-headers-admin.php:994
 msgid "Stored CSP reports were cleared."
 msgstr "A tárolt CSP-jelentések törölve."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:959
+#: includes/class-playful-sparkle-security-headers-admin.php:995
 msgid "The test email was sent successfully."
 msgstr "A teszt e-mail sikeresen elküldve."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:960
+#: includes/class-playful-sparkle-security-headers-admin.php:996
 msgid "The test email could not be sent. Check the recipient address and your WordPress mail configuration."
 msgstr "A teszt e-mailt nem sikerült elküldeni. Ellenőrizd a címzett e-mail-címét és a WordPress levelezési beállításait."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:975
+#: includes/class-playful-sparkle-security-headers-admin.php:1011
 msgid "Server-level delivery was installed and verified."
 msgstr "A szerveroldali kézbesítés telepítése és ellenőrzése sikeres."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:976
+#: includes/class-playful-sparkle-security-headers-admin.php:1012
 msgid "The Playful Sparkle server-level block was removed. PHP delivery is now used where applicable."
 msgstr "A Playful Sparkle szerveroldali blokkját eltávolítottuk. Ahol alkalmazható, mostantól PHP-alapú kézbesítés történik."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:977
+#: includes/class-playful-sparkle-security-headers-admin.php:1013
 msgid "The configured server-level headers were verified on a static WordPress asset."
 msgstr "A beállított szerveroldali fejlécek ellenőrzése megtörtént egy statikus WordPress-erőforráson."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:989
+#: includes/class-playful-sparkle-security-headers-admin.php:1025
 msgid "Server-level delivery could not be completed."
 msgstr "A szerveroldali kézbesítést nem sikerült befejezni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1012
+#: includes/class-playful-sparkle-security-headers-admin.php:1048
 msgid "Security Header Audit"
 msgstr "Biztonsági fejlécek auditja"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1013
+#: includes/class-playful-sparkle-security-headers-admin.php:1049
 msgid "Inspect actual headers returned by this WordPress frontend and a representative static asset."
 msgstr "Ellenőrizd azokat a fejléceket, amelyeket a WordPress frontend és egy jellemző statikus erőforrás ténylegesen visszaad."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1017
+#: includes/class-playful-sparkle-security-headers-admin.php:1053
 msgid "Scan security headers"
 msgstr "Biztonsági fejlécek vizsgálata"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1029
+#: includes/class-playful-sparkle-security-headers-admin.php:1065
 msgid "Detected response value"
 msgstr "Észlelt válaszérték"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1030
+#: includes/class-playful-sparkle-security-headers-admin.php:1066
 msgid "Delivery status"
 msgstr "Kézbesítés állapota"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1035
+#: includes/class-playful-sparkle-security-headers-admin.php:1071
 msgid "No audit has been run."
 msgstr "Még nem futott audit."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1042
+#: includes/class-playful-sparkle-security-headers-admin.php:1078
 msgid "CSP Policy Analysis"
 msgstr "CSP-házirend elemzése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1043
+#: includes/class-playful-sparkle-security-headers-admin.php:1079
 msgid "Analyze configured and detected enforcement and Report-Only policies, directive restrictions, and collected browser violation reports."
 msgstr "Elemezd a beállított és észlelt kényszerített, illetve Report-Only házirendeket, a direktívák korlátozásait és a böngészőkből gyűjtött szabálysértési jelentéseket."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1046
+#: includes/class-playful-sparkle-security-headers-admin.php:1082
 msgid "Analyze CSP"
 msgstr "CSP elemzése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1054
+#: includes/class-playful-sparkle-security-headers-admin.php:1091
 msgid "Important delivery limitations"
 msgstr "Fontos kézbesítési korlátozások"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1056
+#: includes/class-playful-sparkle-security-headers-admin.php:1093
 msgid "By default, headers are sent by WordPress PHP. On supported Apache and LiteSpeed single-site installations, you can explicitly enable a verified .htaccess delivery layer for selected static-safe headers. The plugin never edits Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration."
 msgstr "Alapértelmezés szerint a fejléceket a WordPress PHP küldi el. Támogatott Apache- és LiteSpeed-alapú, nem multisite telepítéseken kifejezetten engedélyezhetsz egy ellenőrzött .htaccess-kézbesítési réteget a kiválasztott, statikus tartalmaknál is biztonságosan használható fejlécekhez. A bővítmény soha nem módosítja az Nginx, IIS, tárhelykezelő panelek, reverse proxyk vagy CDN-ek konfigurációját."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1057
+#: includes/class-playful-sparkle-security-headers-admin.php:1094
 msgid "The optional server layer can cover compatible static and cached responses. A reverse proxy or CDN in front of Apache may still need its own configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
 msgstr "Az opcionális szerverréteg a kompatibilis statikus és gyorsítótárazott válaszokat is lefedheti. Az Apache előtt működő reverse proxy vagy CDN saját konfigurációt is igényelhet. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú. Automatikus módban az X-Frame-Options DENY szintén PHP-kezelésű marad, hogy ne változtassa meg a WordPress előnézeteinek szerverre kiterjedő viselkedését."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1058
+#: includes/class-playful-sparkle-security-headers-admin.php:1095
 msgid "Other plugins, the web server or a CDN may send the same header. Multiple CSP policies are enforced together and can unexpectedly restrict a site. Avoid managing the same policy in multiple places."
 msgstr "Más bővítmények, a webszerver vagy egy CDN is küldheti ugyanazt a fejlécet. A több CSP-házirend együttesen érvényesül, és váratlanul korlátozhatja a webhely működését. Ne kezeld ugyanazt a házirendet több helyen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1059
+#: includes/class-playful-sparkle-security-headers-admin.php:1096
 msgid "HSTS is deliberately disabled by default. Browsers remember an HSTS policy until its max-age expires, even after this plugin stops sending it."
 msgstr "A HSTS alapértelmezés szerint szándékosan ki van kapcsolva. A böngészők a max-age lejártáig megőrzik a HSTS-házirendet akkor is, ha a bővítmény már nem küldi."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1118
+#: includes/class-playful-sparkle-security-headers-admin.php:1155
 msgid "Header delivery"
 msgstr "Fejlécek kézbesítése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1119
+#: includes/class-playful-sparkle-security-headers-admin.php:1156
 msgid "Choose where supported security headers are emitted. PHP delivery works for WordPress-generated responses. Server-level delivery can also cover compatible static files and responses served before WordPress loads."
 msgstr "Válaszd ki, hol legyenek elküldve a támogatott biztonsági fejlécek. A PHP-alapú kézbesítés a WordPress által előállított válaszoknál működik. A szerveroldali kézbesítés a kompatibilis statikus fájlokat és azokat a válaszokat is lefedheti, amelyeket még a WordPress betöltése előtt szolgál ki a szerver."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1124
+#: includes/class-playful-sparkle-security-headers-admin.php:1161
 msgid "Detected web server"
 msgstr "Észlelt webszerver"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1128
+#: includes/class-playful-sparkle-security-headers-admin.php:1165
 msgid "Server-level delivery"
 msgstr "Szerveroldali kézbesítés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1131
+#: includes/class-playful-sparkle-security-headers-admin.php:1168
 msgid "Installed and previously verified"
 msgstr "Telepítve és korábban ellenőrizve"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1133
+#: includes/class-playful-sparkle-security-headers-admin.php:1170
 msgid "Managed block missing or changed; PHP fallback is active"
 msgstr "A kezelt blokk hiányzik vagy megváltozott; a PHP-alapú tartalék kézbesítés aktív"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1134
+#: includes/class-playful-sparkle-security-headers-admin.php:1171
 msgid "The managed .htaccess block no longer matches the version that was verified. PHP delivery has resumed for these headers. Review the file, then update or remove the managed block below."
 msgstr "A kezelt .htaccess-blokk már nem egyezik a korábban ellenőrzött verzióval. Ezeknek a fejléceknek a kézbesítése ismét PHP-n keresztül történik. Ellenőrizd a fájlt, majd frissítsd vagy távolítsd el az alábbi kezelt blokkot."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1136
+#: includes/class-playful-sparkle-security-headers-admin.php:1173
 msgid "Not installed. WordPress PHP delivery remains active."
 msgstr "Nincs telepítve. A WordPress PHP-alapú kézbesítése továbbra is aktív."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1139
+#: includes/class-playful-sparkle-security-headers-admin.php:1176
 msgid "Your saved header settings differ from the installed server rules. Update the server rules below."
 msgstr "Az elmentett fejlécbeállítások eltérnek a telepített szerveroldali szabályoktól. Frissítsd az alábbi szerveroldali szabályokat."
 
 #. translators: %s: Date and time when the server-level headers were last verified.
-#: includes/class-playful-sparkle-security-headers-admin.php:1148
+#: includes/class-playful-sparkle-security-headers-admin.php:1185
 #, php-format
 msgid "Last verified: %s"
 msgstr "Utolsó ellenőrzés: %s"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1158
+#: includes/class-playful-sparkle-security-headers-admin.php:1195
 msgid "Automatic delivery for Apache and LiteSpeed"
 msgstr "Automatikus kézbesítés Apache és LiteSpeed rendszerekhez"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1159
+#: includes/class-playful-sparkle-security-headers-admin.php:1196
 msgid "Automatic management is offered only when the detected front-facing server is Apache or LiteSpeed and the site is not multisite. The plugin edits only its own marked block in the website root .htaccess file. It uses the WordPress Filesystem API, requires direct filesystem access, keeps a pre-change backup, and verifies the headers on a static WordPress asset before enabling server delivery."
 msgstr "Az automatikus kezelés csak akkor érhető el, ha az észlelt webszerver Apache vagy LiteSpeed, és a webhely nem multisite telepítés. A bővítmény kizárólag a saját, megjelölt blokkját módosítja a webhely gyökérkönyvtárában található .htaccess fájlban. A WordPress Filesystem API-t használja, közvetlen fájlrendszer-hozzáférést igényel, módosítás előtt biztonsági másolatot készít, és a szerveroldali kézbesítés engedélyezése előtt egy statikus WordPress-erőforráson ellenőrzi a fejléceket."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1160
+#: includes/class-playful-sparkle-security-headers-admin.php:1197
 msgid "The managed server layer follows your saved settings for X-Content-Type-Options, Referrer-Policy, SAMEORIGIN framing, enabled Permissions-Policy and enabled cross-origin policies. HSTS is written with an HTTPS-only server condition. CSP and Reporting-Endpoints remain PHP-managed because they are tied to front-end HTML and per-response reporting. X-Frame-Options DENY remains PHP-managed automatically to avoid breaking WordPress Customizer previews."
 msgstr "A kezelt szerverréteg az elmentett beállításokat követi az X-Content-Type-Options, a Referrer-Policy, a SAMEORIGIN keretezés, az engedélyezett Permissions-Policy és az engedélyezett Cross-Origin-házirendek esetében. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1161
+#: includes/class-playful-sparkle-security-headers-admin.php:1198
 msgid "Server-level advanced policies apply to the server response scope, which can include wp-admin documents and static responses. Review their effects before enabling Permissions-Policy, COOP, CORP or COEP. The manual Nginx/IIS samples below show the currently saved enabled values; reload this page after saving Settings to refresh them."
 msgstr "A speciális szerveroldali házirendek a szerver válaszainak teljes körére vonatkozhatnak, beleértve a wp-admin dokumentumokat és a statikus válaszokat is. A Permissions-Policy vagy a Cross-Origin-házirendek engedélyezése előtt vizsgáld meg a lehetséges hatásokat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1168
+#: includes/class-playful-sparkle-security-headers-admin.php:1205
 msgid "Rebuild server rules now"
 msgstr "Szerveroldali szabályok újragenerálása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1173
+#: includes/class-playful-sparkle-security-headers-admin.php:1210
 msgid "Verify current rules"
 msgstr "Aktuális szabályok ellenőrzése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1178
+#: includes/class-playful-sparkle-security-headers-admin.php:1215
 msgid "Remove server-level rules and use PHP delivery"
 msgstr "Szerveroldali szabályok eltávolítása és PHP-alapú kézbesítés használata"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1181
+#: includes/class-playful-sparkle-security-headers-admin.php:1218
 msgid "Applying this option changes the root .htaccess file. The plugin will preserve unrelated content and roll back if its verification request fails. Review your backup and hosting access before proceeding."
 msgstr "Ez a művelet módosítja a gyökérkönyvtárban található .htaccess fájlt. A bővítmény megőrzi a nem kapcsolódó tartalmat, és sikertelen ellenőrzés esetén visszaállítja az eredeti állapotot. Folytatás előtt ellenőrizd a biztonsági másolatot és a tárhely hozzáférési beállításait."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1185
+#: includes/class-playful-sparkle-security-headers-admin.php:1222
 msgid "Enable verified server-level delivery"
 msgstr "Ellenőrzött szerveroldali kézbesítés engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1189
+#: includes/class-playful-sparkle-security-headers-admin.php:1226
 msgid "Automatic .htaccess editing is not available for the detected server or multisite configuration. Use the manual configuration guidance below. PHP delivery remains active."
 msgstr "Az automatikus .htaccess-módosítás az észlelt szerver vagy a multisite konfiguráció esetén nem érhető el. Használd az alábbi útmutatót a kézi beállításhoz. A PHP-alapú kézbesítés aktív marad."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1193
+#: includes/class-playful-sparkle-security-headers-admin.php:1230
 msgid "Manual server configuration"
 msgstr "Manuális szerverkonfiguráció"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1194
+#: includes/class-playful-sparkle-security-headers-admin.php:1231
 msgid "These snippets are generated from the currently saved settings, including enabled optional policies. Save the Settings tab and reload this page to refresh them. Use them only if you manage the web server configuration yourself. Merge them into the correct server or virtual-host context, review existing header directives, and test the resulting responses. Do not paste the whole snippet into an arbitrary location."
 msgstr "Ezek a kódrészletek az aktuálisan mentett beállítások alapján készülnek, beleértve az engedélyezett opcionális házirendeket is. A frissítésükhöz mentsd a Beállítások lapot, majd töltsd újra ezt az oldalt. Csak akkor használd őket, ha tisztában vagy a szerver konfigurációjának felépítésével."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1195
+#: includes/class-playful-sparkle-security-headers-admin.php:1232
 msgid "Nginx"
 msgstr "Nginx"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1197
+#: includes/class-playful-sparkle-security-headers-admin.php:1234
 msgid "Nginx add_header inheritance depends on the configuration level. If a location already defines add_header directives, parent directives may not be inherited. Include the required directives at the effective configuration level and reload Nginx after validating the configuration."
 msgstr "Az Nginx add_header öröklése a konfigurációs szinttől függ. Ha egy location már tartalmaz add_header direktívákat, előfordulhat, hogy a szülőszint direktívái nem öröklődnek. Illeszd be a szükséges direktívákat a megfelelő konfigurációs blokkba, és ellenőrizd a konfigurációt újratöltés előtt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1197
+#: includes/class-playful-sparkle-security-headers-admin.php:1234
 msgid "Nginx header module documentation"
 msgstr "Nginx fejlécmodul dokumentációja"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1199
+#: includes/class-playful-sparkle-security-headers-admin.php:1236
 msgid "Microsoft IIS"
 msgstr "Microsoft IIS"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1201
+#: includes/class-playful-sparkle-security-headers-admin.php:1238
 msgid "Merge these entries into the existing system.webServer/httpProtocol/customHeaders section. Do not add a second conflicting customHeaders element. If HSTS is included, use this snippet only on an HTTPS-only IIS site/binding; a shared HTTP/HTTPS site needs HSTS configured specifically for its HTTPS binding."
 msgstr "Ezeket a bejegyzéseket vond össze a meglévő system.webServer/httpProtocol/customHeaders szakasszal. Ne adj hozzá egy második, ütköző customHeaders elemet. Ha HSTS is szerepel benne, csak akkor használd ezt a kódrészletet, ha a webhely kizárólag HTTPS-en keresztül érhető el."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1201
+#: includes/class-playful-sparkle-security-headers-admin.php:1238
 msgid "IIS custom headers documentation"
 msgstr "IIS egyéni fejlécek dokumentációja"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1203
+#: includes/class-playful-sparkle-security-headers-admin.php:1240
 msgid "Delivery scope and limitations"
 msgstr "A kézbesítés hatóköre és korlátai"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1205
+#: includes/class-playful-sparkle-security-headers-admin.php:1242
 msgid "The managed Apache/LiteSpeed block applies to responses handled by that server, including compatible static files. It cannot configure an upstream CDN or a front-facing reverse proxy."
 msgstr "A kezelt Apache/LiteSpeed blokk az adott szerver által kiszolgált válaszokra vonatkozik, beleértve a kompatibilis statikus fájlokat is. Nem tudja konfigurálni az előtte működő CDN-t vagy reverse proxyt. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1206
+#: includes/class-playful-sparkle-security-headers-admin.php:1243
 msgid "The verification request checks one cache-busted static WordPress asset. It is a useful server capability check, not a full external scan of every route, status code, cache, proxy or CDN."
 msgstr "Az ellenőrző kérés egyetlen, gyorsítótárat megkerülő statikus WordPress-erőforrást vizsgál. Ez hasznos ellenőrzés a szerver képességeiről, de nem teljes körű külső vizsgálat az összes útvonalra, állapotkódra, gyorsítótárra, proxyra vagy CDN-végpontra."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1207
+#: includes/class-playful-sparkle-security-headers-admin.php:1244
 msgid "If WordPress cannot access the filesystem directly, automatic editing stops. The plugin does not request or store FTP/SSH credentials; use the manual snippet instead."
 msgstr "Ha a WordPress nem fér hozzá közvetlenül a fájlrendszerhez, az automatikus módosítás leáll. A bővítmény nem kér FTP-/SSH-belépési adatokat, és nem is tárol ilyeneket. Használd helyette a kézi konfigurációs részletet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1208
+#: includes/class-playful-sparkle-security-headers-admin.php:1245
 msgid "HSTS is sent by the server layer when enabled. Browsers only honor HSTS received over a secure HTTPS connection. Do not enable long max-age, includeSubDomains or preload until every affected hostname is HTTPS-ready."
 msgstr "A HSTS-fejlécet engedélyezés esetén a szerverréteg küldi el. A böngészők csak biztonságos HTTPS-kapcsolaton keresztül fogadják el a HSTS-t. Ne állíts be hosszú max-age értéket, includeSubDomains vagy preload direktívát, amíg minden érintett hosztnév nem áll készen a HTTPS használatára."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1209
+#: includes/class-playful-sparkle-security-headers-admin.php:1246
 msgid "After you explicitly enable server-level delivery once, changes to server-compatible settings automatically refresh and re-verify the managed block. If no server block has been enabled yet, saving Settings does not modify .htaccess; use the enable action above first. If an update fails while the previous managed block remains intact, its last verified values remain active to avoid sending conflicting duplicates; the Delivery tab marks the saved settings as stale. PHP fallback resumes when the managed block is missing or changed, and newly enabled headers not present in the old block continue through PHP."
 msgstr "Miután egyszer kifejezetten engedélyezted a szerveroldali kézbesítést, a szerverrel kompatibilis beállítások módosításai automatikusan frissítik és újraellenőrzik a kezelt blokkot. Ha még nincs engedélyezett szerveroldali blokk, a Beállítások mentése nem módosítja a .htaccess fájlt. Előbb használd a fenti engedélyezési műveletet. Ha a frissítés sikertelen, de az előző kezelt blokk sértetlen marad, az utoljára ellenőrzött értékek maradnak aktívak, hogy ne kerüljenek ki egymásnak ellentmondó duplikált fejlécek. A Kézbesítés lapon a rendszer elavultként jelöli a mentett beállításokat. Ha a kezelt blokk hiányzik vagy megváltozott, a PHP-alapú tartalék kézbesítés újraindul, az újonnan engedélyezett, a régi blokkban nem szereplő fejlécek pedig továbbra is PHP-n keresztül kerülnek kiküldésre."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1223
+#: includes/class-playful-sparkle-security-headers-admin.php:1260
 msgid "Standard response headers"
 msgstr "Szabványos válaszfejlécek"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1224
+#: includes/class-playful-sparkle-security-headers-admin.php:1261
 msgid "Start with the conservative defaults. More restrictive policies can affect embeds, external resources, authentication flows and browser features."
 msgstr "Kezdd az óvatos alapbeállításokkal. A szigorúbb házirendek hatással lehetnek a beágyazásokra, a külső erőforrásokra, a hitelesítési folyamatokra és a böngészőfunkciókra."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1227
+#: includes/class-playful-sparkle-security-headers-admin.php:1264
 msgid "Verified server-level delivery is active. Saving changes to enabled server-managed headers automatically refreshes and verifies the managed .htaccess rules. CSP and Reporting-Endpoints remain PHP-managed and do not rewrite the file."
 msgstr "Az ellenőrzött szerveroldali kézbesítés aktív. Az engedélyezett, szerver által kezelt fejlécek mentéskor automatikusan frissülnek, és a rendszer újraellenőrzi a kezelt .htaccess szabályokat. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú, ezek nem írják át a fájlt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1229
+#: includes/class-playful-sparkle-security-headers-admin.php:1266
 msgid "Saving these settings updates WordPress PHP delivery and the manual configuration samples. It does not modify .htaccess until you explicitly enable server-level delivery once in the Delivery tab. After that, server-compatible changes are synchronized automatically."
 msgstr "Ezeknek a beállításoknak a mentése frissíti a WordPress PHP-alapú kézbesítését és a manuális konfigurációs példákat. A .htaccess fájl csak akkor módosul, ha a Kézbesítés lapon kifejezetten engedélyezed a szerveroldali kézbesítést."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1229
+#: includes/class-playful-sparkle-security-headers-admin.php:1266
 msgid "Configure server delivery"
 msgstr "Szerveroldali kézbesítés konfigurálása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1236
+#: includes/class-playful-sparkle-security-headers-admin.php:1273
 msgid "X-Content-Type-Options"
 msgstr "X-Content-Type-Options"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1236
+#: includes/class-playful-sparkle-security-headers-admin.php:1273
 msgid "Sends X-Content-Type-Options: nosniff. This prevents browsers from interpreting a file as a different content type than the server declared."
 msgstr "Elküldi az X-Content-Type-Options: nosniff fejlécet. Ez megakadályozza, hogy a böngészők a szerver által megadottól eltérő fájltípusként értelmezzék az erőforrást."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1236
+#: includes/class-playful-sparkle-security-headers-admin.php:1273
 msgid "Prevent browsers from guessing file types"
 msgstr "A böngészők fájltípus-találgatásának megakadályozása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1238
+#: includes/class-playful-sparkle-security-headers-admin.php:1275
 msgid "Referrer-Policy"
 msgstr "Referrer-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1241
+#: includes/class-playful-sparkle-security-headers-admin.php:1278
 msgid "Enable Referrer-Policy"
 msgstr "Referrer-Policy engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1245
+#: includes/class-playful-sparkle-security-headers-admin.php:1282
 msgid "Recommended balance — full URL on this origin, origin on other origins; no referrer on HTTPS-to-HTTP (strict-origin-when-cross-origin)"
 msgstr "Ajánlott egyensúly: teljes URL ezen az originen, csak az origin más domaineknél; HTTPS-ről HTTP-re történő navigáláskor nincs referrer (strict-origin-when-cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1246
+#: includes/class-playful-sparkle-security-headers-admin.php:1283
 msgid "Same origin only — share referrer details only with this exact origin (same-origin)"
 msgstr "Csak azonos origin: a referrer adatai kizárólag ennek a pontos originnek legyenek elküldve (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1247
+#: includes/class-playful-sparkle-security-headers-admin.php:1284
 msgid "Never send referrer information (no-referrer)"
 msgstr "Soha ne küldj referrer-információt (no-referrer)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1248
+#: includes/class-playful-sparkle-security-headers-admin.php:1285
 msgid "Share the origin only; omit it on HTTPS-to-HTTP requests (strict-origin)"
 msgstr "Csak az origint küldd el, HTTPS-ről HTTP-re irányuló kéréseknél hagyd ki (strict-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1249
+#: includes/class-playful-sparkle-security-headers-admin.php:1286
 msgid "Share the origin only with every destination (origin)"
 msgstr "Csak az origint küldd el minden célállomásnak (origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1250
+#: includes/class-playful-sparkle-security-headers-admin.php:1287
 msgid "Full URL on your site; origin only on other sites (origin-when-cross-origin)"
 msgstr "Teljes URL a saját webhelyeden, csak az origin más webhelyeken (origin-when-cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1251
+#: includes/class-playful-sparkle-security-headers-admin.php:1288
 msgid "Share the referrer except when going from HTTPS to HTTP (legacy)"
 msgstr "A referrer elküldése HTTPS-ről HTTP-re történő váltás kivételével (régi beállítás)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1258
+#: includes/class-playful-sparkle-security-headers-admin.php:1295
 msgid "The recommended setting sends the full URL to the same origin, only the origin to other origins, and no referrer when navigating from HTTPS to HTTP."
 msgstr "Az ajánlott beállítás ugyanarra az originre a teljes URL-t küldi el, más origineknél csak az origint, HTTPS-ről HTTP-re történő navigáláskor pedig semmilyen referrer-adatot nem küld."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1262
+#: includes/class-playful-sparkle-security-headers-admin.php:1299
 msgid "X-Frame-Options"
 msgstr "X-Frame-Options"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1265
+#: includes/class-playful-sparkle-security-headers-admin.php:1302
 msgid "Enable X-Frame-Options on the front end"
 msgstr "X-Frame-Options engedélyezése a frontenden"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1267
+#: includes/class-playful-sparkle-security-headers-admin.php:1304
 msgid "Allow framing only from this exact origin (SAMEORIGIN)"
 msgstr "Keretezés engedélyezése kizárólag erről a pontos originről (SAMEORIGIN)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1268
+#: includes/class-playful-sparkle-security-headers-admin.php:1305
 msgid "Block all framing (DENY)"
 msgstr "Minden keretezés blokkolása (DENY)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1270
+#: includes/class-playful-sparkle-security-headers-admin.php:1307
 msgid "Choose “Block all framing” to prevent embedding, or “Same website only” to permit framing by pages from this exact origin. The automatic server layer uses SAMEORIGIN only; DENY stays PHP-managed so it does not break server-wide WordPress Customizer previews. Manual snippets include the selected value and must be scoped carefully."
 msgstr "Válaszd a „Minden keretezés blokkolása” lehetőséget a beágyazás tiltásához, vagy a „Csak ugyanaz a webhely” opciót, ha engedélyezni szeretnéd az adott origin oldalairól történő keretezést. Az automatikus szerverréteg kizárólag a SAMEORIGIN értéket használja. A DENY PHP-kezelésű marad, hogy ne sérüljenek a WordPress Customizer szerverre kiterjedő előnézetei. A manuális kódrészletek tartalmazzák a kiválasztott értéket, ezért körültekintően kell őket alkalmazni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1276
+#: includes/class-playful-sparkle-security-headers-admin.php:1313
 msgid "Advanced policies"
 msgstr "Speciális házirendek"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1278
+#: includes/class-playful-sparkle-security-headers-admin.php:1315
 msgid "These policies can change browser behavior and break integrations. Keep them disabled until you understand the impact and have tested the affected site features."
 msgstr "Ezek a házirendek megváltoztathatják a böngésző működését, és megszakíthatják az integrációkat. Hagyd őket kikapcsolva, amíg nem érted a hatásukat, és nem tesztelted az érintett webhelyfunkciókat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1283
+#: includes/class-playful-sparkle-security-headers-admin.php:1320
 msgid "Permissions-Policy"
 msgstr "Permissions-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1286
+#: includes/class-playful-sparkle-security-headers-admin.php:1323
 msgid "Enable Permissions-Policy"
 msgstr "Permissions-Policy engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1287
+#: includes/class-playful-sparkle-security-headers-admin.php:1324
 msgid "Toggle a feature to add or remove its feature=() directive in the value below. Features with custom allowlists are disabled to avoid replacing your custom rule."
 msgstr "Kapcsold át a funkciót a hozzá tartozó feature=() direktíva hozzáadásához vagy eltávolításához az alábbi értékben. Az egyéni engedélyezési listával rendelkező funkciók ki vannak kapcsolva, hogy a rendszer ne írja felül a saját szabályodat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1288
+#: includes/class-playful-sparkle-security-headers-admin.php:1325
 msgid "Permissions-Policy value"
 msgstr "Permissions-Policy értéke"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1291
+#: includes/class-playful-sparkle-security-headers-admin.php:1328
 msgid "Block browser features"
 msgstr "Böngészőfunkciók blokkolása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1295
+#: includes/class-playful-sparkle-security-headers-admin.php:1332
 msgid "Motion sensor (accelerometer)"
 msgstr "Mozgásérzékelő (gyorsulásmérő)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1296
+#: includes/class-playful-sparkle-security-headers-admin.php:1333
 msgid "Automatic media playback"
 msgstr "Média automatikus lejátszása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1297
+#: includes/class-playful-sparkle-security-headers-admin.php:1334
 msgid "Camera"
 msgstr "Kamera"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1298
+#: includes/class-playful-sparkle-security-headers-admin.php:1335
 msgid "Screen capture"
 msgstr "Képernyőrögzítés"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1299
+#: includes/class-playful-sparkle-security-headers-admin.php:1336
 msgid "Encrypted media"
 msgstr "Titkosított média"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1300
+#: includes/class-playful-sparkle-security-headers-admin.php:1337
 msgid "Fullscreen"
 msgstr "Teljes képernyő"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1301
+#: includes/class-playful-sparkle-security-headers-admin.php:1338
 msgid "Location (geolocation)"
 msgstr "Helyadatok (geolokáció)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1302
+#: includes/class-playful-sparkle-security-headers-admin.php:1339
 msgid "Gyroscope"
 msgstr "Giroszkóp"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1303
+#: includes/class-playful-sparkle-security-headers-admin.php:1340
 msgid "Magnetometer"
 msgstr "Magnetométer"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1304
+#: includes/class-playful-sparkle-security-headers-admin.php:1341
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1305
+#: includes/class-playful-sparkle-security-headers-admin.php:1342
 msgid "MIDI devices"
 msgstr "MIDI-eszközök"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1306
+#: includes/class-playful-sparkle-security-headers-admin.php:1343
 msgid "Payment API"
 msgstr "Fizetési API"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1307
+#: includes/class-playful-sparkle-security-headers-admin.php:1344
 msgid "Picture-in-picture"
 msgstr "Kép a képben"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1308
+#: includes/class-playful-sparkle-security-headers-admin.php:1345
 msgid "Passkey and credential access"
 msgstr "Hozzáférés a passkeyekhez és hitelesítő adatokhoz"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1309
+#: includes/class-playful-sparkle-security-headers-admin.php:1346
 msgid "Screen wake lock"
 msgstr "Képernyő ébren tartása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1310
+#: includes/class-playful-sparkle-security-headers-admin.php:1347
 msgid "USB devices"
 msgstr "USB-eszközök"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1311
+#: includes/class-playful-sparkle-security-headers-admin.php:1348
 msgid "Web Share"
 msgstr "Webes megosztás"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1312
+#: includes/class-playful-sparkle-security-headers-admin.php:1349
 msgid "Augmented and virtual reality tracking"
 msgstr "Kiterjesztett és virtuális valóság követése"
 
-#. translators: %s: browser feature label.
-#: includes/class-playful-sparkle-security-headers-admin.php:1324
-#: includes/class-playful-sparkle-security-headers-admin.php:1326
-#, php-format
-msgid "%s (blocked)"
-msgstr "%s (blokkolva)"
-
-#. translators: %s: browser feature label.
-#: includes/class-playful-sparkle-security-headers-admin.php:1325
-#, php-format
-msgid "%s (custom allowlist)"
-msgstr "%s (egyéni engedélyezési lista)"
-
-#: includes/class-playful-sparkle-security-headers-admin.php:1336
+#: includes/class-playful-sparkle-security-headers-admin.php:1371
 msgid "JavaScript is required for the feature buttons. You can still edit the policy directly in the text field above."
 msgstr "A funkciógombok használatához JavaScript szükséges. A házirendet továbbra is közvetlenül a fenti szövegmezőben szerkesztheted."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1337
+#: includes/class-playful-sparkle-security-headers-admin.php:1372
 msgid "The buttons add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature."
 msgstr "A gombok hozzáadják vagy eltávolítják a feature=() direktívákat. Az egyéni engedélyezési listák és az egyéb direktívák megmaradnak. Például a camera=(self) engedélyezi a funkció használatát ezen a webhelyen, más origineket viszont blokkol. A böngészőtámogatás funkciónként eltérő."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1341
+#: includes/class-playful-sparkle-security-headers-admin.php:1376
 msgid "Cross-Origin-Opener-Policy"
 msgstr "Cross-Origin-Opener-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1344
+#: includes/class-playful-sparkle-security-headers-admin.php:1379
 msgid "Enable COOP"
 msgstr "COOP engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1346
+#: includes/class-playful-sparkle-security-headers-admin.php:1381
 msgid "Preserve compatible pop-up relationships (same-origin-allow-popups)"
 msgstr "Kompatibilis felugróablak-kapcsolatok megőrzése (same-origin-allow-popups)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1347
+#: includes/class-playful-sparkle-security-headers-admin.php:1382
 msgid "Isolate this page from cross-origin documents (same-origin)"
 msgstr "Az oldal elkülönítése a más originről származó dokumentumoktól (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1348
+#: includes/class-playful-sparkle-security-headers-admin.php:1383
 msgid "No COOP isolation (unsafe-none)"
 msgstr "Nincs COOP-elkülönítés (unsafe-none)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1350
+#: includes/class-playful-sparkle-security-headers-admin.php:1385
 msgid "Controls whether this page shares a browsing context with pages opened from other origins. A restrictive setting can affect OAuth, payment, login and other popup-based integrations."
 msgstr "Azt szabályozza, hogy ez az oldal megosztja-e a böngészési környezetét más originekről megnyitott oldalakkal. A szigorú beállítás hatással lehet az OAuth-, fizetési, bejelentkezési és más, felugró ablakokra épülő integrációkra."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1354
+#: includes/class-playful-sparkle-security-headers-admin.php:1389
 msgid "Cross-Origin-Resource-Policy"
 msgstr "Cross-Origin-Resource-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1357
+#: includes/class-playful-sparkle-security-headers-admin.php:1392
 msgid "Enable CORP"
 msgstr "CORP engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1359
+#: includes/class-playful-sparkle-security-headers-admin.php:1394
 msgid "Allow same-site loading, including eligible related subdomains (same-site)"
 msgstr "Azonos webhelyről történő betöltés engedélyezése, beleértve a megfelelő kapcsolódó aldomainneveket is (same-site)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1360
+#: includes/class-playful-sparkle-security-headers-admin.php:1395
 msgid "Allow loading only from this exact origin (same-origin)"
 msgstr "Betöltés engedélyezése kizárólag erről a pontos originről (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1361
+#: includes/class-playful-sparkle-security-headers-admin.php:1396
 msgid "Allow cross-origin loading (cross-origin)"
 msgstr "Cross-origin betöltés engedélyezése (cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1363
+#: includes/class-playful-sparkle-security-headers-admin.php:1398
 msgid "Controls whether other websites can load this site’s resources in no-CORS contexts. A restrictive setting can break externally embedded images, scripts and other resources."
 msgstr "Azt szabályozza, hogy más webhelyek betölthetik-e ennek a webhelynek az erőforrásait No-CORS környezetben. A szigorú beállítás megakadályozhatja a külsőleg beágyazott képek, szkriptek és más erőforrások betöltését."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1367
+#: includes/class-playful-sparkle-security-headers-admin.php:1402
 msgid "Cross-Origin-Embedder-Policy"
 msgstr "Cross-Origin-Embedder-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1370
+#: includes/class-playful-sparkle-security-headers-admin.php:1405
 msgid "Enable COEP on front-end HTML"
 msgstr "COEP engedélyezése a frontend HTML-hez"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1371
+#: includes/class-playful-sparkle-security-headers-admin.php:1406
 msgid "Policy value"
 msgstr "Házirend értéke"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1373
+#: includes/class-playful-sparkle-security-headers-admin.php:1408
 msgid "No cross-origin embedding restrictions (unsafe-none)"
 msgstr "Nincsenek cross-origin beágyazási korlátozások (unsafe-none)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1374
+#: includes/class-playful-sparkle-security-headers-admin.php:1409
 msgid "Require resources to explicitly allow cross-origin use (require-corp)"
 msgstr "Az erőforrásoknak kifejezetten engedélyezniük kell a cross-origin használatot (require-corp)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1375
+#: includes/class-playful-sparkle-security-headers-admin.php:1410
 msgid "Load eligible cross-origin resources without credentials (credentialless)"
 msgstr "A megfelelő cross-origin erőforrások betöltése hitelesítő adatok nélkül (credentialless)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1377
+#: includes/class-playful-sparkle-security-headers-admin.php:1412
 msgid "Controls which cross-origin resources a page may embed. The stricter options can block or change third-party resource loading. Keep this policy disabled unless you need cross-origin isolation and have tested all external resources."
 msgstr "Azt szabályozza, hogy az oldal mely cross-origin erőforrásokat ágyazhatja be. A szigorúbb beállítások blokkolhatják vagy módosíthatják a harmadik féltől származó erőforrások betöltését. Hagyd kikapcsolva ezt a házirendet, kivéve, ha szükséged van a cross-origin elkülönítésre, és már tesztelted az összes külső erőforrást."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1383
+#: includes/class-playful-sparkle-security-headers-admin.php:1418
 msgid "HTTP Strict Transport Security (HSTS)"
 msgstr "HTTP Strict Transport Security (HSTS)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1385
+#: includes/class-playful-sparkle-security-headers-admin.php:1420
 msgid "HSTS can make a site unreachable when HTTPS or its certificate is misconfigured."
 msgstr "A HSTS elérhetetlenné teheti a webhelyet, ha a HTTPS vagy a tanúsítvány konfigurációja hibás."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1385
+#: includes/class-playful-sparkle-security-headers-admin.php:1420
 msgid "Browsers remember the policy for its max-age. Turning this plugin off does not immediately clear an HSTS policy already stored by visitors’ browsers."
 msgstr "A böngészők a max-age időtartamának megfelelően megjegyzik a házirendet. A bővítmény kikapcsolása nem törli azonnal a látogatók böngészőiben már tárolt HSTS-házirendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1390
+#: includes/class-playful-sparkle-security-headers-admin.php:1425
 msgid "Enable HSTS"
 msgstr "HSTS engedélyezése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1393
+#: includes/class-playful-sparkle-security-headers-admin.php:1428
 msgid "Send Strict-Transport-Security on HTTPS requests"
 msgstr "Strict-Transport-Security küldése HTTPS-kéréseknél"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1394
+#: includes/class-playful-sparkle-security-headers-admin.php:1429
 msgid "Disabled by default. The plugin will not send HSTS unless WordPress recognizes the current request as HTTPS."
 msgstr "Alapértelmezés szerint kikapcsolva. A bővítmény csak akkor küldi el a HSTS-fejlécet, ha a WordPress HTTPS-kérésként ismeri fel az aktuális kérést."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1398
+#: includes/class-playful-sparkle-security-headers-admin.php:1433
 msgid "HSTS max-age"
 msgstr "HSTS max-age"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1401
+#: includes/class-playful-sparkle-security-headers-admin.php:1436
 msgid "Remove a previously stored HSTS policy (0 seconds)"
 msgstr "Korábban tárolt HSTS-házirend eltávolítása (0 másodperc)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1402
+#: includes/class-playful-sparkle-security-headers-admin.php:1437
 msgid "Short test period — 5 minutes"
 msgstr "Rövid tesztidőszak – 5 perc"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1403
+#: includes/class-playful-sparkle-security-headers-admin.php:1438
 msgid "1 day"
 msgstr "1 nap"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1404
+#: includes/class-playful-sparkle-security-headers-admin.php:1439
 msgid "1 week"
 msgstr "1 hét"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1405
+#: includes/class-playful-sparkle-security-headers-admin.php:1440
 msgid "30 days"
 msgstr "30 nap"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1406
+#: includes/class-playful-sparkle-security-headers-admin.php:1441
 msgid "1 year"
 msgstr "1 év"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1407
+#: includes/class-playful-sparkle-security-headers-admin.php:1442
 msgid "2 years"
 msgstr "2 év"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1409
+#: includes/class-playful-sparkle-security-headers-admin.php:1444
 msgid "Start with a short duration. Increase it only after confirming that the entire site consistently works over HTTPS. Choose 0 seconds to send a removal policy to browsers that previously cached HSTS for this host."
 msgstr "Kezdj rövid időtartammal. Csak akkor növeld, ha meggyőződtél róla, hogy a teljes webhely következetesen HTTPS-en működik. A 0 másodperc beállításával eltávolítási házirendet küldhetsz azoknak a böngészőknek, amelyek korábban HSTS-t tároltak ehhez a hosztnévhez."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1413
+#: includes/class-playful-sparkle-security-headers-admin.php:1448
+#: includes/class-playful-sparkle-security-headers-admin.php:1451
 msgid "Subdomains and preload"
 msgstr "Aldomainek és preload"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1416
+#: includes/class-playful-sparkle-security-headers-admin.php:1453
 msgid "Include all subdomains"
 msgstr "Minden aldomain bevonása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1417
+#: includes/class-playful-sparkle-security-headers-admin.php:1454
 msgid "Enable only when every current and future subdomain supports HTTPS with a valid certificate."
 msgstr "Csak akkor engedélyezd, ha minden jelenlegi és jövőbeli aldomain támogatja a HTTPS-t érvényes tanúsítvánnyal."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1419
+#: includes/class-playful-sparkle-security-headers-admin.php:1456
 msgid "Add the preload directive"
 msgstr "Preload direktíva hozzáadása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1420
+#: includes/class-playful-sparkle-security-headers-admin.php:1457
 msgid "I confirm that all subdomains support HTTPS and I understand preload removal can take time."
 msgstr "Megerősítem, hogy minden aldomain támogatja a HTTPS-t, és tudomásul veszem, hogy a preload listából való eltávolítás időbe telhet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1421
+#: includes/class-playful-sparkle-security-headers-admin.php:1458
 msgid "Preload requires at least one year of max-age and includeSubDomains. Adding this token does not submit your domain to browser preload lists."
 msgstr "A preload legalább egyéves max-age értéket és az includeSubDomains direktívát igényli. Ennek a tokennek a hozzáadása nem küldi be a domaint a böngészők preload listáira."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1421
+#: includes/class-playful-sparkle-security-headers-admin.php:1458
 msgid "Read the HSTS preload requirements"
 msgstr "HSTS preload követelményeinek megtekintése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1427
+#: includes/class-playful-sparkle-security-headers-admin.php:1465
 msgid "Save settings"
 msgstr "Beállítások mentése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1442
+#: includes/class-playful-sparkle-security-headers-admin.php:1480
 msgid "CSP controls which sources a browser may load for a document. A restrictive policy can block scripts, styles, images, fonts, frames, payments, analytics and WordPress editor features."
 msgstr "A CSP szabályozza, hogy a böngésző mely forrásokból tölthet be erőforrásokat egy dokumentumhoz. A szigorú házirend blokkolhat szkripteket, stíluslapokat, képeket, betűtípusokat, kereteket, fizetési funkciókat, analitikai eszközöket és a WordPress szerkesztőfunkcióit."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1445
+#: includes/class-playful-sparkle-security-headers-admin.php:1483
 msgid "Use Report-Only before enforcement."
 msgstr "A kényszerítés előtt használd a Report-Only módot."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1445
+#: includes/class-playful-sparkle-security-headers-admin.php:1483
 msgid "Start with a policy that reflects your site, observe reports, update the policy, and test key workflows before switching to enforcement. This plugin does not automatically discover every dependency or guarantee a policy will be compatible."
 msgstr "Kezdj a webhelyedhez illő házirenddel, figyeld a jelentéseket, frissítsd a házirendet, és teszteld a fontos munkafolyamatokat, mielőtt kényszerített módra váltasz. A bővítmény nem derít fel automatikusan minden függőséget, és nem garantálja, hogy a házirend kompatibilis lesz a webhelyeddel."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1450
+#: includes/class-playful-sparkle-security-headers-admin.php:1488
 msgid "Policy presets"
 msgstr "Házirend-sablonok"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1451
+#: includes/class-playful-sparkle-security-headers-admin.php:1489
 msgid "Choose a starting policy instead of writing every directive manually. Applying a preset replaces the policy field and switches CSP to Report-Only. Review and customize it for your site before considering enforcement."
 msgstr "Válassz kiinduló házirendet ahelyett, hogy minden direktívát kézzel írnál meg. A sablon alkalmazása lecseréli a házirend mező tartalmát, és a CSP-t Report-Only módra állítja. A kényszerítés előtt ellenőrizd és igazítsd a sablont a webhelyedhez."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1455
+#: includes/class-playful-sparkle-security-headers-admin.php:1493
 msgid "Choose a CSP preset"
 msgstr "CSP-sablon kiválasztása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1458
+#: includes/class-playful-sparkle-security-headers-admin.php:1496
 msgid "Select a preset"
 msgstr "Sablon kiválasztása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1459
+#: includes/class-playful-sparkle-security-headers-admin.php:1497
 msgid "Safe default — strict same-origin starter"
 msgstr "Biztonságos alapbeállítás – szigorú, azonos originre épülő kiindulás"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1460
+#: includes/class-playful-sparkle-security-headers-admin.php:1498
 msgid "Optimal baseline — balanced HTTPS compatibility"
 msgstr "Optimális alap – kiegyensúlyozott HTTPS-kompatibilitás"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1461
+#: includes/class-playful-sparkle-security-headers-admin.php:1499
 msgid "Reset — clear the policy and disable CSP"
 msgstr "Visszaállítás – házirend törlése és a CSP kikapcsolása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1463
+#: includes/class-playful-sparkle-security-headers-admin.php:1501
 msgid "Apply preset"
 msgstr "Sablon alkalmazása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1464
+#: includes/class-playful-sparkle-security-headers-admin.php:1502
 msgid "There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically."
 msgstr "Nincs minden webhelyre érvényes, univerzálisan optimális CSP. A kiegyensúlyozott sablon a HTTPS-originről származó erőforrásokat engedélyezi a kompatibilitási problémák csökkentése érdekében, de a tág forrásmegjelöléseket cseréld konkrét, megbízható originekre. A sablonok soha nem lépnek automatikusan kényszerített módba."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1468
+#: includes/class-playful-sparkle-security-headers-admin.php:1506
 msgid "Policy mode"
 msgstr "Házirend módja"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1471
+#: includes/class-playful-sparkle-security-headers-admin.php:1509
 msgid "Disabled — do not send a Content Security Policy"
 msgstr "Kikapcsolva – ne küldjön Content Security Policy fejlécet"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1472
+#: includes/class-playful-sparkle-security-headers-admin.php:1510
 msgid "Monitor only — report violations without blocking (recommended first step)"
 msgstr "Csak monitorozás – szabálysértések jelentése blokkolás nélkül (első lépésként ajánlott)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1473
+#: includes/class-playful-sparkle-security-headers-admin.php:1511
 msgid "Enforce — block resources that violate the policy"
 msgstr "Kényszerítés – a házirendet megsértő erőforrások blokkolása"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1475
+#: includes/class-playful-sparkle-security-headers-admin.php:1513
 msgid "The policy is applied to front-end HTML responses only. It is not applied to wp-admin, the login screen, REST responses or AJAX responses."
 msgstr "A házirend csak a frontend HTML-válaszokra vonatkozik. Nem érvényes a wp-admin felületre, a bejelentkezési képernyőre, a REST-válaszokra vagy az AJAX-válaszokra."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1479
+#: includes/class-playful-sparkle-security-headers-admin.php:1517
 msgid "CSP policy"
 msgstr "CSP-házirend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1482
+#: includes/class-playful-sparkle-security-headers-admin.php:1520
 msgid "Enter a semicolon-separated CSP policy. This field is validated against header-injection characters and a conservative token grammar. Validation does not guarantee that the policy is effective or compatible with your site."
 msgstr "Adj meg pontosvesszőkkel elválasztott CSP-házirendet. A mező ellenőrzése kiterjed a fejlécinjekcióra alkalmas karakterekre és egy konzervatív tokennyelvtanra. Az ellenőrzés nem garantálja, hogy a házirend hatékony vagy kompatibilis lesz a webhelyeddel."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1486
+#: includes/class-playful-sparkle-security-headers-admin.php:1524
 msgid "Enforcement confirmation"
 msgstr "Kényszerítés megerősítése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1488
+#: includes/class-playful-sparkle-security-headers-admin.php:1526
 msgid "I have tested this policy in Report-Only mode and understand that enforcement can block site functionality."
 msgstr "A házirendet Report-Only módban teszteltem, és tudomásul veszem, hogy a kényszerítés blokkolhatja a webhely egyes funkcióit."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1489
+#: includes/class-playful-sparkle-security-headers-admin.php:1527
 msgid "If this confirmation is not checked when saving Enforce mode, the policy is saved as Report-Only instead."
 msgstr "Ha a Kényszerítés mód mentésekor nincs bejelölve ez a megerősítés, a rendszer a házirendet Report-Only módban menti el."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1494
+#: includes/class-playful-sparkle-security-headers-admin.php:1532
 msgid "Local reporting endpoint"
 msgstr "Helyi jelentésküldési végpont"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1495
+#: includes/class-playful-sparkle-security-headers-admin.php:1533
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr "A CSP engedélyezésekor a bővítmény egy azonos webhelyhez tartozó Reporting API-végpontot tesz közzé. A jelentéseket normalizálja és helyben tárolja. A nyers adatokat és a látogatók IP-címeit nem őrzi meg."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1497
+#: includes/class-playful-sparkle-security-headers-admin.php:1535
 msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
 msgstr "A böngészők a tényleges CSP-jelentéseket POST-kéréssel küldik el. A rendszer csak akkor fogad jelentéseket, ha a CSP Report-Only vagy Kényszerítés módban engedélyezve van. A végpont szándékosan nyilvános, mivel a böngészők WordPress-bejelentkezés nélkül küldik a jelentéseket. A rendszer korlátozza a kérések méretét és gyakoriságát, és behatárolja a jelentések tárolását."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1498
+#: includes/class-playful-sparkle-security-headers-admin.php:1536
 msgid "Save CSP settings"
 msgstr "CSP-beállítások mentése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1517
+#: includes/class-playful-sparkle-security-headers-admin.php:1558
 msgid "Received (UTC)"
 msgstr "Fogadás ideje (UTC)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1520
+#: includes/class-playful-sparkle-security-headers-admin.php:1561
 msgid "Document origin"
 msgstr "Dokumentum eredete"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1524
+#: includes/class-playful-sparkle-security-headers-admin.php:1565
 msgid "Email notifications"
 msgstr "E-mailes értesítések"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1525
+#: includes/class-playful-sparkle-security-headers-admin.php:1566
 msgid "Notifications use the WordPress mail system configured by your site. No external monitoring account or paid service is required."
 msgstr "Az értesítések a webhelyeden beállított WordPress levelezőrendszert használják. Nincs szükség külső monitorozási fiókra vagy fizetős szolgáltatásra."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1532
+#: includes/class-playful-sparkle-security-headers-admin.php:1573
 msgid "CSP violation email alerts"
 msgstr "E-mailes értesítések CSP-szabálysértésekről"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1535
+#: includes/class-playful-sparkle-security-headers-admin.php:1576
 msgid "Email me when a CSP violation report is received"
 msgstr "Küldj e-mailt, ha CSP-szabálysértési jelentés érkezik"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1536
+#: includes/class-playful-sparkle-security-headers-admin.php:1577
 msgid "Notifications are rate-limited to one email per hour to avoid flooding your inbox."
 msgstr "Az értesítések óránként legfeljebb egy e-mailre vannak korlátozva, hogy ne árasszák el a postaládádat."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1540
+#: includes/class-playful-sparkle-security-headers-admin.php:1581
 msgid "Notification recipient"
 msgstr "Értesítés címzettje"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1545
+#: includes/class-playful-sparkle-security-headers-admin.php:1586
 msgid "Save notification settings"
 msgstr "Értesítési beállítások mentése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1551
+#: includes/class-playful-sparkle-security-headers-admin.php:1592
 msgid "Send test email"
 msgstr "Teszt e-mail küldése"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1555
+#: includes/class-playful-sparkle-security-headers-admin.php:1596
 msgid "Recent CSP reports"
 msgstr "Legutóbbi CSP-jelentések"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1556
+#: includes/class-playful-sparkle-security-headers-admin.php:1597
 msgid "Clear stored reports"
 msgstr "Tárolt jelentések törlése"
 
 #. translators: %1$s: Maximum number of normalized Content Security Policy reports stored by the plugin.
-#: includes/class-playful-sparkle-security-headers-admin.php:1564
+#: includes/class-playful-sparkle-security-headers-admin.php:1605
 #, php-format
 msgid "The plugin stores up to %1$s normalized reports locally. Older records are displaced as new reports arrive; records are not automatically deleted by age. Reports contain origins and policy directives, not full URLs, query strings, raw request bodies or visitor IP addresses."
 msgstr "A bővítmény legfeljebb %1$s normalizált jelentést tárol helyben. Az új jelentések kiszorítják a régebbi rekordokat, azokat a rendszer nem törli automatikusan az életkoruk alapján. A jelentések origineket és házirend-direktívákat tartalmaznak, teljes URL-eket, lekérdezési karakterláncokat, nyers kérésadatokat vagy látogatói IP-címeket nem."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1583
+#: includes/class-playful-sparkle-security-headers-admin.php:1624
 msgid "No CSP reports have been received."
 msgstr "Még nem érkezett CSP-jelentés."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1698
+#: includes/class-playful-sparkle-security-headers-admin.php:1630
+msgid "Show more details"
+msgstr "További részletek megjelenítése"
+
+#. translators: %s: Number of items.
+#: includes/class-playful-sparkle-security-headers-admin.php:1668
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s elem"
+msgstr[1] "%s elem"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1674
+msgid "First page"
+msgstr "Első oldal"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1675
+msgid "Previous page"
+msgstr "Előző oldal"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1680
+#: includes/class-playful-sparkle-security-headers-admin.php:1690
+msgid "Current Page"
+msgstr "Aktuális oldal"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1683
+#: includes/class-playful-sparkle-security-headers-admin.php:1692
+msgid "of"
+msgstr "/"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1699
+msgid "Next page"
+msgstr "Következő oldal"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1700
+msgid "Last page"
+msgstr "Utolsó oldal"
+
+#: includes/class-playful-sparkle-security-headers-admin.php:1741
 msgid "Does this plugin make my website completely secure?"
 msgstr "Teljesen biztonságossá teszi ez a bővítmény a webhelyemet?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1698
+#: includes/class-playful-sparkle-security-headers-admin.php:1741
 msgid "No. Security headers are one layer of defense-in-depth. They do not replace secure WordPress code, timely updates, strong authentication, least-privilege permissions, backups, input validation, output escaping or CSRF protection. This plugin does not claim to fix vulnerabilities in other plugins."
 msgstr "Nem. A biztonsági fejlécek a többrétegű védelem egyik elemét jelentik. Nem helyettesítik a biztonságos WordPress-kódot, az időben telepített frissítéseket, az erős hitelesítést, a legkisebb jogosultság elvét követő engedélyeket, a biztonsági mentéseket, a bemenetek ellenőrzését, a kimenetek escape-elését vagy a CSRF-védelmet. Ez a bővítmény nem javítja ki más bővítmények sérülékenységeit."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1699
+#: includes/class-playful-sparkle-security-headers-admin.php:1742
 msgid "Why is HSTS disabled by default?"
 msgstr "Miért van a HSTS alapértelmezés szerint kikapcsolva?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1699
+#: includes/class-playful-sparkle-security-headers-admin.php:1742
 msgid "HSTS tells browsers to use HTTPS for future connections. If HTTPS or a certificate is not ready, visitors may be unable to reach the site. includeSubDomains can also affect every subdomain. Browsers retain an HSTS policy until its max-age expires, even after the plugin stops sending it."
 msgstr "A HSTS arra utasítja a böngészőket, hogy a jövőbeni kapcsolatokat HTTPS-en keresztül hozzák létre. Ha a HTTPS vagy a tanúsítvány még nincs megfelelően beállítva, előfordulhat, hogy a látogatók nem érik el a webhelyet. Az includeSubDomains minden aldomaint érinthet. A böngészők a max-age lejártáig megőrzik a HSTS-házirendet akkor is, ha a bővítmény már nem küldi azt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1700
+#: includes/class-playful-sparkle-security-headers-admin.php:1743
 msgid "Should I enable CSP enforcement immediately?"
 msgstr "Azonnal engedélyezzem a CSP kényszerítését?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1700
+#: includes/class-playful-sparkle-security-headers-admin.php:1743
 msgid "No. Start in Report-Only mode, review reports, identify legitimate scripts, styles, frames, images and other resources, and test critical workflows. Switch to enforcement only after a policy has been verified on the live site."
 msgstr "Nem. Kezdd Report-Only módban, ellenőrizd a jelentéseket, azonosítsd a szükséges szkripteket, stíluslapokat, kereteket, képeket és más erőforrásokat, majd teszteld a kritikus munkafolyamatokat. Csak akkor válts kényszerített módra, ha a házirendet az éles webhelyen is ellenőrizted."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1701
+#: includes/class-playful-sparkle-security-headers-admin.php:1744
 msgid "Do security headers cover static files and cached responses?"
 msgstr "A biztonsági fejlécek a statikus fájlokra és a gyorsítótárazott válaszokra is vonatkoznak?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1701
+#: includes/class-playful-sparkle-security-headers-admin.php:1744
 msgid "With PHP-only delivery, headers are applied to responses that execute WordPress. On supported Apache and LiteSpeed single-site installations, explicitly applying the managed .htaccess block allows enabled server-managed headers to cover compatible static files and cached responses handled by that server. CSP and Reporting-Endpoints remain PHP-managed. Nginx and IIS administrators can use the generated manual samples. A CDN or upstream reverse proxy must be configured separately. The verification request checks one cache-busted static WordPress asset; it is not a full-site scan."
 msgstr "Kizárólag PHP-alapú kézbesítés esetén a fejlécek azokra a válaszokra kerülnek rá, amelyeknél a WordPress is lefut. Támogatott Apache- és LiteSpeed-alapú, nem multisite telepítéseken a kezelt .htaccess blokk kifejezett alkalmazásával az engedélyezett, szerver által kezelt fejlécek a szerver által kiszolgált kompatibilis statikus fájlokra és gyorsítótárazott válaszokra is vonatkozhatnak. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú. Az Nginx- és IIS-adminisztrátorok a generált kézi példákat használhatják. A CDN-t vagy az előtte működő reverse proxyt külön kell konfigurálni. Az ellenőrzés egyetlen, gyorsítótárat megkerülő statikus WordPress-erőforrást vizsgál, nem a teljes webhelyet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1702
+#: includes/class-playful-sparkle-security-headers-admin.php:1745
 msgid "Can this plugin prevent CSRF attacks in other plugins?"
 msgstr "Meg tudja akadályozni ez a bővítmény a más bővítmények elleni CSRF-támadásokat?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1702
+#: includes/class-playful-sparkle-security-headers-admin.php:1745
 msgid "No. CSRF protection must be implemented by the application handling each state-changing action, usually with WordPress nonces and capability checks. Security headers do not automatically add nonce verification to vulnerable plugins."
 msgstr "Nem. A CSRF-védelmet annak az alkalmazásnak kell megvalósítania, amely az adott állapotmódosító műveletet kezeli, általában WordPress nonce-okkal és jogosultság-ellenőrzéssel. A biztonsági fejlécek nem adnak automatikusan nonce-ellenőrzést a sérülékeny bővítményekhez."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1703
+#: includes/class-playful-sparkle-security-headers-admin.php:1746
 msgid "Does the plugin modify .htaccess or server configuration?"
 msgstr "Módosítja a bővítmény a .htaccess fájlt vagy a szerverkonfigurációt?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1703
+#: includes/class-playful-sparkle-security-headers-admin.php:1746
 msgid "Only after an administrator explicitly applies server-level delivery. On supported Apache and LiteSpeed single-site installations, the plugin manages one clearly marked .htaccess block, backs up the previous file contents, verifies the resulting headers on a static WordPress asset, and rolls back if verification fails. It never writes Nginx, IIS, hosting-panel or CDN configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
 msgstr "Csak akkor, ha egy adminisztrátor kifejezetten engedélyezi a szerveroldali kézbesítést. Támogatott Apache- és LiteSpeed-alapú, nem multisite telepítéseken a bővítmény egyértelműen megjelölt .htaccess blokkot kezel, biztonsági másolatot készít a fájl korábbi tartalmáról, egy statikus WordPress-erőforráson ellenőrzi a létrejött fejléceket, és sikertelen ellenőrzés esetén visszaállítja a fájlt. Soha nem írja át az Nginx, IIS, tárhelykezelő panelek vagy CDN-ek konfigurációját. A CSP és a Reporting-Endpoints kezelése továbbra is PHP-alapú. Automatikus módban az X-Frame-Options DENY is PHP-kezelésű marad, hogy ne változzon meg a WordPress előnézeteinek szerverre kiterjedő működése."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1704
+#: includes/class-playful-sparkle-security-headers-admin.php:1747
 msgid "Do I need to update server rules after changing settings?"
 msgstr "Frissítenem kell a szerveroldali szabályokat a beállítások módosítása után?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1704
+#: includes/class-playful-sparkle-security-headers-admin.php:1747
 msgid "No. After server-level delivery has been enabled successfully, changes to supported server-managed header settings automatically regenerate and verify the managed .htaccess block. You do not need to use the manual rebuild action after every save. If an automatic update fails, the Delivery tab marks the saved settings as stale and lets you retry. Nginx and IIS samples are generated from saved settings when the Delivery tab loads, but those configurations must be applied manually."
 msgstr "Nem. A szerveroldali kézbesítés sikeres engedélyezése után a támogatott, szerver által kezelt fejlécbeállítások módosításai automatikusan bekerülnek a kezelt .htaccess blokkba, és a rendszer ellenőrzi azokat. Nem kell minden mentés után kézzel újragenerálni a szabályokat. Ha az automatikus frissítés sikertelen, a Kézbesítés lap elavultként jelöli a mentett beállításokat, és lehetővé teszi az újrapróbálkozást. Az Nginx- és IIS-példák a Kézbesítés lap betöltésekor, a mentett beállítások alapján készülnek el, de ezeket manuálisan kell alkalmazni."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1705
+#: includes/class-playful-sparkle-security-headers-admin.php:1748
 msgid "What happens to HSTS when I deactivate the plugin?"
 msgstr "Mi történik a HSTS-sel, ha kikapcsolom a bővítményt?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1705
+#: includes/class-playful-sparkle-security-headers-admin.php:1748
 msgid "During deactivation, the plugin attempts to remove its managed .htaccess block. If cleanup succeeds, the server stops sending the plugin-managed HSTS header. If cleanup fails, the server directive may remain in the file and must be removed manually or by restoring the verified backup after checking for other file changes. Browsers that already received HSTS retain the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0."
 msgstr "A bővítmény deaktiválásakor megpróbálja eltávolítani a kezelt .htaccess blokkot. Ha a takarítás sikeres, a szerver többé nem küldi a bővítmény által kezelt HSTS-fejlécet. Sikertelen takarítás esetén a szerverdirektíva a fájlban maradhat, és manuálisan kell eltávolítani, vagy az ellenőrzött biztonsági másolatból kell visszaállítani, miután a fájl egyéb módosításait is ellenőrizted. Azok a böngészők, amelyek már megkapták a HSTS-t, a max-age lejártáig megőrzik a házirendet. A böngészőben tárolt házirend törléséhez a HTTPS-webhelynek max-age=0 értéket kell küldenie."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1706
+#: includes/class-playful-sparkle-security-headers-admin.php:1749
 msgid "Are any features paid or remotely locked?"
 msgstr "Vannak fizetős vagy távolról zárolt funkciók?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1706
+#: includes/class-playful-sparkle-security-headers-admin.php:1749
 msgid "No. All features included in Playful Sparkle Security Headers are free. The plugin has no paid tier, activation key, license server, advertising, tracking or external monitoring subscription."
 msgstr "Nem. A Playful Sparkle Security Headers minden funkciója ingyenes. A bővítménynek nincs fizetős csomagja, aktiválókulcsa, licenckiszolgálója, hirdetése, követési funkciója vagy külső monitorozási előfizetése."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1709
+#: includes/class-playful-sparkle-security-headers-admin.php:1752
 msgid "Frequently asked questions"
 msgstr "Gyakran ismételt kérdések"
 
-#: includes/class-playful-sparkle-security-headers-reports.php:82
+#: includes/class-playful-sparkle-security-headers-reports.php:97
 msgid "CSP reporting is disabled. Enable CSP in Report-Only or Enforce mode before submitting reports."
 msgstr "A CSP-jelentésküldés ki van kapcsolva. A jelentések beküldése előtt engedélyezd a CSP-t Report-Only vagy Kényszerítés módban."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:94
+#: includes/class-playful-sparkle-security-headers-reports.php:109
 msgid "The report content type is not supported."
 msgstr "A jelentés tartalomtípusa nem támogatott."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:109
+#: includes/class-playful-sparkle-security-headers-reports.php:124
 msgid "The report payload is empty or too large."
 msgstr "A jelentés tartalma üres vagy túl nagy."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:119
+#: includes/class-playful-sparkle-security-headers-reports.php:134
 msgid "The report body must contain valid JSON."
 msgstr "A jelentés törzsének érvényes JSON-adatot kell tartalmaznia."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:129
+#: includes/class-playful-sparkle-security-headers-reports.php:144
 msgid "The report format is not a supported CSP violation report."
 msgstr "A jelentés formátuma nem támogatott CSP-szabálysértési jelentésformátum."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:149
+#: includes/class-playful-sparkle-security-headers-reports.php:186
 msgid "The report does not contain recognizable violation information."
 msgstr "A jelentés nem tartalmaz felismerhető szabálysértési információt."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:157
+#: includes/class-playful-sparkle-security-headers-reports.php:194
 msgid "Too many reports were received. Try again later."
 msgstr "Túl sok jelentés érkezett. Próbáld újra később."
 
+#: includes/class-playful-sparkle-security-headers-reports.php:202
+msgid "The report could not be stored. Try again later."
+msgstr "A jelentést nem sikerült menteni. Próbáld meg később újra."
+
+#: includes/class-playful-sparkle-security-headers-reports.php:209
+msgid "The report was stored, but its notification could not be scheduled."
+msgstr "A jelentés mentése sikerült, de az értesítést nem sikerült ütemezni."
+
 #. translators: %s: site name.
-#: includes/class-playful-sparkle-security-headers-reports.php:496
+#: includes/class-playful-sparkle-security-headers-reports.php:685
 #, php-format
 msgid "[%s] Content Security Policy report received"
 msgstr "[%s] Content Security Policy-jelentés érkezett"
 
-#: includes/class-playful-sparkle-security-headers-reports.php:503
+#: includes/class-playful-sparkle-security-headers-reports.php:692
 msgid "A Content Security Policy violation report was received."
 msgstr "Content Security Policy-szabálysértési jelentés érkezett."
 
 #. translators: %s: Content Security Policy directive name.
-#: includes/class-playful-sparkle-security-headers-reports.php:507
+#: includes/class-playful-sparkle-security-headers-reports.php:696
 #, php-format
 msgid "Directive: %s"
 msgstr "Direktíva: %s"
 
 #. translators: %s: Origin of the resource blocked by the Content Security Policy.
-#: includes/class-playful-sparkle-security-headers-reports.php:512
+#: includes/class-playful-sparkle-security-headers-reports.php:701
 #, php-format
 msgid "Blocked origin: %s"
 msgstr "Blokkolt eredet: %s"
 
 #. translators: %s: Origin of the document that reported the Content Security Policy violation.
-#: includes/class-playful-sparkle-security-headers-reports.php:517
+#: includes/class-playful-sparkle-security-headers-reports.php:706
 #, php-format
 msgid "Document origin: %s"
 msgstr "Dokumentum eredete: %s"
 
 #. translators: %s: Content Security Policy report disposition, such as report or enforce.
-#: includes/class-playful-sparkle-security-headers-reports.php:522
+#: includes/class-playful-sparkle-security-headers-reports.php:711
 #, php-format
 msgid "Disposition: %s"
 msgstr "Rendelkezés: %s"
 
-#: includes/class-playful-sparkle-security-headers-reports.php:582
-#: includes/class-playful-sparkle-security-headers-reports.php:604
+#: includes/class-playful-sparkle-security-headers-reports.php:787
+#: includes/class-playful-sparkle-security-headers-reports.php:811
 msgid "You are not allowed to perform this action."
 msgstr "Nincs jogosultságod ennek a műveletnek a végrehajtásához."
 
-#: includes/class-playful-sparkle-security-headers-reports.php:615
+#: includes/class-playful-sparkle-security-headers-reports.php:822
 msgid "Playful Sparkle Security Headers: test notification"
 msgstr "Playful Sparkle Security Headers: tesztértesítés"
 
-#: includes/class-playful-sparkle-security-headers-reports.php:616
+#: includes/class-playful-sparkle-security-headers-reports.php:823
 msgid "Your WordPress site successfully requested a test notification from Playful Sparkle Security Headers."
 msgstr "A WordPress-webhely sikeresen tesztértesítést kért a Playful Sparkle Security Headers bővítménytől."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:147
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:154
 msgid "Unknown web server"
 msgstr "Ismeretlen webszerver"
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:713
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:749
 msgid "Automatic .htaccess delivery is available only on detected Apache or LiteSpeed single-site installations. Use the generated Nginx/IIS instructions where applicable."
 msgstr "Az automatikus .htaccess-kézbesítés csak azonosított Apache- vagy LiteSpeed-alapú, nem multisite telepítéseken érhető el. Szükség esetén használd a generált Nginx/IIS útmutatót."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:719
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:755
 msgid "Enable at least one server-managed header in Settings before applying server-level delivery."
 msgstr "A szerveroldali kézbesítés alkalmazása előtt engedélyezz legalább egy, szerver által kezelt fejlécet a Beállításokban."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:733
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:791
 msgid "The website root path has changed since server delivery was installed. Automatic updates were stopped to avoid modifying a different .htaccess file. Review the previous installation path and remove its managed block manually if it still exists."
 msgstr "A webhely gyökérkönyvtárának elérési útja megváltozott a szerveroldali kézbesítés telepítése óta. Az automatikus frissítést leállítottuk, hogy ne módosítsunk egy másik .htaccess fájlt. Ellenőrizd a korábbi telepítési útvonalat, és manuálisan távolítsd el a kezelt blokkot, ha még létezik."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:737
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:795
 msgid "The stored .htaccess backup belongs to a different website root. Automatic updates were stopped so the original backup is not applied to the wrong file. Resolve the previous installation manually before retrying."
 msgstr "Az elmentett .htaccess biztonsági másolat egy másik webhely-gyökérkönyvtárhoz tartozik. Az automatikus frissítést leállítottuk, hogy az eredeti biztonsági másolat ne kerüljön rossz fájlra. Újrapróbálkozás előtt manuálisan rendezd a korábbi telepítés állapotát."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:749
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:807
 msgid "The root .htaccess file could not be read. No changes were made."
 msgstr "Nem sikerült beolvasni a gyökérkönyvtár .htaccess fájlját. Nem történt módosítás."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:753
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:811
 msgid "The .htaccess file is larger than 1 MB. Automatic editing was stopped to avoid unsafe file handling."
 msgstr "A .htaccess fájl nagyobb 1 MB-nál. A nem biztonságos fájlkezelés elkerülése érdekében az automatikus módosítás leállt."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:760
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:818
 msgid "The existing Playful Sparkle marker block is incomplete or duplicated. No changes were made. Inspect the .htaccess file manually before retrying."
 msgstr "A meglévő Playful Sparkle jelölőblokk hiányos vagy többször szerepel. Nem történt módosítás. Újrapróbálkozás előtt manuálisan ellenőrizd a .htaccess fájlt."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:786
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:844
 msgid "WordPress could not write and verify the .htaccess file. The original backup has been retained if the file may have changed; inspect the file before retrying."
 msgstr "A WordPress nem tudta írni és ellenőrizni a .htaccess fájlt. Az eredeti biztonsági másolatot megőriztük arra az esetre, ha a fájl módosulhatott. Újrapróbálkozás előtt ellenőrizd a fájlt."
 
 #. translators: 1: verification error, 2: rollback status.
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:809
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:868
 #, php-format
 msgid "The server configuration could not be verified. %1$s. %2$s PHP delivery remains enabled for headers not already managed by a previously verified block."
 msgstr "A szerverkonfigurációt nem sikerült ellenőrizni. %1$s. %2$s A PHP-alapú kézbesítés továbbra is aktív marad azoknál a fejléceknél, amelyeket még nem kezel egy korábban ellenőrzött blokk."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:811
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:870
 msgid "The previous file contents were restored."
 msgstr "A fájl korábbi tartalma visszaállítva."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:811
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:870
 msgid "Automatic rollback could not be confirmed. The backup has been retained for manual recovery."
 msgstr "Az automatikus visszaállítás nem volt megerősíthető. A biztonsági másolatot manuális helyreállításhoz megőriztük."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:819
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:878
 msgid "The managed server block could not be extracted for integrity tracking. PHP delivery remains enabled."
 msgstr "A kezelt szerverblokkot nem sikerült kinyerni az integritás ellenőrzéséhez. A PHP-alapú kézbesítés aktív marad."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:857
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:919
 msgid "No server-managed headers are currently enabled."
 msgstr "Jelenleg egyetlen szerver által kezelt fejléc sincs engedélyezve."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:900
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:994
 msgid "The website root path has changed since server delivery was installed. The plugin did not modify the new .htaccess file. Review the previous installation path and remove its managed block manually if it still exists."
 msgstr "A webhely gyökérkönyvtárának elérési útja megváltozott a szerveroldali kézbesítés telepítése óta. A bővítmény nem módosította az új .htaccess fájlt. Ellenőrizd a korábbi telepítési útvonalat, és manuálisan távolítsd el a kezelt blokkot, ha még létezik."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:904
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:998
 msgid "The stored .htaccess backup belongs to a different website root. The plugin left the current file untouched. Resolve the previous installation manually before retrying."
 msgstr "Az elmentett .htaccess biztonsági másolat egy másik webhely-gyökérkönyvtárhoz tartozik. A bővítmény érintetlenül hagyta az aktuális fájlt. Újrapróbálkozás előtt manuálisan rendezd a korábbi telepítés állapotát."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:923
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1017
 msgid "The .htaccess file could not be read. No changes were made."
 msgstr "Nem sikerült beolvasni a .htaccess fájlt. Nem történt módosítás."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:929
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1023
 msgid "The Playful Sparkle marker block is incomplete or duplicated. The file was left untouched."
 msgstr "A Playful Sparkle jelölőblokk hiányos vagy többször szerepel. A fájl változatlan maradt."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:936
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1030
 msgid "The managed block could not be removed and verified. The backup has been retained for manual recovery."
 msgstr "A kezelt blokkot nem sikerült eltávolítani és ellenőrizni. A biztonsági másolatot manuális helyreállításhoz megőriztük."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1012
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1113
 msgid "Server-level rules were removed because all server-managed headers are now disabled."
 msgstr "A szerveroldali szabályokat eltávolítottuk, mert most már minden, szerver által kezelt fejléc ki van kapcsolva."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1041
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1138
 msgid "The server-level header rules were updated and verified after saving your settings."
 msgstr "A szerveroldali fejlécszabályok frissítése és ellenőrzése megtörtént a beállítások mentése után."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1182
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1283
 msgid "WordPress HTTP functions are unavailable."
 msgstr "A WordPress HTTP-funkciói nem érhetők el."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1191
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1292
 msgid "The static asset verification URL does not use the configured WordPress site origin. To prevent third-party requests, the verification request was not sent."
 msgstr "A statikus erőforrás ellenőrzésére szolgáló URL nem a beállított WordPress-webhely origint használja. A harmadik félnek küldött kérések megelőzése érdekében az ellenőrző kérést nem küldtük el."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1205
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1306
 msgid "No enabled server header can be verified over the current connection. Open WordPress administration over HTTPS to verify HSTS, or enable another server-managed header."
 msgstr "Az aktuális kapcsolaton keresztül egyetlen engedélyezett szerverfejléc sem ellenőrizhető. A HSTS ellenőrzéséhez HTTPS-en keresztül nyisd meg a WordPress adminisztrációs felületét, vagy engedélyezz egy másik, szerver által kezelt fejlécet."
 
 #. translators: %s: WordPress HTTP error.
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1225
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1326
 #, php-format
 msgid "The loopback verification request failed: %s"
 msgstr "A visszahívásos ellenőrző kérés sikertelen: %s"
 
 #. translators: %d: HTTP response status code returned by the verification request.
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1238
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1339
 #, php-format
 msgid "The static asset verification request returned HTTP %d."
 msgstr "A statikus erőforrás ellenőrző kérése %d HTTP-állapotkódot adott vissza."
 
 #. translators: %s: HTTP response header name.
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1253
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1354
 #, php-format
 msgid "The server returned more than one %s header. Server-level delivery was not enabled."
 msgstr "A szerver egynél több %s fejlécet adott vissza. A szerveroldali kézbesítést nem engedélyeztük."
 
 #. translators: 1: header name, 2: observed value.
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1267
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1368
 #, php-format
 msgid "The static asset response did not contain the expected %1$s value. Observed: %2$s. The server configuration was not accepted."
 msgstr "A statikus erőforrás válasza nem tartalmazta a várt %1$s értéket. Észlelt érték: %2$s. A szerverkonfigurációt nem fogadtuk el."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1269
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1370
 msgid "(not present)"
 msgstr "(nincs jelen)"
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1289
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1391
 msgid "WordPress could not determine the website root directory."
 msgstr "A WordPress nem tudta meghatározni a webhely gyökérkönyvtárát."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1312
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1414
 msgid "WordPress does not have direct filesystem access to the site root. For safety, automatic editing was not attempted. Use the generated manual server configuration or configure WordPress filesystem access first."
 msgstr "A WordPress nem rendelkezik közvetlen fájlrendszer-hozzáféréssel a webhely gyökérkönyvtárához. Biztonsági okokból nem történt automatikus módosítás. Használd a generált manuális szerverkonfigurációt, vagy előbb állítsd be a WordPress fájlrendszer-hozzáférését."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1316
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1418
 msgid "The WordPress Filesystem API could not be initialized. No file was changed."
 msgstr "A WordPress Filesystem API inicializálása nem sikerült. Egyetlen fájl sem módosult."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1322
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1424
 msgid "The active WordPress filesystem transport does not support the required operations."
 msgstr "Az aktív WordPress fájlrendszer-átviteli mód nem támogatja a szükséges műveleteket."
 
-#: includes/class-playful-sparkle-security-headers-server-delivery.php:1383
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1443
+msgid "The .htaccess update lock could not be acquired. No changes were made."
+msgstr "Nem sikerült zárolni a .htaccess fájl frissítését. Nem történt módosítás."
+
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1447
+msgid "Another .htaccess update is in progress. Try again shortly."
+msgstr "A .htaccess fájl frissítése már folyamatban van. Próbáld meg újra egy kis idő múlva."
+
+#: includes/class-playful-sparkle-security-headers-server-delivery.php:1537
 msgid "You do not have permission to change server delivery settings."
 msgstr "Nincs jogosultságod a szerveroldali kézbesítés beállításainak módosításához."
+
+#: includes/class-playful-sparkle-security-headers-settings.php:327
+msgid "The Permissions-Policy is invalid. The previous policy was retained."
+msgstr "A Permissions-Policy érvénytelen. A korábbi házirend változatlan maradt."
+
+#: includes/class-playful-sparkle-security-headers-settings.php:356
+msgid "The Content Security Policy is invalid. The previous policy and mode were retained."
+msgstr "A Content Security Policy érvénytelen. A korábbi házirend és mód változatlan maradt."

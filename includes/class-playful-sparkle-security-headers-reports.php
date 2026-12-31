@@ -21,7 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The public endpoint is intentionally unauthenticated because browsers send
  * reports without a WordPress login. Payload size, accepted fields, retention,
- * and request rates are therefore strictly limited.
+ * and request rates are bounded. Reports are stored in an option, and optional
+ * notifications are scheduled through WP-Cron.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
  */
 final class Reports {
 
@@ -33,15 +36,19 @@ final class Reports {
 
 	const MAX_REPORTS_PER_REQUEST = 10;
 
+	const NOTIFICATION_HOOK = 'playful_sparkle_security_headers_send_report_notification';
+
+	/** @var int|null Test override for transient counter expiration. */
 	private static $rate_limit_now_override = null;
 
 	/**
-	 * Register the public reporting route and admin actions.
+	 * Register REST, notification cron, and administrative action callbacks.
 	 *
 	 * @return void
 	 */
 	public static function init(): void {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_route' ) );
+		add_action( self::NOTIFICATION_HOOK, array( __CLASS__, 'send_scheduled_notification' ) );
 		if ( is_admin() ) {
 			add_action( 'admin_post_playful_sparkle_security_headers_clear_reports', array( __CLASS__, 'clear_reports_action' ) );
 			add_action( 'admin_post_playful_sparkle_security_headers_send_test_email', array( __CLASS__, 'send_test_email_action' ) );
@@ -49,7 +56,10 @@ final class Reports {
 	}
 
 	/**
-	 * Register a local endpoint compatible with Reporting API CSP reports.
+	 * Register the unauthenticated POST endpoint on rest_api_init.
+	 *
+	 * Both legacy CSP reports and Reporting API CSP violation reports are
+	 * accepted by receive_report().
 	 *
 	 * @return void
 	 */
@@ -68,10 +78,15 @@ final class Reports {
 	}
 
 	/**
-	 * Receive a CSP report without storing its raw payload or client IP address.
+	 * Validate, rate-limit, and store a public CSP report request.
+	 *
+	 * Recognized reports require a directive and an allowed document origin.
+	 * Origin matching is not authentication: clients can forge an allowed
+	 * origin. Raw payloads and client IP addresses are not stored in records.
+	 * A notification scheduling error can be returned after storage succeeds.
 	 *
 	 * @param WP_REST_Request $request REST request.
-	 * @return WP_REST_Response|WP_Error
+	 * @return WP_REST_Response|WP_Error Accepted response or a validation, rate-limit, or storage error.
 	 */
 	public static function receive_report( WP_REST_Request $request ) {
 		$settings = Settings::get();
@@ -132,11 +147,33 @@ final class Reports {
 		}
 
 		$reports = array();
+		/**
+		 * Filter the document origins accepted by the public CSP report endpoint.
+		 *
+		 * URL paths are ignored when values are normalized to HTTP(S) origins.
+		 *
+		 * @param array<int,string> $origins URLs or origins; defaults to home_url().
+		 */
+		$allowed_origins = apply_filters( 'playful_sparkle_security_headers_report_allowed_origins', array( home_url( '/' ) ) );
+		$allowed_origins = is_array( $allowed_origins ) ? $allowed_origins : array();
+		$allowed_origins = array_filter( array_map(
+			/**
+			 * Normalize one filtered origin, discarding non-string values.
+			 *
+			 * @param mixed $origin Filter-supplied value.
+			 * @return string Canonical origin or an empty string.
+			 */
+			static function ( $origin ) {
+				return is_string( $origin ) ? self::canonical_origin( $origin ) : '';
+			},
+			$allowed_origins
+		) );
 
 		foreach ( $raw_reports as $raw_report ) {
 			$report = self::normalize_report( $raw_report );
 
-			if ( empty( $report['directive'] ) && empty( $report['document_origin'] ) ) {
+			$document_origin = self::canonical_origin( $report['document_origin'] );
+			if ( '' === $document_origin || ! in_array( $document_origin, $allowed_origins, true ) || empty( $report['directive'] ) ) {
 				continue;
 			}
 
@@ -159,8 +196,20 @@ final class Reports {
 			);
 		}
 
-		self::store_reports( $reports );
-		self::maybe_send_notification( $reports[0], $settings );
+		if ( ! self::store_reports( $reports ) ) {
+			return new WP_Error(
+				'playful_sparkle_security_headers_report_storage_busy',
+				__( 'The report could not be stored. Try again later.', 'playful-sparkle-security-headers' ),
+				array( 'status' => 503 )
+			);
+		}
+		if ( ! self::schedule_notification( $settings ) ) {
+			return new WP_Error(
+				'playful_sparkle_security_headers_notification_schedule_failed',
+				__( 'The report was stored, but its notification could not be scheduled.', 'playful-sparkle-security-headers' ),
+				array( 'status' => 503 )
+			);
+		}
 
 		return new WP_REST_Response(
 			array(
@@ -177,8 +226,8 @@ final class Reports {
 	 * The Reporting API may batch multiple reports in one request. Process a
 	 * bounded number so a single request cannot create unbounded work.
 	 *
-	 * @param array $decoded Decoded JSON.
-	 * @return array<int,array>
+	 * @param array<mixed> $decoded Decoded JSON object or batch.
+	 * @return array<int,array<mixed>> Supported raw report bodies, limited for batches.
 	 */
 	private static function extract_reports( array $decoded ): array {
 		if ( isset( $decoded['csp-report'] ) && is_array( $decoded['csp-report'] ) ) {
@@ -212,8 +261,15 @@ final class Reports {
 	 * Full URLs, query strings, fragments, IP addresses and raw JSON are not
 	 * retained. Origins and directive identifiers are sufficient for triage.
 	 *
-	 * @param array $raw Raw report data.
-	 * @return array<string,string>
+	 * @param array<mixed> $raw Legacy or Reporting API report body.
+	 * @return array{
+	 *     time:string,
+	 *     document_origin:string,
+	 *     blocked_origin:string,
+	 *     directive:string,
+	 *     disposition:string,
+	 *     status_code:string
+	 * } Normalized report record.
 	 */
 	private static function normalize_report( array $raw ): array {
 		$document = self::first_value( $raw, array( 'document-uri', 'documentURL', 'documentUrl' ) );
@@ -237,11 +293,11 @@ final class Reports {
 	}
 
 	/**
-	 * Find the first present string value in a report.
+	 * Find and sanitize the first present scalar value in a report.
 	 *
-	 * @param array  $data Source array.
-	 * @param array  $keys Candidate keys.
-	 * @return string
+	 * @param array<mixed> $data Source report body.
+	 * @param string[]     $keys Candidate keys in priority order.
+	 * @return string Sanitized first scalar value, truncated to 2048 bytes, or an empty string.
 	 */
 	private static function first_value( array $data, array $keys ): string {
 		foreach ( $keys as $key ) {
@@ -257,7 +313,7 @@ final class Reports {
 	 * Reduce a URL to its origin, or retain a safe non-URL CSP source label.
 	 *
 	 * @param string $value URL or CSP source label.
-	 * @return string
+	 * @return string HTTP(S) origin, recognized source label, or an empty string.
 	 */
 	private static function origin_only( string $value ): string {
 		$value = trim( $value );
@@ -334,12 +390,31 @@ final class Reports {
 	}
 
 	/**
-	 * Apply per-client and site-wide transient rate limits.
+	 * Canonicalize an HTTP(S) origin for comparison.
+	 *
+	 * @param string $url URL or origin.
+	 * @return string Canonical HTTP(S) origin without a default port, or an empty string.
+	 */
+	private static function canonical_origin( string $url ): string {
+		$origin = self::origin_only( $url );
+		$parts = wp_parse_url( $origin );
+		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+			return '';
+		}
+		if ( isset( $parts['port'] ) && ( ( 'https' === $parts['scheme'] && 443 === $parts['port'] ) || ( 'http' === $parts['scheme'] && 80 === $parts['port'] ) ) ) {
+			return substr( $origin, 0, -strlen( ':' . $parts['port'] ) );
+		}
+		return $origin;
+	}
+
+	/**
+	 * Apply per-client and site-wide report request limits.
 	 *
 	 * The client address is hashed with a site secret and is never stored in
-	 * the report record or as a transient value.
+	 * the report record or as a transient value. A persistent object cache uses
+	 * atomic counters; transient-backed counters are best-effort.
 	 *
-	 * @return bool
+	 * @return bool Whether the applicable client and global counters accepted the request.
 	 */
 	private static function allow_request(): bool {
 		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
@@ -355,7 +430,7 @@ final class Reports {
 		if ( '' !== $key && self::counter_value( $key ) >= 30 ) {
 			return false;
 		}
-		if ( self::counter_value( 'playful_sparkle_security_headers_csp_global_rate' ) >= 300 ) {
+		if ( self::counter_value( 'playful_sparkle_security_headers_csp_global_rate' ) >= 60 ) {
 			return false;
 		}
 
@@ -366,7 +441,7 @@ final class Reports {
 		if ( '' !== $key && ! self::increment_counter( $key, 30 ) ) {
 			return false;
 		}
-		if ( ! self::increment_counter( 'playful_sparkle_security_headers_csp_global_rate', 300 ) ) {
+		if ( ! self::increment_counter( 'playful_sparkle_security_headers_csp_global_rate', 60 ) ) {
 			return false;
 		}
 
@@ -480,28 +555,118 @@ final class Reports {
 	}
 
 	/**
-	 * Store normalized reports in one option update with bounded retention.
+	 * Merge reports by directive and blocked origin under a database advisory lock.
+	 *
+	 * Disposition counters are aggregated, new records precede stored records,
+	 * and storage is limited to MAX_REPORTS. The lock is released even when
+	 * the option update fails.
 	 *
 	 * @param array<int,array<string,string>> $new_reports Normalized reports.
-	 * @return void
+	 * @return bool Whether storage succeeded or already contained the resulting value.
 	 */
-	private static function store_reports( array $new_reports ): void {
-		$stored = get_option( self::OPTION_NAME, array() );
-
-		if ( ! is_array( $stored ) ) {
-			$stored = array();
+	private static function store_reports( array $new_reports ): bool {
+		global $wpdb;
+		$lock_name = 'pssh_reports_' . substr( hash( 'sha256', $wpdb->options ), 0, 40 );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- MySQL advisory-lock queries must bypass the object cache.
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock_name, 1 ) ) ) {
+			return false;
 		}
-
-		$stored = array_values( array_filter( $stored, 'is_array' ) );
-		$reports = array_slice( array_merge( $new_reports, $stored ), 0, self::MAX_REPORTS );
-
-		update_option( self::OPTION_NAME, $reports, false );
+		try {
+			$stored = get_option( self::OPTION_NAME, array() );
+			$stored = is_array( $stored ) ? array_filter( $stored, 'is_array' ) : array();
+			$merged = array();
+			foreach ( array_merge( $new_reports, $stored ) as $report ) {
+				$key = ( $report['directive'] ?? '' ) . "\n" . ( $report['blocked_origin'] ?? '' );
+				$enforce_count = isset( $report['enforce_count'] ) ? max( 0, (int) $report['enforce_count'] ) : ( 'enforce' === ( $report['disposition'] ?? '' ) ? 1 : 0 );
+				$report_count = isset( $report['report_count'] ) ? max( 0, (int) $report['report_count'] ) : ( 'enforce' === ( $report['disposition'] ?? '' ) ? 0 : 1 );
+				if ( ! isset( $merged[ $key ] ) ) {
+					$merged[ $key ] = $report;
+					$merged[ $key ]['enforce_count'] = 0;
+					$merged[ $key ]['report_count'] = 0;
+				}
+				$merged[ $key ]['enforce_count'] = min( 1000000000, $merged[ $key ]['enforce_count'] + $enforce_count );
+				$merged[ $key ]['report_count'] = min( 1000000000, $merged[ $key ]['report_count'] + $report_count );
+			}
+			$reports = array_slice( array_values( $merged ), 0, self::MAX_REPORTS );
+			$result = update_option( self::OPTION_NAME, $reports, false );
+			return $result || get_option( self::OPTION_NAME, array() ) === $reports;
+		} finally {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- MySQL advisory-lock queries must bypass the object cache.
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock_name ) );
+		}
 	}
 
 	/**
-	 * Send at most one notification per hour when notifications are enabled.
+	 * Schedule at most one notification without sending mail in the report request.
 	 *
-	 * @param array $report Normalized report.
+	 * Disabled notifications, a recent attempt, an invalid email, and an
+	 * already-scheduled event are treated as successful no-ops.
+	 *
+	 * @param array<string,mixed> $settings Normalized plugin settings.
+	 * @return bool Whether scheduling succeeded or was unnecessary.
+	 */
+	private static function schedule_notification( array $settings ): bool {
+		if ( empty( $settings['notifications_enabled'] ) || get_transient( 'playful_sparkle_security_headers_notification_attempt' ) ) {
+			return true;
+		}
+		if ( ! is_email( $settings['notification_email'] ) ) {
+			return true;
+		}
+		if ( wp_next_scheduled( self::NOTIFICATION_HOOK ) ) {
+			return true;
+		}
+		return (bool) wp_schedule_single_event( time() + 1, self::NOTIFICATION_HOOK ) || (bool) wp_next_scheduled( self::NOTIFICATION_HOOK );
+	}
+
+	/**
+	 * Send the latest retained report when the notification cron hook fires.
+	 *
+	 * @return void
+	 */
+	public static function send_scheduled_notification(): void {
+		$reports = self::get_reports();
+		if ( ! empty( $reports ) ) {
+			self::maybe_send_notification( $reports[0] );
+		}
+	}
+
+	/**
+	 * Remove pending notification events during plugin deactivation.
+	 *
+	 * Network deactivation visits sites in batches and restores the original
+	 * site context after clearing each site's event.
+	 *
+	 * @param bool $network_wide Whether the network is being deactivated.
+	 * @return void
+	 */
+	public static function deactivate( bool $network_wide = false ): void {
+		if ( ! $network_wide || ! is_multisite() ) {
+			wp_clear_scheduled_hook( self::NOTIFICATION_HOOK );
+			return;
+		}
+		$offset = 0;
+		do {
+			$site_ids = get_sites( array( 'fields' => 'ids', 'number' => 100, 'offset' => $offset ) );
+			foreach ( $site_ids as $site_id ) {
+				switch_to_blog( (int) $site_id );
+				try {
+					wp_clear_scheduled_hook( self::NOTIFICATION_HOOK );
+				} finally {
+					restore_current_blog();
+				}
+			}
+			$offset += count( $site_ids );
+		} while ( 100 === count( $site_ids ) );
+	}
+
+	/**
+	 * Attempt to throttle enabled notifications to one mail attempt per hour.
+	 *
+	 * The throttle transient is written before wp_mail(), including when mail
+	 * delivery subsequently fails; the transient write result is not checked.
+	 *
+	 * @param array<string,mixed>      $report Normalized report.
+	 * @param array<string,mixed>|null $settings Optional settings snapshot; null reloads it.
 	 * @return void
 	 */
 	private static function maybe_send_notification( array $report, $settings = null ): void {
@@ -561,9 +726,21 @@ final class Reports {
 	}
 
 	/**
-	 * Return stored normalized reports.
+	 * Read retained reports from the option and normalize their display fields.
 	 *
-	 * @return array<int,array<string,string>>
+	 * Older individual records without occurrence counts are treated as one
+	 * occurrence of their stored disposition.
+	 *
+	 * @return array<int,array{
+	 *     time:string,
+	 *     document_origin:string,
+	 *     blocked_origin:string,
+	 *     directive:string,
+	 *     disposition:string,
+	 *     status_code:string,
+	 *     enforce_count:int,
+	 *     report_count:int
+	 * }> At most MAX_REPORTS report summaries.
 	 */
 	public static function get_reports(): array {
 		$stored = get_option( self::OPTION_NAME, array() );
@@ -592,6 +769,8 @@ final class Reports {
 				'directive'       => isset( $item['directive'] ) && is_string( $item['directive'] ) ? substr( sanitize_key( $item['directive'] ), 0, 100 ) : '',
 				'disposition'     => $disposition,
 				'status_code'     => isset( $item['status_code'] ) && is_scalar( $item['status_code'] ) ? (string) min( 599, max( 0, absint( $item['status_code'] ) ) ) : '0',
+				'enforce_count'   => isset( $item['enforce_count'] ) ? max( 0, (int) $item['enforce_count'] ) : ( 'enforce' === $disposition ? 1 : 0 ),
+				'report_count'    => isset( $item['report_count'] ) ? max( 0, (int) $item['report_count'] ) : ( 'enforce' === $disposition ? 0 : 1 ),
 			);
 		}
 
@@ -599,7 +778,9 @@ final class Reports {
 	}
 
 	/**
-	 * Delete stored reports after an authorized admin action.
+	 * Handle the clear-reports admin-post action after capability and nonce checks.
+	 *
+	 * Deletes the report option, redirects to the notifications tab, and exits.
 	 *
 	 * @return void
 	 */
@@ -621,7 +802,9 @@ final class Reports {
 	}
 
 	/**
-	 * Send a test notification to the configured recipient.
+	 * Handle the test-email admin-post action after capability and nonce checks.
+	 *
+	 * Attempts a test message, redirects with its result, and exits.
 	 *
 	 * @return void
 	 */

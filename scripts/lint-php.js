@@ -18,6 +18,7 @@ const phpFiles = [];
  * Collect maintainable PHP source files below the repository root.
  *
  * Dependency and build directories are excluded by the ignored-directory set.
+ * Discovered paths are appended to the module-level phpFiles array.
  *
  * @param {string} directory Absolute directory to scan.
  * @return {void}

@@ -4,7 +4,9 @@
 	margin-right: 5px;
 }
 
-.playful-sparkle-security-headers-delivery-status-table {
+.playful-sparkle-security-headers-delivery-status-table,
+.playful-sparkle-security-headers-delivery-warning,
+.playful-sparkle-security-headers-delivery-snippet {
 	max-width: 900px;
 }
 
@@ -12,17 +14,24 @@
 	width: 220px;
 }
 
-.playful-sparkle-security-headers-delivery-warning {
-	max-width: 900px;
+.playful-sparkle-security-headers-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.playful-sparkle-security-headers-actions form {
+	margin: 0;
+}
+
+.playful-sparkle-security-headers-actions .button,
+.playful-sparkle-security-headers-actions .submit {
+	margin: 0;
 }
 
 .playful-sparkle-security-headers-delivery-action {
 	display: inline-block;
-	margin: 0 8px 8px 0;
-}
-
-.playful-sparkle-security-headers-delivery-snippet {
-	max-width: 900px;
 }
 
 .playful-sparkle-security-headers-permissions-options {
@@ -57,6 +66,16 @@
 	box-shadow: none;
 }
 
+.playful-sparkle-security-headers-permissions-options .button:focus-visible {
+	outline: 3px solid #1d2327;
+	outline-offset: 2px;
+}
+
+.playful-sparkle-security-headers-permissions-options .button[aria-disabled="true"] {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
 .playful-sparkle-security-headers-diagnostic-section {
 	margin: 24px 0;
 	padding: 20px;
@@ -65,7 +84,8 @@
 	background: #fff;
 }
 
-.playful-sparkle-security-headers-diagnostic-section h2 {
+.playful-sparkle-security-headers-diagnostic-section h2,
+.playful-sparkle-security-headers-limitations h2 {
 	margin-top: 0;
 }
 
@@ -94,30 +114,29 @@
 	vertical-align: middle;
 }
 
+.playful-sparkle-security-headers-status-ok,
+.playful-sparkle-security-headers-status-warning,
+.playful-sparkle-security-headers-status-error {
+	font-weight: 600;
+}
+
 .playful-sparkle-security-headers-status-ok {
 	background: #e7f5e8;
 	color: #185b22;
-	font-weight: 600;
 }
 
 .playful-sparkle-security-headers-status-warning {
 	background: #fff3cd;
 	color: #7a4e00;
-	font-weight: 600;
 }
 
 .playful-sparkle-security-headers-status-error {
 	background: #fde8e7;
 	color: #9b1c1c;
-	font-weight: 600;
 }
 
 .playful-sparkle-security-headers-limitations {
 	margin-top: 32px;
 	padding-top: 20px;
 	border-top: 2px solid #c3c4c7;
-}
-
-.playful-sparkle-security-headers-limitations h2 {
-	margin-top: 0;
 }

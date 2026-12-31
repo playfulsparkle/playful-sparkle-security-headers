@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.6
+
+- Preserve saved policies when invalid input is submitted, support multiline policies, and retain previously confirmed CSP enforcement and HSTS preload settings.
+- Protect `.htaccess` lines during removal, use locked atomic updates, retain recovery data, and fall back to PHP after failed verification.
+- Avoid adding framing restrictions or enforced CSP in Customizer previews, and preserve other PHP-sent CSP policies.
+- Restrict report origins, combine duplicate violations, reduce the global request limit, and send optional notifications through WP-Cron.
+- Improve settings accessibility, including focus indicators, descriptive controls, and shorter scan announcements.
+- Reduce repeated migration and header-delivery checks, and clean up plugin data and scheduled notifications across multisite installations.
+- Expand automated and WordPress integration tests, refresh translations and code documentation, and harden release workflows and dependency installation.
+
 ## 1.0.5
 
 - Fixed PHPUnit test compatibility with array and object inputs in the WordPress sanitization stub.

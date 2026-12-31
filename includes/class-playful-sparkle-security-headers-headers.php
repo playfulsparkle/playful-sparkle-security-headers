@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Headers verified as active in the managed Apache/LiteSpeed layer are omitted
  * here to avoid duplicates. PHP remains the fallback when the managed block
  * is missing or has changed.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
  */
 final class Headers {
 
@@ -28,7 +30,7 @@ final class Headers {
 	private static $sent = false;
 
 	/**
-	 * Register response hooks.
+	 * Register send() for frontend, admin, and login response hooks.
 	 *
 	 * @return void
 	 */
@@ -39,9 +41,14 @@ final class Headers {
 	}
 
 	/**
-	 * Emit configured headers if PHP can still modify the response.
+	 * Emit configured headers once if PHP can still modify the response.
 	 *
-	 * @param object|null $wp WordPress main query object passed by send_headers (unused).
+	 * Verified server-managed headers are skipped. Advanced policies are
+	 * limited to frontend HTML; Customizer previews omit PHP framing and
+	 * enforced CSP. Existing PHP header values are replaced except for CSP,
+	 * which is appended by send_csp().
+	 *
+	 * @param \WP|null $wp WordPress request object passed by send_headers; unused.
 	 * @return void
 	 */
 	public static function send( $wp = null ): void {
@@ -55,6 +62,7 @@ final class Headers {
 		$headers           = array();
 		$is_admin_context  = is_admin() || self::is_login_request();
 		$is_frontend_html  = ! $is_admin_context && self::is_frontend_html_request();
+		$is_preview        = is_customize_preview();
 
 		if ( ! empty( $settings['enable_x_content_type_options'] ) && ! Server_Delivery::is_header_managed( 'X-Content-Type-Options', $server_snapshot ) ) {
 			$headers['X-Content-Type-Options'] = 'nosniff';
@@ -66,7 +74,7 @@ final class Headers {
 
 		// Advanced browser policies are restricted to front-end HTML. WordPress
 		// core owns its own administration and login framing policies.
-		if ( $is_frontend_html && ! empty( $settings['enable_x_frame_options'] ) && ! Server_Delivery::is_header_managed( 'X-Frame-Options', $server_snapshot ) ) {
+		if ( $is_frontend_html && ! $is_preview && ! empty( $settings['enable_x_frame_options'] ) && ! Server_Delivery::is_header_managed( 'X-Frame-Options', $server_snapshot ) ) {
 			$headers['X-Frame-Options'] = $settings['x_frame_options'];
 		}
 
@@ -112,13 +120,18 @@ final class Headers {
 			}
 		}
 
-		if ( $is_frontend_html ) {
+		if ( $is_frontend_html && ( ! $is_preview || 'enforce' !== $settings['csp_mode'] ) ) {
 			self::send_csp( $settings );
 		}
 	}
 
 	/**
-	 * Send a configured CSP in Report-Only or enforcing mode on front-end HTML.
+	 * Send a configured CSP in Report-Only or enforcing mode on frontend HTML.
+	 *
+	 * An empty or unsafe REST endpoint prevents both headers from being sent.
+	 * Otherwise, the endpoint is appended to the policy. The CSP header is
+	 * appended rather than replacing another policy; Reporting-Endpoints is
+	 * replaced.
 	 *
 	 * @param array<string,mixed> $settings Plugin settings.
 	 * @return void
@@ -144,13 +157,13 @@ final class Headers {
 		$header_name  = 'report-only' === $mode ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
 
 		header( 'Reporting-Endpoints: playful-sparkle-security-headers-csp="' . $endpoint . '"', true );
-		header( $header_name . ': ' . $policy, true );
+		header( $header_name . ': ' . $policy, false );
 	}
 
 	/**
-	 * Identify login requests without relying on an untrusted request parameter.
+	 * Identify login requests from WordPress's global page name.
 	 *
-	 * @return bool
+	 * @return bool Whether the current page is wp-login.php.
 	 */
 	private static function is_login_request(): bool {
 		return isset( $GLOBALS['pagenow'] ) && 'wp-login.php' === $GLOBALS['pagenow'];
@@ -158,9 +171,10 @@ final class Headers {
 
 	/**
 	 * CSP is limited to front-end HTML documents, not admin, AJAX, REST, feeds,
-	 * or login responses.
+	 * or login responses. Requires a PHP response header explicitly declaring
+	 * text/html; a missing Content-Type does not qualify.
 	 *
-	 * @return bool
+	 * @return bool Whether advanced frontend HTML policies may be sent.
 	 */
 	private static function is_frontend_html_request(): bool {
 		if ( is_admin() || is_feed() || self::is_login_request() ) {

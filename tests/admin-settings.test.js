@@ -1,3 +1,8 @@
+/**
+ * Isolated admin-settings behavior tests using a minimal fake DOM and VM.
+ *
+ * @file
+ */
 'use strict';
 
 const assert = require( 'node:assert/strict' );
@@ -5,6 +10,9 @@ const fs = require( 'node:fs' );
 const path = require( 'node:path' );
 const vm = require( 'node:vm' );
 
+/**
+ * Minimal element substitute for exercising controls without a browser.
+ */
 class FakeElement {
 	/**
 	 * Create a minimal browser-element substitute for the admin script test.
@@ -20,6 +28,14 @@ class FakeElement {
 		this.focused = false;
 		this.className = 'button button-secondary';
 		this.attributes = {};
+		this.classList = {
+			/**
+			 * Ignore class-list changes in this fake element.
+			 *
+			 * @return {void}
+			 */
+			toggle() {},
+		};
 	}
 
 	/**
@@ -79,7 +95,6 @@ class FakeElement {
 const elements = {
 	'playful-sparkle-security-headers-permissions-policy': new FakeElement(),
 	'playful-sparkle-security-headers-csp-preset': new FakeElement(),
-	'playful-sparkle-security-headers-apply-csp-preset': new FakeElement(),
 	'playful-sparkle-security-headers-csp-policy': new FakeElement(),
 	'playful-sparkle-security-headers-csp-mode': new FakeElement(),
 	'playful-sparkle-security-headers-csp-enforce-confirm': new FakeElement(),
@@ -205,21 +220,20 @@ elements[ 'playful-sparkle-security-headers-permissions-policy' ].trigger(
 );
 
 assert.equal(
-	toggle( 'geolocation' ).disabled,
-	true,
-	'custom allowlists disable the simple full-block checkbox'
+	toggle( 'geolocation' ).getAttribute( 'aria-disabled' ),
+	'true',
+	'custom allowlists use a focusable disabled control'
 );
+toggle( 'geolocation' ).trigger( 'click' );
 assert.equal(
 	elements[ 'playful-sparkle-security-headers-permissions-policy' ].value,
 	'geolocation=(self)',
 	'custom allowlists remain unchanged'
 );
 
-// Applying a preset fills the policy, switches to Report-Only and focuses the policy field.
+// Selecting a preset applies it immediately and switches to Report-Only.
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'safe';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
-	'click'
-);
+elements[ 'playful-sparkle-security-headers-csp-preset' ].trigger( 'change' );
 
 assert.match(
 	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
@@ -236,18 +250,9 @@ assert.equal(
 	false,
 	'preset clears enforcement confirmation'
 );
-assert.equal(
-	elements[ 'playful-sparkle-security-headers-csp-policy' ].focused,
-	true,
-	'preset moves focus to the changed policy field'
-);
-
 // The balanced preset is available and includes its documented HTTPS upgrade.
-elements[ 'playful-sparkle-security-headers-csp-policy' ].focused = false;
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'optimal';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
-	'click'
-);
+elements[ 'playful-sparkle-security-headers-csp-preset' ].trigger( 'change' );
 
 assert.match(
 	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
@@ -262,9 +267,7 @@ assert.equal(
 
 // Reset clears the text and turns CSP off.
 elements[ 'playful-sparkle-security-headers-csp-preset' ].value = 'reset';
-elements[ 'playful-sparkle-security-headers-apply-csp-preset' ].trigger(
-	'click'
-);
+elements[ 'playful-sparkle-security-headers-csp-preset' ].trigger( 'change' );
 
 assert.equal(
 	elements[ 'playful-sparkle-security-headers-csp-policy' ].value,
@@ -282,4 +285,122 @@ assert.equal(
 	'reset clears enforcement confirmation'
 );
 
-process.stdout.write( 'Admin settings tests passed.\n' );
+/**
+ * Verify an in-flight CSP analysis remains focusable and suppresses repeat clicks.
+ *
+ * Resolves the fake AJAX response as a failure and waits for the promise
+ * handlers to restore the control and update its short status. The promise
+ * rejects if an assertion fails.
+ *
+ * @return {Promise<void>} Resolves after assertions complete.
+ */
+async function testAnalysisLoading() {
+	const button = new FakeElement();
+	const status = new FakeElement();
+	const results = new FakeElement();
+	const loading = new FakeElement();
+	const diagnosticElements = {
+		'playful-sparkle-security-headers-run-csp-analysis': button,
+		'playful-sparkle-security-headers-csp-analysis-status': status,
+		'playful-sparkle-security-headers-csp-analysis-results': results,
+		'playful-sparkle-security-headers-csp-loading': loading,
+	};
+	const diagnosticDocument = {
+		/**
+		 * Capture the DOM-ready callback for the diagnostic test.
+		 *
+		 * @param {string}   name     Event name.
+		 * @param {Function} callback Listener to retain.
+		 * @return {void}
+		 */
+		addEventListener( name, callback ) {
+			if ( name === 'DOMContentLoaded' ) {
+				this.ready = callback;
+			}
+		},
+		/**
+		 * Look up a fake diagnostic element.
+		 *
+		 * @param {string} id Element identifier.
+		 * @return {FakeElement|null} Matching element, if present.
+		 */
+		getElementById( id ) {
+			return diagnosticElements[ id ] || null;
+		},
+		/**
+		 * Provide no permission-feature controls in the diagnostic test.
+		 *
+		 * @return {Array} Empty result.
+		 */
+		querySelectorAll() {
+			return [];
+		},
+	};
+	let resolveRequest;
+	let requests = 0;
+	/**
+	 * Capture the resolver so the test controls when the request completes.
+	 *
+	 * @param {Function} resolve Promise resolver.
+	 * @return {void}
+	 */
+	const request = new Promise( ( resolve ) => {
+		resolveRequest = resolve;
+	} );
+	vm.runInNewContext( source, {
+		document: diagnosticDocument,
+		window: {
+			playfulSparkleSecurityHeadersAdmin: {
+				i18n: {
+					cspAnalysisFailed: 'Failed',
+				},
+			},
+		},
+		/**
+		 * FormData substitute that ignores appended diagnostic parameters.
+		 */
+		FormData: class {
+			/**
+			 * Ignore appended fields in this loading-state test.
+			 *
+			 * @return {void}
+			 */
+			append() {}
+		},
+		/**
+		 * Count calls and return the pending test request.
+		 *
+		 * @return {Promise<Object>} Controlled HTTP response promise.
+		 */
+		fetch() {
+			requests++;
+			return request;
+		},
+	} );
+	diagnosticDocument.ready();
+	button.focus();
+	button.trigger( 'click' );
+	button.trigger( 'click' );
+	assert.equal( requests, 1, 'in-flight scans cannot be repeated' );
+	assert.equal( button.disabled, false, 'loading control remains focusable' );
+	assert.equal( button.focused, true );
+	assert.equal( button.getAttribute( 'aria-disabled' ), 'true' );
+	assert.equal( status.textContent, '' );
+	resolveRequest( { json: () => ( { success: false } ) } );
+	await new Promise( ( resolve ) => setImmediate( resolve ) );
+	assert.equal( button.getAttribute( 'aria-disabled' ), 'false' );
+	assert.equal( status.textContent, 'Failed' );
+}
+
+testAnalysisLoading()
+	.then( () => process.stdout.write( 'Admin settings tests passed.\n' ) )
+	/**
+	 * Report asynchronous assertion failures using the process exit code.
+	 *
+	 * @param {unknown} error Failed assertion or other test error.
+	 * @return {void}
+	 */
+	.catch( ( error ) => {
+		process.stderr.write( String( error ) + '\n' );
+		process.exitCode = 1;
+	} );

@@ -35,6 +35,7 @@ const requiredFiles = [
  *
  * @param {string} message Validation or packaging failure.
  * @return {never} Throws an Error to the surrounding try/catch block.
+ * @throws {Error} Always, with the supplied message.
  */
 function fail( message ) {
 	throw new Error( message );
@@ -44,6 +45,7 @@ function fail( message ) {
  * Verify plugin metadata and version values agree across packaging inputs.
  *
  * @return {void}
+ * @throws {Error} If required metadata, versions, or readme size are invalid.
  */
 function validateMetadata() {
 	const pluginHeader = fs.readFileSync(
@@ -94,9 +96,12 @@ function validateMetadata() {
 }
 
 /**
- * Stage and copy the plugin's installation files into the dist directory.
+ * Replace the dist directory and stage the plugin's installation files.
+ *
+ * Copies required files, installation directories, and available PO/MO files.
  *
  * @return {void}
+ * @throws {Error} If an installation file or directory is missing.
  */
 function copyPluginFiles() {
 	fs.rmSync( distDirectory, { recursive: true, force: true } );
@@ -186,6 +191,7 @@ function copyDirectory( source, destination ) {
  * Create the installation ZIP and corresponding SHA-256 checksum.
  *
  * @return {{archiveSize:number, digest:string}} Archive size and checksum.
+ * @throws {Error} If the archive is missing, incomplete, empty, or too large.
  */
 function createZip() {
 	const zip = new AdmZip();

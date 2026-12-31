@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * response policies may be written to the server layer; advanced policies are
  * opt-in because server rules can affect admin and static responses too. No file
  * is changed until an administrator explicitly applies server delivery.
+ *
+ * @package PlayfulSparkle\SecurityHeaders
  */
 final class Server_Delivery {
 
@@ -40,15 +42,18 @@ final class Server_Delivery {
 	private static $managed_block_current_key = '';
 	private static $response_managed_headers = null;
 	private static $response_managed_hash = null;
+	private static $response_delivery_state = null;
+	private static $response_integrity = null;
 
 	/**
 	 * Build and cache the managed-header snapshot for the current response.
 	 *
 	 * Callers may pass the already validated Settings::get() snapshot once.
-	 * Applying or saving settings invalidates this cache explicitly.
+	 * The result contains header values and their settings hash. Applying,
+	 * verifying, removing, or saving settings invalidates the response cache.
 	 *
 	 * @param array|null $settings Validated settings snapshot.
-	 * @return array<string,mixed>
+	 * @return array{headers:array<string,string>,settings_hash:string} Snapshot for header checks.
 	 */
 	public static function get_response_managed_snapshot( $settings = null ): array {
 		if ( null === $settings ) {
@@ -80,12 +85,14 @@ final class Server_Delivery {
 	public static function invalidate_response_managed_snapshot(): void {
 		self::$response_managed_headers = null;
 		self::$response_managed_hash = null;
+		self::$response_delivery_state = null;
+		self::$response_integrity = null;
 		self::$managed_block_current = null;
 		self::$managed_block_current_key = '';
 	}
 
 	/**
-	 * Register administrative actions and settings synchronization.
+	 * Register admin-post actions and the settings-option update callback.
 	 *
 	 * @return void
 	 */
@@ -103,7 +110,7 @@ final class Server_Delivery {
 	 * Nginx takes precedence because an Nginx edge may proxy to Apache behind it.
 	 *
 	 * @param string $software SERVER_SOFTWARE value.
-	 * @return string
+	 * @return string Detected family: nginx, litespeed, apache, iis, or unknown.
 	 */
 	public static function detect_server( string $software ): string {
 		$software = strtolower( $software );
@@ -130,7 +137,7 @@ final class Server_Delivery {
 	/**
 	 * Return detected server information for the admin interface.
 	 *
-	 * @return array<string,string|bool>
+	 * @return array{family:string,label:string,software:string,automatic_supported:bool} Server details.
 	 */
 	public static function get_environment(): array {
 		$software = isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] )
@@ -310,7 +317,9 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Remove the plugin-owned block while preserving every unrelated line.
+	 * Remove one plugin-owned block and at most one preceding blank separator.
+	 *
+	 * Incomplete or duplicate markers leave the original contents unchanged.
 	 *
 	 * @param string $contents Original .htaccess contents.
 	 * @return array{ok:bool,contents:string,found:bool}
@@ -337,7 +346,7 @@ final class Server_Delivery {
 			);
 		}
 
-		$pattern = '/(?:\r?\n)?^' . preg_quote( $begin, '/' ) . '\r?\n.*?^' . preg_quote( $end, '/' ) . '(?:\r?\n|$)/ms';
+		$pattern = '/(?:(?<=\n)\r?\n)?^' . preg_quote( $begin, '/' ) . '\r?\n.*?^' . preg_quote( $end, '/' ) . '(?:\r?\n|$)/ms';
 		$cleaned = preg_replace( $pattern, '', $contents, 1, $count );
 
 		if ( 1 !== $count || ! is_string( $cleaned ) ) {
@@ -435,9 +444,19 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Return current delivery status and whether settings differ from the block.
+	 * Return environment, delivery state, integrity, and settings freshness.
 	 *
-	 * @return array<string,mixed>
+	 * An intact block can still be stale when the saved settings hash differs.
+	 *
+	 * @return array{
+	 *     environment:array<string,string|bool>,
+	 *     active:bool,
+	 *     delivery_usable:bool,
+	 *     stale:bool,
+	 *     headers:array<string,string>,
+	 *     state:array<mixed>,
+	 *     last_verified:int
+	 * } Current delivery status for the admin interface.
 	 */
 	public static function get_status(): array {
 		$environment = self::get_environment();
@@ -445,7 +464,7 @@ final class Server_Delivery {
 		$headers     = self::get_server_managed_headers();
 		$settings_hash = hash( 'sha256', wp_json_encode( $headers ) );
 		$active       = is_array( $state ) && ! empty( $state['active'] );
-		$file_current = $active && self::is_managed_block_current( $state );
+		$file_current = $active && empty( $state['unverified'] ) && self::is_managed_block_current( $state );
 
 		return array(
 			'environment'    => $environment,
@@ -459,21 +478,36 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Determine whether a header is currently owned by the verified server block.
+	 * Determine whether PHP should defer a header to the verified server block.
 	 *
-	 * @param string $name Header name.
-	 * @return bool
+	 * Requires active, verified state, a matching intact block and settings
+	 * hash, and a header name present in the last successful verification.
+	 * State, integrity, and the settings snapshot are cached for the response.
+	 *
+	 * @param string     $name Header name.
+	 * @param array|null $snapshot Optional result of get_response_managed_snapshot().
+	 * @return bool Whether PHP should omit this header.
 	 */
 	public static function is_header_managed( string $name, $snapshot = null ): bool {
-		$state = get_option( self::STATE_OPTION, array() );
+		if ( null === self::$response_delivery_state ) {
+			$state = get_option( self::STATE_OPTION, array() );
+			self::$response_delivery_state = is_array( $state ) ? $state : array();
+		}
+		$state = self::$response_delivery_state;
 
 		if ( is_array( $state )
 			&& ! empty( $state['active'] )
+			&& empty( $state['unverified'] )
 			&& isset( $state['managed_headers'] )
 			&& is_array( $state['managed_headers'] )
 			&& in_array( $name, $state['managed_headers'], true )
-			&& self::is_managed_block_current( $state )
 		) {
+			if ( null === self::$response_integrity ) {
+				self::$response_integrity = self::is_managed_block_current( $state );
+			}
+			if ( ! self::$response_integrity ) {
+				return false;
+			}
 			$snapshot = is_array( $snapshot )
 				? $snapshot
 				: self::get_response_managed_snapshot();
@@ -490,14 +524,13 @@ final class Server_Delivery {
 	/**
 	 * Check that the exact plugin-owned block remains in the file that was verified.
 	 *
-	 * This read-only check is cached for the current PHP request. File integrity is
-	 * intentionally separate from settings freshness: an intact but stale block
-	 * continues to own its previous header values until an update succeeds, avoiding
-	 * conflicting duplicate PHP values. The dashboard reports stale settings. If
-	 * the file or block changes, PHP delivery resumes.
+	 * The result is cached for the current PHP request. Recent matching file
+	 * metadata avoids reading the block; when a recheck is due, the block hash
+	 * is verified. Refreshed metadata is persisted only in admin requests.
+	 * Settings freshness is checked separately by is_header_managed().
 	 *
-	 * @param array $state Stored delivery state.
-	 * @return bool
+	 * @param array<string,mixed> $state Stored delivery state.
+	 * @return bool Whether file identity, metadata, and the managed block match.
 	 */
 	private static function is_managed_block_current( array $state ): bool {
 		$key = hash( 'sha256', wp_json_encode( array(
@@ -529,13 +562,8 @@ final class Server_Delivery {
 			return false;
 		}
 
-		// File integrity and settings freshness are separate checks. If a settings
-		// update cannot be written/verified, the old verified block may still be
-		// active. Keep PHP from emitting a conflicting second value for a header
-		// that the intact block already owns; get_status() reports the stale
-		// settings hash and the admin UI asks the administrator to retry the update.
-		// If the block itself changes or disappears, this method returns false and
-		// PHP fallback resumes.
+		// Integrity is checked here; is_header_managed() separately compares the
+		// saved settings hash before deciding whether PHP should omit a header.
 
 		// Lightweight identity checks detect a moved installation without loading
 		// wp-admin/includes/file.php on normal front-end requests. Use the raw
@@ -603,9 +631,11 @@ final class Server_Delivery {
 			return false;
 		}
 
-		$state['file_metadata']       = $metadata_after;
-		$state['integrity_checked_at'] = time();
-		update_option( self::STATE_OPTION, $state, false );
+		if ( is_admin() ) {
+			$state['file_metadata']       = $metadata_after;
+			$state['integrity_checked_at'] = time();
+			update_option( self::STATE_OPTION, $state, false );
+		}
 
 		self::$managed_block_current = true;
 		return true;
@@ -707,7 +737,11 @@ final class Server_Delivery {
 	/**
 	 * Apply or refresh server-level headers after explicit administrator approval.
 	 *
-	 * @return true|\WP_Error
+	 * Uses a cooperating-writer lock, backs up the original file on first
+	 * application, and probes the server. A failed probe attempts a rollback;
+	 * the backup is retained when rollback cannot be confirmed.
+	 *
+	 * @return true|\WP_Error Success or an error describing the failed operation.
 	 */
 	public static function apply() {
 		$environment = self::get_environment();
@@ -727,6 +761,28 @@ final class Server_Delivery {
 			return $path;
 		}
 
+		return self::with_file_lock(
+			$path,
+			/**
+			 * Apply the captured headers and environment while the lock is held.
+			 *
+			 * @return true|\WP_Error Apply result.
+			 */
+			static function () use ( $path, $headers, $environment ) {
+				return self::apply_locked( $path, $headers, $environment );
+			}
+		);
+	}
+
+	/**
+	 * Apply while holding the delivery lock.
+	 *
+	 * @param string $path Target file.
+	 * @param array<string,string>     $headers Headers to install.
+	 * @param array<string,string|bool> $environment Detected environment.
+	 * @return true|\WP_Error
+	 */
+	private static function apply_locked( string $path, array $headers, array $environment ) {
 		$state  = get_option( self::STATE_OPTION, array() );
 		$backup = get_option( self::BACKUP_OPTION, false );
 		$path_hash = hash( 'sha256', $path );
@@ -776,7 +832,7 @@ final class Server_Delivery {
 			);
 		}
 
-		if ( ! self::write_file( $filesystem, $path, $updated ) ) {
+		if ( ! self::write_file( $filesystem, $path, $updated, $current ) ) {
 			self::invalidate_response_managed_snapshot();
 			$after_write = $filesystem->get_contents( $path );
 			$unchanged   = is_string( $after_write ) && hash_equals( hash( 'sha256', $current ), hash( 'sha256', $after_write ) );
@@ -788,14 +844,15 @@ final class Server_Delivery {
 			return new \WP_Error( 'playful_sparkle_security_headers_htaccess_write_failed', __( 'WordPress could not write and verify the .htaccess file. The original backup has been retained if the file may have changed; inspect the file before retrying.', 'playful-sparkle-security-headers' ) );
 		}
 
-		$verification = self::verify_headers( $headers );
+		$verified_headers = array();
+		$verification = self::verify_headers( $headers, $verified_headers );
 		if ( is_wp_error( $verification ) ) {
 			// Roll back only if the file still contains exactly the version we wrote.
 			$after_write = $filesystem->get_contents( $path );
 			$rollback_ok = false;
 
 			if ( is_string( $after_write ) && hash_equals( hash( 'sha256', $updated ), hash( 'sha256', $after_write ) ) ) {
-				$rollback_ok = self::write_file( $filesystem, $path, $current );
+				$rollback_ok = self::write_file( $filesystem, $path, $current, $updated );
 
 				if ( $rollback_ok && false === $existing_backup ) {
 					delete_option( self::BACKUP_OPTION );
@@ -829,7 +886,7 @@ final class Server_Delivery {
 			array(
 				'active'          => true,
 				'server'          => $environment['family'],
-				'managed_headers' => array_keys( $headers ),
+				'managed_headers' => $verified_headers,
 				'settings_hash'      => hash( 'sha256', wp_json_encode( $headers ) ),
 				'managed_block_hash' => hash( 'sha256', $managed_block ),
 				'file_path'              => $path,
@@ -848,7 +905,10 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Verify the currently configured server headers without changing files.
+	 * Probe currently configured server headers without changing files.
+	 *
+	 * Active state is marked unverified on probe failure, allowing PHP fallback.
+	 * Success records only headers actually checked and clears the last error.
 	 *
 	 * @return true|\WP_Error
 	 */
@@ -859,26 +919,31 @@ final class Server_Delivery {
 			return new \WP_Error( 'playful_sparkle_security_headers_no_server_headers', __( 'No server-managed headers are currently enabled.', 'playful-sparkle-security-headers' ) );
 		}
 
-		$result = self::verify_headers( $headers );
+		$verified_headers = array();
+		$result = self::verify_headers( $headers, $verified_headers );
+		$state = get_option( self::STATE_OPTION, array() );
 
-		if ( ! is_wp_error( $result ) ) {
-			$state = get_option( self::STATE_OPTION, array() );
-
-			if ( is_array( $state ) && ! empty( $state['active'] ) ) {
+		if ( is_array( $state ) && ! empty( $state['active'] ) ) {
+			$state['unverified'] = is_wp_error( $result );
+			if ( $state['unverified'] ) {
+				$state['last_error'] = $result->get_error_message();
+			} else {
 				$state['verified_at'] = time();
 				$state['last_error']  = '';
-
-				update_option( self::STATE_OPTION, $state, false );
-				self::invalidate_response_managed_snapshot();
-				self::is_managed_block_current( get_option( self::STATE_OPTION, array() ) );
+				$state['managed_headers'] = $verified_headers;
 			}
+			update_option( self::STATE_OPTION, $state, false );
+			self::invalidate_response_managed_snapshot();
 		}
 
 		return $result;
 	}
 
 	/**
-	 * Remove only the plugin-owned .htaccess block.
+	 * Remove only the plugin-owned .htaccess block under the delivery lock.
+	 *
+	 * On success the delivery state and backup are deleted. Failure preserves
+	 * recovery information for inspection.
 	 *
 	 * @return true|\WP_Error
 	 */
@@ -894,6 +959,33 @@ final class Server_Delivery {
 
 		if ( is_wp_error( $path ) ) {
 			return $path;
+		}
+
+		return self::with_file_lock(
+			$path,
+			/**
+			 * Remove the captured file's managed block while the lock is held.
+			 *
+			 * @return true|\WP_Error Removal result.
+			 */
+			static function () use ( $path ) {
+				return self::remove_locked( $path );
+			}
+		);
+	}
+
+	/**
+	 * Remove the block while holding the delivery lock.
+	 *
+	 * @param string $path Target file.
+	 * @return true|\WP_Error
+	 */
+	private static function remove_locked( string $path ) {
+		$state  = get_option( self::STATE_OPTION, array() );
+		$backup = get_option( self::BACKUP_OPTION, false );
+
+		if ( ( ! is_array( $state ) || empty( $state['active'] ) ) && false === $backup ) {
+			return true;
 		}
 
 		$path_hash = hash( 'sha256', $path );
@@ -934,7 +1026,7 @@ final class Server_Delivery {
 		if ( $stripped['found'] ) {
 			$removal_contents = self::get_safe_removal_contents( $current, $stripped, $backup, $path );
 
-			if ( ! self::write_file( $filesystem, $path, $removal_contents ) ) {
+			if ( ! self::write_file( $filesystem, $path, $removal_contents, $current ) ) {
 				return new \WP_Error( 'playful_sparkle_security_headers_htaccess_remove_failed', __( 'The managed block could not be removed and verified. The backup has been retained for manual recovery.', 'playful-sparkle-security-headers' ) );
 			}
 		}
@@ -949,6 +1041,8 @@ final class Server_Delivery {
 
 	/**
 	 * Try to clean up the managed block during plugin deactivation.
+	 *
+	 * A failed removal marks cleanup pending and retains the error and backup.
 	 *
 	 * @return void
 	 */
@@ -977,7 +1071,12 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Refresh the managed block after the administrator has saved header settings.
+	 * Synchronize an active block after the settings option changes.
+	 *
+	 * Unchanged server headers cause no write. Disabling all server headers
+	 * removes the block; an unknown server skips synchronization. Apply or
+	 * removal errors are saved in delivery state and an admin notice transient.
+	 * A failed apply does not deliberately remove the previously verified block.
 	 *
 	 * @param mixed $old_value Previous settings.
 	 * @param mixed $new_value Updated settings.
@@ -1017,19 +1116,15 @@ final class Server_Delivery {
 			return;
 		}
 
+		if ( 'unknown' === self::get_environment()['family'] ) {
+			return;
+		}
+
 		$result = self::apply();
 
 		if ( is_wp_error( $result ) ) {
 			$state['last_error'] = $result->get_error_message();
-			$state['cleanup_pending'] = true;
-
-			$cleanup = self::remove();
-
-			if ( is_wp_error( $cleanup ) ) {
-				$state['cleanup_pending'] = true;
-				$state['last_error'] = $result->get_error_message() . ' ' . $cleanup->get_error_message();
-				update_option( self::STATE_OPTION, $state, false );
-			}
+			update_option( self::STATE_OPTION, $state, false );
 
 			set_transient( 'playful_sparkle_security_headers_delivery_notice', array( 'type' => 'error', 'message' => $result->get_error_message() ), 5 * MINUTE_IN_SECONDS );
 
@@ -1174,12 +1269,16 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Verify all expected server headers on a cache-busted static WordPress asset.
+	 * Verify expected server headers on a same-origin static WordPress asset.
+	 *
+	 * The loopback URL is cache-busted and redirects are not followed. An HTTP
+	 * probe skips HSTS; duplicates and mismatched values fail verification.
 	 *
 	 * @param array<string,string> $expected Expected headers.
-	 * @return true|\WP_Error
+	 * @param string[]             $verified_headers Output parameter populated with checked names on success.
+	 * @return true|\WP_Error Success or a probe/verification error.
 	 */
-	private static function verify_headers( array $expected ) {
+	private static function verify_headers( array $expected, array &$verified_headers ) {
 		if ( ! function_exists( 'wp_remote_get' ) || ! function_exists( 'includes_url' ) ) {
 			return new \WP_Error( 'playful_sparkle_security_headers_probe_unavailable', __( 'WordPress HTTP functions are unavailable.', 'playful-sparkle-security-headers' ) );
 		}
@@ -1274,6 +1373,7 @@ final class Server_Delivery {
 			}
 		}
 
+		$verified_headers = array_keys( $expected );
 		return true;
 	}
 
@@ -1328,27 +1428,96 @@ final class Server_Delivery {
 	}
 
 	/**
-	 * Write and read back a file using the initialized WordPress Filesystem API.
+	 * Serialize cooperating plugin updates using an adjacent persistent lock file.
+	 *
+	 * The exclusive flock is nonblocking and is always released after the
+	 * callback. Writers that do not use this lock can still race with it.
+	 *
+	 * @param string   $path Target path.
+	 * @param callable $operation Operation to run under the lock.
+	 * @return mixed Callback result or WP_Error if the lock cannot be acquired.
+	 */
+	private static function with_file_lock( string $path, callable $operation ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- PHP flock requires a stream; WP_Filesystem has no lock primitive.
+		$lock = @fopen( $path . '.pssh.lock', 'c' );
+		if ( false === $lock ) {
+			return new \WP_Error( 'playful_sparkle_security_headers_lock_failed', __( 'The .htaccess update lock could not be acquired. No changes were made.', 'playful-sparkle-security-headers' ) );
+		}
+		if ( ! flock( $lock, LOCK_EX | LOCK_NB ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the lock stream is required by flock().
+			fclose( $lock );
+			return new \WP_Error( 'playful_sparkle_security_headers_lock_busy', __( 'Another .htaccess update is in progress. Try again shortly.', 'playful-sparkle-security-headers' ) );
+		}
+		try {
+			return $operation();
+		} finally {
+			flock( $lock, LOCK_UN );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the lock stream releases the PHP lock resource.
+			fclose( $lock );
+		}
+	}
+
+	/**
+	 * Replace a file via a same-directory temporary file and rename.
+	 *
+	 * Rejects symlink targets, preserves file mode, rereads the target before
+	 * renaming, and verifies the written bytes. Noncooperating writers can
+	 * still race after the comparison; a failed verification may follow a rename.
 	 *
 	 * @param object $filesystem Filesystem instance.
 	 * @param string $path File path.
 	 * @param string $contents File contents.
-	 * @return bool
+	 * @param string $expected Previous file contents.
+	 * @return bool Whether the replacement and post-write verification succeeded.
 	 */
-	private static function write_file( $filesystem, string $path, string $contents ): bool {
-		$permissions = method_exists( $filesystem, 'getchmod' ) ? $filesystem->getchmod( $path ) : false;
-
-		if ( false === $permissions || '' === $permissions ) {
-			$permissions = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644;
-		}
-
-		if ( ! $filesystem->put_contents( $path, $contents, $permissions ) ) {
+	private static function write_file( $filesystem, string $path, string $contents, string $expected ): bool {
+		if ( is_link( $path ) ) {
 			return false;
 		}
-
-		$written = $filesystem->get_contents( $path );
-
-		return is_string( $written ) && hash_equals( hash( 'sha256', $contents ), hash( 'sha256', $written ) );
+		$permissions = @fileperms( $path );
+		$directory = realpath( dirname( $path ) );
+		if ( false === $permissions || false === $directory ) {
+			return false;
+		}
+		$temp = @tempnam( $directory, '.pssh-' );
+		if ( false === $temp ) {
+			return false;
+		}
+		try {
+			if ( realpath( dirname( $temp ) ) !== $directory
+				|| ! $filesystem->put_contents( $temp, $contents, $permissions & 07777 )
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Preserve the exact existing target mode on the staged file.
+				|| ! @chmod( $temp, $permissions & 07777 )
+			) {
+				return false;
+			}
+			$current = $filesystem->get_contents( $path );
+			if ( ! is_string( $current ) || ! hash_equals( hash( 'sha256', $expected ), hash( 'sha256', $current ) ) ) {
+				return false;
+			}
+			if ( method_exists( $filesystem, 'move' ) ) {
+				$moved = $filesystem->move( $temp, $path, true );
+			} else {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Compatibility fallback for filesystem test doubles.
+				$moved = @rename( $temp, $path );
+			}
+			if ( ! $moved ) {
+				return false;
+			}
+			$written = $filesystem->get_contents( $path );
+			return is_string( $written ) && hash_equals( hash( 'sha256', $contents ), hash( 'sha256', $written ) );
+		} finally {
+			if ( file_exists( $temp ) ) {
+				if ( method_exists( $filesystem, 'delete' ) ) {
+					$filesystem->delete( $temp, false, 'f' );
+				} elseif ( function_exists( 'wp_delete_file' ) ) {
+					wp_delete_file( $temp );
+				} else {
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Compatibility fallback outside WordPress bootstrap.
+					@unlink( $temp );
+				}
+			}
+		}
 	}
 
 	/**
