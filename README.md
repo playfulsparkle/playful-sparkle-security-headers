@@ -1,85 +1,197 @@
 # Playful Sparkle Security Headers
 
-**Requirements:** WordPress 6.6 or later · PHP 7.4 or later<br>
-**Version:** 1.0.6<br>
-**License:** GPL-2.0-or-later
+[GitHub repository](https://github.com/playfulsparkle/playful-sparkle-security-headers) · [Playful Sparkle](https://playfulsparkle.com/)
 
-Configure, deliver, and inspect WordPress security headers, HSTS, and Content Security Policy from a native administration screen.
+Playful Sparkle Security Headers lets you configure WordPress HTTP security headers, HSTS and Content Security Policy (CSP), inspect delivered response headers, review CSP violations and optionally deliver selected headers at the web-server level.
+
+**Version:** 1.0.6  
+**Requirements:** WordPress 6.6+ · PHP 7.4+  
+**License:** GPL-2.0-or-later
 
 ## Features
 
-- Configure `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, HSTS, and `Permissions-Policy`.
-- Configure Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP), and Cross-Origin-Embedder-Policy (COEP).
-- Configure Content Security Policy (CSP) in Report-Only or enforcing mode, with starter presets.
-- Review locally stored CSP violation summaries and optionally receive email notifications.
-- Compare configured headers with the homepage and a representative static stylesheet using the on-demand Security Header Delivery Audit.
-- Analyze detected CSP policies, directive recommendations, and grouped violation counts.
-- Optionally manage a marked `.htaccess` block on supported Apache and LiteSpeed single-site installations.
-- Generate manual configuration samples for Nginx and Microsoft IIS.
+- **Standard security headers:** Configure `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+- **HSTS:** Configure `Strict-Transport-Security`, including `max-age`, `includeSubDomains` and the `preload` directive. HSTS is disabled by default. In PHP mode it is sent only when WordPress recognizes HTTPS; the managed Apache/LiteSpeed block uses an HTTPS-only server condition.
+- **Permissions Policy:** Configure the policy directly or use quick controls for accelerometer, autoplay, camera, screen capture, encrypted media, fullscreen, geolocation, gyroscope, magnetometer, microphone, MIDI, payment, picture-in-picture, passkey/credential access, screen wake lock, USB, Web Share and XR spatial tracking. The controls add or remove `feature=()` directives while preserving custom allowlists and other directives.
+- **Cross-origin policies:** Configure Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP) and Cross-Origin-Embedder-Policy (COEP).
+- **Content Security Policy:** Use CSP in Disabled, Report-Only or Enforce mode. The Safe default and Optimal baseline presets provide starting points; Reset clears the policy and disables CSP. Applying a preset replaces the policy field and switches CSP to Report-Only. Enforcing a policy requires separate explicit confirmation.
+- **Local CSP reporting:** Receive legacy CSP reports and Reporting API reports through a same-site REST endpoint. Reports are normalized, merged and stored locally.
+- **CSP email notifications:** Optionally receive rate-limited email summaries through the site's WordPress mail system. A test-email action is available.
+- **Security Header Delivery Audit:** Compare configured headers with responses from the homepage and a representative plugin stylesheet.
+- **CSP Policy Analysis:** Review configured and detected CSP policies, duplicate directives, selected potentially unsafe sources, recommendations and grouped stored violations.
+- **Server-level delivery:** Optionally manage a marked `.htaccess` block on supported Apache and LiteSpeed single-site installations. Nginx and Microsoft IIS configuration samples are generated for manual use.
+- **Privacy information:** Adds a suggested privacy-policy statement describing local CSP report storage, notifications and the optional `.htaccess` backup.
 
-## Installation
+## Installation and setup
 
-1. Upload the plugin ZIP through **Plugins > Add New Plugin > Upload Plugin**.
+1. Upload the plugin ZIP through **Plugins → Add New Plugin → Upload Plugin**.
 2. Activate **Playful Sparkle Security Headers**.
-3. Open **Settings > Playful Sparkle Security Headers**.
-4. Review the Dashboard and Settings sections. HSTS and CSP are disabled by default.
-5. Run the delivery audit or CSP analysis from the Dashboard when needed.
-6. To use server-level delivery on a supported Apache or LiteSpeed site, review the notice in the Delivery section and explicitly apply the managed `.htaccess` configuration.
+3. Open **Settings → Playful Sparkle Security Headers**. A Dashboard and Settings shortcut is also available on the Installed Plugins screen.
+4. Review the Dashboard and configure the headers you need in **Settings**.
+5. HSTS, Permissions-Policy, COOP, CORP, COEP and CSP are disabled by default. The conservative defaults enable `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+6. Use **Delivery** only if you need server-level delivery. Activation does not modify `.htaccess`.
+7. Use **Content Security Policy** to configure a policy and its reporting mode. Start with Report-Only and test important site workflows before enforcement.
 
-Activation does not modify `.htaccess`. Server-level configuration and diagnostic scans are initiated by an administrator; scans do not run automatically or save a scan history.
+The plugin does not modify WordPress core files. It uses WordPress hooks for PHP delivery and does not require rewrite-rule changes.
+
+## Settings and header scope
+
+The plugin provides Dashboard, Settings, Delivery, Content Security Policy, Notifications and FAQ sections.
+
+The standard settings include:
+
+- `X-Content-Type-Options: nosniff`.
+- A selectable `Referrer-Policy`, including `strict-origin-when-cross-origin`, `same-origin` and `no-referrer`.
+- `X-Frame-Options: SAMEORIGIN` or `DENY`.
+
+Advanced settings include:
+
+- `Permissions-Policy`, with a policy editor and controls for selected browser features.
+- COOP values: `same-origin`, `same-origin-allow-popups` and `unsafe-none`.
+- CORP values: `same-origin`, `same-site` and `cross-origin`.
+- COEP values: `unsafe-none`, `require-corp` and `credentialless`.
+- HSTS duration, subdomain coverage and preload options. Enabling preload requires explicit confirmation, a `max-age` of at least one year and `includeSubDomains`; the plugin does not submit domains to browser preload lists.
+- CSP in Disabled, Report-Only or Enforce mode.
+
+By default, PHP delivery adds the enabled standard headers to WordPress-generated responses where PHP can still set headers. Advanced browser policies and `X-Frame-Options` are limited to front-end HTML. HSTS is sent only when WordPress recognizes the request as HTTPS. CSP is limited to front-end HTML and is not sent on administration, login, REST, AJAX, feed or non-HTML responses.
+
+The plugin appends its CSP header rather than replacing another PHP-sent CSP policy. Multiple enforced CSP policies are applied together by browsers and can make a site more restrictive than expected.
 
 ## Header Delivery
 
-By default, the plugin sends supported headers on WordPress-generated responses when PHP can still modify response headers.
+PHP delivery is used by default. On supported Apache and LiteSpeed single-site installations, an administrator can explicitly enable automatic server-level delivery.
 
-On supported Apache and LiteSpeed single-site installations, an administrator can apply a managed block in the website-root `.htaccess` file. This requires a writable file and WordPress direct filesystem access. The plugin preserves content outside its markers, stores an original backup, and verifies delivery using a cache-busted same-origin static asset. This is a limited check, not a full-site scan.
+The automatic server integration:
 
-Updates use an adjacent persistent lock file and atomic replacement. Symbolic-link `.htaccess` files are not changed. The lock coordinates this plugin's own updates; other tools that ignore it can still race, so avoid editing the file concurrently. When a probe fails, the plugin attempts to restore the previous file and retains the backup if recovery cannot be confirmed.
+- Manages only a clearly marked block in the website-root `.htaccess` file.
+- Requires WordPress direct filesystem access and a writable supported file.
+- Preserves content outside the plugin's markers and stores the original file contents as a backup.
+- Uses a persistent lock and atomic file replacement for updates.
+- Verifies delivery by requesting a cache-busted, same-origin static WordPress asset before accepting the configuration.
+- Attempts to restore the previous file if verification fails. Recovery data is retained if cleanup cannot be confirmed.
+- Automatically regenerates and verifies server-managed rules after relevant settings change, once server-level delivery has been enabled.
 
-If a verified block is missing, changed, or fails verification, PHP fallback resumes for affected headers. A failed update can leave an older server block in place; those server rules may still take precedence over or conflict with newer PHP headers until delivery is corrected. Review the Delivery status and retry the update.
+Automatic `.htaccess` delivery is not available on Nginx, IIS or Multisite. The plugin does not edit hosting-panel, reverse-proxy or CDN configuration.
 
-The server block can apply supported headers to compatible static files and cached responses. CSP and `Reporting-Endpoints` remain PHP-managed, as does `X-Frame-Options: DENY` in automatic mode. In Customizer previews, the plugin does not add its own framing header or enforced CSP. Elsewhere, it appends CSP rather than replacing another PHP-sent CSP policy.
+The automatic server block can deliver supported headers to compatible static files and cached responses. CSP and `Reporting-Endpoints` remain PHP-managed. `X-Frame-Options: DENY` also remains PHP-managed in automatic mode; the managed server layer uses `SAMEORIGIN` for framing protection.
 
-Nginx and IIS samples must be applied by the hosting administrator. The plugin does not edit Nginx, IIS, hosting-panel, reverse-proxy, or CDN configuration.
+The Delivery screen generates Nginx and Microsoft IIS snippets from saved settings. These must be reviewed, placed in the correct server or virtual-host context and applied by the hosting administrator. The plugin does not install or reload those configurations.
+
+If a verified managed block is missing or changed, PHP delivery resumes for affected headers. If an update fails while an older managed block remains intact, its previously verified values may still be active; review the Delivery status and resolve stale rules before assuming the saved settings are being served.
 
 ## Security Header Delivery Audit
 
-The Dashboard audit compares enabled settings and configured values with response headers on the frontend homepage and a representative plugin stylesheet. It checks `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Strict-Transport-Security`, `Permissions-Policy`, COOP, CORP, COEP, CSP, and CSP Report-Only.
+Run **Scan security headers** from the Dashboard to compare configured values with response headers returned by:
 
-Results distinguish matches, missing or mismatched values, disabled headers detected externally, and inconclusive checks. Failed requests show the target and error rather than claiming that its headers are missing. A detected header may come from the web server, another plugin, a reverse proxy, or a CDN; the audit does not identify its source. HSTS verification is inconclusive over HTTP; use an HTTPS site URL to verify it.
+- The frontend homepage.
+- A representative static stylesheet shipped with the plugin.
 
-This is a bounded spot check, not a crawler or complete delivery assessment. It does not inspect every page, file, cache variation, or CDN edge. A failed or inconclusive request does not by itself prove a header is broken.
+The audit checks `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Strict-Transport-Security`, `Permissions-Policy`, COOP, CORP, COEP, CSP and CSP Report-Only.
+
+Results distinguish matching, missing or mismatched values, externally detected headers that are disabled in the plugin, and inconclusive checks. A detected header may come from PHP, the web server, another plugin, a reverse proxy or a CDN; the audit does not identify its source.
+
+HSTS cannot be verified over HTTP. Use an HTTPS site URL for that check. The audit is a bounded spot check, not a crawler or a complete test of every page, file, cache variation or CDN edge.
 
 ## CSP Policy Analysis
 
-Run **Analyze CSP** from the Dashboard to compare configured CSP with enforced and Report-Only response policies detected on the frontend homepage. Detected policies remain separate. The analysis parses directives, identifies duplicates, flags selected sources such as `'unsafe-inline'`, `'unsafe-eval'`, `*`, and `http:`, and suggests reviewing missing directives.
+Run **Analyze CSP** from the Dashboard to compare the configured policy with enforced and Report-Only CSP headers detected on the homepage.
 
-These advisory checks are not a complete CSP validator, browser simulation, or guarantee of safety or compatibility. Browsers apply enforced policies together; Report-Only policies report violations but do not block resources. Analysis does not modify the policy.
+The analysis:
 
-The analysis also groups stored CSP reports by directive and blocked origin, with counts for enforced and Report-Only violations. It does not crawl the site to generate reports. Both diagnostics use authenticated WordPress AJAX requests and display results without saving scan history.
+- Keeps detected enforced and Report-Only policies separate.
+- Parses policy directives and identifies duplicate directives.
+- Flags selected source expressions such as `'unsafe-inline'`, `'unsafe-eval'`, `*`, `http:`, `https:`, `data:` and `blob:`.
+- Recommends reviewing missing directives such as `default-src`, `object-src`, `base-uri`, `frame-ancestors` and `form-action`.
+- Groups stored CSP reports by directive and blocked origin, including separate enforced and Report-Only occurrence counts.
 
-## Important Configuration Notes
+These are advisory checks, not a complete CSP validator, browser simulation or guarantee of compatibility. Analysis does not modify the policy. Browsers enforce enforced policies; Report-Only policies report violations without blocking resources.
 
-HSTS is disabled by default. Enable it only after confirming that the site works consistently over HTTPS. Browsers retain an HSTS policy until its `max-age` expires, even if the plugin stops sending it. `includeSubDomains` affects covered subdomains; the `preload` token has additional requirements and does not submit a domain to browser preload lists.
+## CSP Reports, notifications and privacy
 
-CSP is disabled by default. Start in **Report-Only**, review reports, and test important workflows before enforcement. Restrictive policies can block scripts, styles, frames, fonts, images, payment flows, analytics, embeds, or editor features. Invalid nonempty CSP or Permissions-Policy input retains the previous policy and displays an error; an empty field clears it.
+When CSP is enabled in Report-Only or Enforce mode, the plugin advertises a same-site Reporting API endpoint and includes both `report-to` and the legacy `report-uri` reporting directives in the policy.
 
-`Permissions-Policy`, COOP, CORP, and COEP can affect browser features, third-party resources, authentication pop-ups, and embedded content. Test each policy against your site's functionality.
+The report endpoint is public because browsers submit reports without a WordPress login. It accepts supported CSP report formats, limits request size and batch processing, checks the reported document origin against the site's `home_url()` origin, and supports additional allowed origins through the `playful_sparkle_security_headers_report_allowed_origins` filter. Origin matching is not authentication; a client can forge an allowed origin.
 
-## CSP Reports and Privacy
+Reports are normalized and merged by directive and blocked origin. The plugin retains up to 100 summaries and does not expire them by age. The Notifications screen shows 20 reports per page and lets an administrator clear stored reports.
 
-The public report endpoint is unauthenticated. Reports must identify the site's `home_url()` origin; additional language domains can be allowed with the `playful_sparkle_security_headers_report_allowed_origins` filter. Origin matching is not authentication: a client can forge an allowed origin.
+Stored records contain origins, directives, disposition, status and timestamps. They do not contain the raw report body, full URLs, query strings or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Limits are 30 requests per client and 60 requests globally per minute. Without a persistent object cache, transient-backed counters are best-effort; visitors behind a proxy may share a client bucket. Forwarded address headers are not trusted.
 
-Reports are merged by directive and blocked origin, with up to 100 normalized summaries retained and no age-based expiry. The global limit is 60 requests per minute. Without a persistent object cache, limits are best-effort; visitors behind a proxy may share a client bucket. Forwarded address headers are not trusted.
+When enabled, email summaries are sent through WordPress mail and scheduled with WP-Cron. Email attempts are limited to one per hour. The Notifications screen includes a test-email action and a configurable recipient. Delivery depends on the site's WordPress mail and cron configuration.
 
-Stored summaries include origins and directives, not full URLs, query strings, raw request bodies, or raw visitor IP addresses. A short-lived keyed hash derived from the remote address may be used for rate limiting. Optional email alerts use WordPress mail and a scheduled WP-Cron event, so delivery depends on the site's cron configuration.
+The plugin adds suggested content to the WordPress Privacy Policy Guide. It describes local report storage, optional email notifications and the `.htaccess` backup created when server-level delivery is explicitly enabled.
 
-## Support
+## Important configuration notes
 
-For plugin support, bug reports, or security concerns, contact [Playful Sparkle](https://playfulsparkle.com/) at [hello@playfulsparkle.com](mailto:hello@playfulsparkle.com).
+- **HSTS:** Enable it only after confirming that the complete site works consistently over HTTPS. Browsers retain an HSTS policy until its `max-age` expires, even after the plugin stops sending it. `includeSubDomains` affects every covered subdomain. The `preload` directive has additional requirements; adding the token does not submit a domain to browser preload lists.
+- **CSP:** Start in Report-Only, review reports and test critical workflows before enabling enforcement. Restrictive policies can block scripts, styles, images, fonts, frames, payments, analytics, embeds or editor features. Applying a preset replaces the policy field and switches CSP to Report-Only; presets are not enforced automatically.
+- **Permissions-Policy, COOP, CORP and COEP:** These policies can affect browser capabilities, third-party resources, authentication pop-ups and embedded content. Test them against the site's integrations.
+- **Other header sources:** A web server, another plugin, reverse proxy or CDN may send the same header. Review all delivery layers and avoid conflicting policies.
+- **Server-level scope:** Server rules can affect static files, cached responses and responses outside the public front end. Review advanced policies before applying them at server scope.
 
-Please report exploitable security issues privately rather than posting them in a public forum.
+## Multisite
+
+The plugin can be network-activated. Settings and CSP reports are stored per site. Automatic `.htaccess` management is not available on Multisite; PHP delivery remains available, and manual Nginx/IIS guidance can be reviewed where relevant.
+
+## Development
+
+The repository includes Composer, Node.js, PHPUnit, JavaScript tests, PHP/JavaScript/CSS linting, translation scripts and ZIP packaging.
+
+**Development requirements:**
+
+- PHP 7.4 or later and Composer.
+- Node.js 20 or later (the CI workflow currently uses Node.js 22.19).
+- npm 10 or later.
+- WP-CLI for the WordPress translation commands.
+
+Install dependencies:
+
+```bash
+composer install
+npm ci
+```
+
+Run linting and tests:
+
+```bash
+npm run lint
+composer test
+npm test
+```
+
+Generate and update translations:
+
+```bash
+npm run make-pot
+npm run update-po
+npm run make-mo
+```
+
+Build and package:
+
+```bash
+npm run build
+```
+
+To create the distribution ZIP without running the complete build sequence:
+
+```bash
+npm run zip
+```
+
+The build validates Composer configuration, runs linting and tests, then creates the installation ZIP. GitHub Actions also runs PHP tests on PHP 7.4 and 8.4 and WordPress integration checks using WordPress 6.6 and the latest available WordPress release.
+
+## Translation maintenance
+
+The translation template is `languages/playful-sparkle-security-headers.pot`. Update existing PO files incrementally after source changes; source line-number changes alone do not require retranslating unchanged strings.
+
+Bundled translations are provided for German (`de_DE`), Hungarian (`hu_HU`) and Slovak (`sk_SK`). The repository includes PO and MO files for these locales.
+
+## Support and security reports
+
+For support requests and bug reports, use the [GitHub issue tracker](https://github.com/playfulsparkle/playful-sparkle-security-headers/issues) or contact [Playful Sparkle](https://playfulsparkle.com/) at [hello@playfulsparkle.com](mailto:hello@playfulsparkle.com).
+
+Please report exploitable security vulnerabilities privately by email rather than posting exploit details in a public issue.
 
 ## License
 
-GPL-2.0-or-later.
+GPL-2.0-or-later. See [LICENSE](LICENSE).
