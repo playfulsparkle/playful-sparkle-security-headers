@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Playful Sparkle <hello@playfulsparkle.com>\n"
 "Last-Translator: Playful Sparkle <hello@playfulsparkle.com>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2027-01-02T09:24:27+00:00\n"
+"PO-Revision-Date: 2027-01-02T18:55:07+00:00\n"
 "POT-Creation-Date: 2026-12-30T08:48:48+00:00\n"
 "Project-Id-Version: Playful Sparkle Security Headers 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/playful-sparkle-security-headers\n"
@@ -47,17 +47,17 @@ msgid "The delivery audit could not be completed."
 msgstr "Das Zustellungs-Audit konnte nicht abgeschlossen werden."
 
 #: includes/class-playful-sparkle-security-headers-admin.php:97
-#: includes/class-playful-sparkle-security-headers-admin.php:1073
+#: includes/class-playful-sparkle-security-headers-admin.php:1076
 msgid "Header or policy"
 msgstr "Header oder Richtlinie"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:98
-#: includes/class-playful-sparkle-security-headers-admin.php:1074
+#: includes/class-playful-sparkle-security-headers-admin.php:1077
 msgid "Plugin configuration"
 msgstr "Plugin-Konfiguration"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:99
-#: includes/class-playful-sparkle-security-headers-admin.php:1075
+#: includes/class-playful-sparkle-security-headers-admin.php:1078
 msgid "Configured value"
 msgstr "Konfigurierter Wert"
 
@@ -130,9 +130,9 @@ msgid "CSP policy comparison"
 msgstr "CSP-Richtlinienvergleich"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:117
-#: includes/class-playful-sparkle-security-headers-admin.php:1574
+#: includes/class-playful-sparkle-security-headers-admin.php:1577
 msgid "Disposition"
-msgstr "Disposition"
+msgstr "Modus"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:118
 msgid "Configured or detected"
@@ -159,9 +159,9 @@ msgid "Report-Only"
 msgstr "Nur Berichte"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:124
-#: includes/class-playful-sparkle-security-headers-admin.php:1125
-#: includes/class-playful-sparkle-security-headers-admin.php:1130
-#: includes/class-playful-sparkle-security-headers-admin.php:1131
+#: includes/class-playful-sparkle-security-headers-admin.php:1128
+#: includes/class-playful-sparkle-security-headers-admin.php:1133
+#: includes/class-playful-sparkle-security-headers-admin.php:1134
 msgid "Not configured"
 msgstr "Nicht konfiguriert"
 
@@ -174,7 +174,7 @@ msgid "Parsed directives"
 msgstr "Geparste Direktiven"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:127
-#: includes/class-playful-sparkle-security-headers-admin.php:1571
+#: includes/class-playful-sparkle-security-headers-admin.php:1574
 msgid "Directive"
 msgstr "Direktive"
 
@@ -195,7 +195,7 @@ msgid "Collected CSP violations"
 msgstr "Erfasste CSP-Verstöße"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:132
-#: includes/class-playful-sparkle-security-headers-admin.php:1572
+#: includes/class-playful-sparkle-security-headers-admin.php:1575
 msgid "Blocked origin"
 msgstr "Blockierter Ursprung"
 
@@ -226,9 +226,9 @@ msgid "Delivery"
 msgstr "Auslieferung"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:211
-#: includes/class-playful-sparkle-security-headers-admin.php:1492
+#: includes/class-playful-sparkle-security-headers-admin.php:1495
 msgid "Content Security Policy"
-msgstr "Content Security Policy"
+msgstr "Richtlinie zur Inhaltssicherheit"
 
 #: includes/class-playful-sparkle-security-headers-admin.php:212
 msgid "Notifications"
@@ -270,995 +270,995 @@ msgstr "Der Zielursprung konnte nicht validiert werden."
 msgid "HSTS cannot be verified over HTTP. Verify using an HTTPS site URL."
 msgstr "HSTS kann nicht über HTTP überprüft werden. Verwenden Sie zur Überprüfung eine HTTPS-Website-URL."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:410
-#: includes/class-playful-sparkle-security-headers-admin.php:606
+#: includes/class-playful-sparkle-security-headers-admin.php:413
+#: includes/class-playful-sparkle-security-headers-admin.php:609
 msgid "Inconclusive because verification could not be completed"
 msgstr "Nicht eindeutig, da die Überprüfung nicht abgeschlossen werden konnte"
 
 #. translators: %d: HTTP redirect status code.
-#: includes/class-playful-sparkle-security-headers-admin.php:492
+#: includes/class-playful-sparkle-security-headers-admin.php:495
 #, php-format
 msgid "The target returned HTTP redirect status %d. Redirects are not followed during verification."
 msgstr "Das Ziel hat den HTTP-Weiterleitungsstatus %d zurückgegeben. Weiterleitungen werden während der Überprüfung nicht verfolgt."
 
 #. translators: %d: HTTP status code.
-#: includes/class-playful-sparkle-security-headers-admin.php:504
+#: includes/class-playful-sparkle-security-headers-admin.php:507
 #, php-format
 msgid "The target returned HTTP status %d."
 msgstr "Das Ziel hat den HTTP-Status %d zurückgegeben."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:539
+#: includes/class-playful-sparkle-security-headers-admin.php:542
 msgid "Verification failed."
 msgstr "Überprüfung fehlgeschlagen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:618
+#: includes/class-playful-sparkle-security-headers-admin.php:621
 msgid "Enabled and matching, with additional policies detected"
 msgstr "Aktiviert und übereinstimmend; zusätzliche Richtlinien erkannt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:623
+#: includes/class-playful-sparkle-security-headers-admin.php:626
 msgid "Enabled and detected with matching value"
 msgstr "Aktiviert und mit übereinstimmendem Wert erkannt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:630
+#: includes/class-playful-sparkle-security-headers-admin.php:633
 msgid "Enabled with a mismatched or conflicting value"
 msgstr "Aktiviert mit abweichendem oder widersprüchlichem Wert"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:637
+#: includes/class-playful-sparkle-security-headers-admin.php:640
 msgid "Enabled and matching on the frontend only"
 msgstr "Aktiviert und nur im Frontend übereinstimmend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:644
+#: includes/class-playful-sparkle-security-headers-admin.php:647
 msgid "Enabled and matching on the static asset only"
 msgstr "Aktiviert und nur bei der statischen Ressource übereinstimmend"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:651
+#: includes/class-playful-sparkle-security-headers-admin.php:654
 msgid "Enabled but not detected"
 msgstr "Aktiviert, aber nicht erkannt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:657
+#: includes/class-playful-sparkle-security-headers-admin.php:660
 msgid "Enabled with a mismatched value"
 msgstr "Aktiviert mit abweichendem Wert"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:666
+#: includes/class-playful-sparkle-security-headers-admin.php:669
 msgid "Disabled but detected externally"
 msgstr "Deaktiviert, aber extern erkannt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:670
+#: includes/class-playful-sparkle-security-headers-admin.php:673
 msgid "Disabled and not detected"
 msgstr "Deaktiviert und nicht erkannt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:787
+#: includes/class-playful-sparkle-security-headers-admin.php:790
 msgid "You are not allowed to perform this analysis."
 msgstr "Sie dürfen diese Analyse nicht ausführen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:793
+#: includes/class-playful-sparkle-security-headers-admin.php:796
 msgid "The WordPress origin could not be validated."
 msgstr "Der WordPress-Ursprung konnte nicht validiert werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:823
+#: includes/class-playful-sparkle-security-headers-admin.php:826
 msgid "CSP is not configured or enabled. Start in Report-Only mode and validate violations before enforcement."
 msgstr "CSP ist nicht konfiguriert oder aktiviert. Beginnen Sie im Report-Only-Modus und prüfen Sie die Verstöße vor der Durchsetzung."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:825
+#: includes/class-playful-sparkle-security-headers-admin.php:828
 msgid "The configured policy is Report-Only; it does not block resources and provides monitoring only."
 msgstr "Die konfigurierte Richtlinie ist Report-Only; sie blockiert keine Ressourcen und dient nur der Überwachung."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:827
+#: includes/class-playful-sparkle-security-headers-admin.php:830
 msgid "The configured policy is enforced. Confirm that Report-Only testing covered your critical workflows first."
 msgstr "Die konfigurierte Richtlinie wird erzwungen. Vergewissern Sie sich zunächst, dass die Report-Only-Tests Ihre kritischen Abläufe abgedeckt haben."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:831
+#: includes/class-playful-sparkle-security-headers-admin.php:834
 msgid "Enforced and Report-Only CSP policies are both present. Test the difference carefully because enforced policies can block resources independently."
 msgstr "Es sind sowohl erzwungene als auch Report-Only-CSP-Richtlinien vorhanden. Testen Sie den Unterschied sorgfältig, da erzwungene Richtlinien Ressourcen unabhängig voneinander blockieren können."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:835
+#: includes/class-playful-sparkle-security-headers-admin.php:838
 msgid "Multiple enforced CSP policy instances were detected. Browser enforcement combines them and duplicate restrictions can block resources unexpectedly."
 msgstr "Es wurden mehrere erzwungene CSP-Richtlinieninstanzen erkannt. Browser setzen sie gemeinsam durch, und doppelte Einschränkungen können unerwartet Ressourcen blockieren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:839
+#: includes/class-playful-sparkle-security-headers-admin.php:842
 msgid "Multiple Report-Only CSP policy instances were detected. They are preserved separately and should not be interpreted as enforced protection."
 msgstr "Es wurden mehrere Report-Only-CSP-Richtlinieninstanzen erkannt. Sie bleiben getrennt erhalten und dürfen nicht als erzwungener Schutz interpretiert werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:851
-#: includes/class-playful-sparkle-security-headers-admin.php:852
+#: includes/class-playful-sparkle-security-headers-admin.php:854
+#: includes/class-playful-sparkle-security-headers-admin.php:855
 #: includes/class-playful-sparkle-security-headers-reports.php:727
 #: includes/class-playful-sparkle-security-headers-reports.php:732
 #: includes/class-playful-sparkle-security-headers-reports.php:737
 msgid "Not supplied"
 msgstr "Nicht angegeben"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:950
+#: includes/class-playful-sparkle-security-headers-admin.php:953
 msgid "Consider adding default-src as a restrictive fallback for resource types not otherwise defined."
 msgstr "Erwägen Sie, default-src als restriktiven Fallback für Ressourcentypen hinzuzufügen, die nicht anderweitig definiert sind."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:954
+#: includes/class-playful-sparkle-security-headers-admin.php:957
 msgid "Consider adding object-src 'none' to block legacy plugins."
 msgstr "Erwägen Sie, object-src 'none' hinzuzufügen, um veraltete Plugins zu blockieren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:958
+#: includes/class-playful-sparkle-security-headers-admin.php:961
 msgid "Consider adding base-uri 'self' or 'none' to restrict base tag injection."
 msgstr "Erwägen Sie, base-uri 'self' oder 'none' hinzuzufügen, um das Einschleusen von base-Tags einzuschränken."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:962
+#: includes/class-playful-sparkle-security-headers-admin.php:965
 msgid "Consider adding frame-ancestors to explicitly control embedding."
 msgstr "Erwägen Sie, frame-ancestors hinzuzufügen, um das Einbetten ausdrücklich zu steuern."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:966
+#: includes/class-playful-sparkle-security-headers-admin.php:969
 msgid "Consider adding form-action to restrict form submission destinations."
 msgstr "Erwägen Sie, form-action hinzuzufügen, um die Ziele von Formularübermittlungen einzuschränken."
 
 #. translators: %s: comma-separated CSP directive names.
-#: includes/class-playful-sparkle-security-headers-admin.php:972
+#: includes/class-playful-sparkle-security-headers-admin.php:975
 #, php-format
 msgid "Duplicate directives were found: %s. Remove duplicates to avoid ambiguous policy results."
 msgstr "Doppelte Direktiven gefunden: %s. Entfernen Sie Duplikate, um mehrdeutige Richtlinienergebnisse zu vermeiden."
 
 #. translators: %s: potentially unsafe CSP source expressions.
-#: includes/class-playful-sparkle-security-headers-admin.php:980
+#: includes/class-playful-sparkle-security-headers-admin.php:983
 #, php-format
 msgid "Potentially unsafe CSP expressions were found: %s."
 msgstr "Es wurden potenziell unsichere CSP-Ausdrücke gefunden: %s."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1005
+#: includes/class-playful-sparkle-security-headers-admin.php:1008
 msgid "Stored CSP reports were cleared."
 msgstr "Gespeicherte CSP-Berichte wurden gelöscht."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1006
+#: includes/class-playful-sparkle-security-headers-admin.php:1009
 msgid "The test email was sent successfully."
 msgstr "Die Test-E-Mail wurde erfolgreich gesendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1007
+#: includes/class-playful-sparkle-security-headers-admin.php:1010
 msgid "The test email could not be sent. Check the recipient address and your WordPress mail configuration."
 msgstr "Die Test-E-Mail konnte nicht gesendet werden. Überprüfen Sie die Empfängeradresse und die WordPress-Mailkonfiguration."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1022
+#: includes/class-playful-sparkle-security-headers-admin.php:1025
 msgid "Server-level delivery was installed and verified."
 msgstr "Die serverseitige Auslieferung wurde installiert und überprüft."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1023
+#: includes/class-playful-sparkle-security-headers-admin.php:1026
 msgid "The Playful Sparkle server-level block was removed. PHP delivery is now used where applicable."
 msgstr "Der serverseitige Block von Playful Sparkle wurde entfernt. PHP-Auslieferung wird nun, soweit zutreffend, verwendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1024
+#: includes/class-playful-sparkle-security-headers-admin.php:1027
 msgid "The configured server-level headers were verified on a static WordPress asset."
 msgstr "Die konfigurierten serverseitigen Header wurden anhand einer statischen WordPress-Ressource überprüft."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1036
+#: includes/class-playful-sparkle-security-headers-admin.php:1039
 msgid "Server-level delivery could not be completed."
 msgstr "Die serverseitige Auslieferung konnte nicht abgeschlossen werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1059
+#: includes/class-playful-sparkle-security-headers-admin.php:1062
 msgid "Security Header Audit"
 msgstr "Sicherheitsheader-Audit"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1060
+#: includes/class-playful-sparkle-security-headers-admin.php:1063
 msgid "Inspect actual headers returned by this WordPress frontend and a representative static asset."
 msgstr "Prüfen Sie die tatsächlich von diesem WordPress-Frontend und einer repräsentativen statischen Ressource zurückgegebenen Header."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1064
+#: includes/class-playful-sparkle-security-headers-admin.php:1067
 msgid "Scan security headers"
 msgstr "Sicherheitsheader scannen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1076
+#: includes/class-playful-sparkle-security-headers-admin.php:1079
 msgid "Detected response value"
 msgstr "Erkannter Antwortwert"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1077
+#: includes/class-playful-sparkle-security-headers-admin.php:1080
 msgid "Delivery status"
 msgstr "Auslieferungsstatus"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1082
+#: includes/class-playful-sparkle-security-headers-admin.php:1085
 msgid "No audit has been run."
 msgstr "Es wurde noch kein Audit ausgeführt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1089
+#: includes/class-playful-sparkle-security-headers-admin.php:1092
 msgid "CSP Policy Analysis"
 msgstr "CSP-Richtlinienanalyse"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1090
+#: includes/class-playful-sparkle-security-headers-admin.php:1093
 msgid "Analyze configured and detected enforcement and Report-Only policies, directive restrictions, and collected browser violation reports."
 msgstr "Analysieren Sie konfigurierte und erkannte erzwungene sowie Report-Only-Richtlinien, Direktiveinschränkungen und erfasste Browser-Verstoßberichte."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1093
+#: includes/class-playful-sparkle-security-headers-admin.php:1096
 msgid "Analyze CSP"
 msgstr "CSP analysieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1102
+#: includes/class-playful-sparkle-security-headers-admin.php:1105
 msgid "Important delivery limitations"
 msgstr "Wichtige Einschränkungen der Auslieferung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1104
+#: includes/class-playful-sparkle-security-headers-admin.php:1107
 msgid "By default, headers are sent by WordPress PHP. On supported Apache and LiteSpeed single-site installations, you can explicitly enable a verified .htaccess delivery layer for selected static-safe headers. The plugin never edits Nginx, IIS, hosting-panel, reverse-proxy or CDN configuration."
 msgstr "Standardmäßig werden Header von WordPress-PHP gesendet. Bei unterstützten Apache- und LiteSpeed-Einzelinstallationen können Sie ausdrücklich eine überprüfte .htaccess-Auslieferungsebene für ausgewählte, statisch sichere Header aktivieren. Das Plugin bearbeitet niemals die Konfiguration von Nginx, IIS, Hosting-Panels, Reverse-Proxys oder CDNs."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1105
+#: includes/class-playful-sparkle-security-headers-admin.php:1108
 msgid "The optional server layer can cover compatible static and cached responses. A reverse proxy or CDN in front of Apache may still need its own configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
 msgstr "Die optionale Serverebene kann kompatible statische und zwischengespeicherte Antworten abdecken. Ein Reverse-Proxy oder CDN vor Apache benötigt möglicherweise eine eigene Konfiguration. CSP und Reporting-Endpoints bleiben PHP-verwaltet. X-Frame-Options DENY bleibt im automatischen Modus ebenfalls PHP-verwaltet, damit das serverweite Verhalten der WordPress-Vorschaufunktionen nicht verändert wird."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1106
+#: includes/class-playful-sparkle-security-headers-admin.php:1109
 msgid "Other plugins, the web server or a CDN may send the same header. Multiple CSP policies are enforced together and can unexpectedly restrict a site. Avoid managing the same policy in multiple places."
 msgstr "Andere Plugins, der Webserver oder ein CDN können denselben Header senden. Mehrere CSP-Richtlinien werden gemeinsam durchgesetzt und können eine Website unerwartet einschränken. Vermeiden Sie es, dieselbe Richtlinie an mehreren Stellen zu verwalten."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1107
+#: includes/class-playful-sparkle-security-headers-admin.php:1110
 msgid "HSTS is deliberately disabled by default. Browsers remember an HSTS policy until its max-age expires, even after this plugin stops sending it."
 msgstr "HSTS ist standardmäßig bewusst deaktiviert. Browser speichern eine HSTS-Richtlinie, bis ihr max-age abläuft, auch wenn dieses Plugin sie nicht mehr sendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1166
+#: includes/class-playful-sparkle-security-headers-admin.php:1169
 msgid "Header delivery"
 msgstr "Header-Auslieferung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1167
+#: includes/class-playful-sparkle-security-headers-admin.php:1170
 msgid "Choose where supported security headers are emitted. PHP delivery works for WordPress-generated responses. Server-level delivery can also cover compatible static files and responses served before WordPress loads."
 msgstr "Wählen Sie, wo unterstützte Sicherheitsheader ausgegeben werden. Die PHP-Auslieferung funktioniert für von WordPress generierte Antworten. Die serverseitige Auslieferung kann auch kompatible statische Dateien und Antworten abdecken, die vor dem Laden von WordPress bereitgestellt werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1172
+#: includes/class-playful-sparkle-security-headers-admin.php:1175
 msgid "Detected web server"
 msgstr "Erkannter Webserver"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1176
+#: includes/class-playful-sparkle-security-headers-admin.php:1179
 msgid "Server-level delivery"
 msgstr "Serverseitige Auslieferung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1179
+#: includes/class-playful-sparkle-security-headers-admin.php:1182
 msgid "Installed and previously verified"
 msgstr "Installiert und zuvor überprüft"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1181
+#: includes/class-playful-sparkle-security-headers-admin.php:1184
 msgid "Managed block missing or changed; PHP fallback is active"
 msgstr "Verwalteter Block fehlt oder wurde geändert; PHP-Fallback ist aktiv"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1182
+#: includes/class-playful-sparkle-security-headers-admin.php:1185
 msgid "The managed .htaccess block no longer matches the version that was verified. PHP delivery has resumed for these headers. Review the file, then update or remove the managed block below."
 msgstr "Der verwaltete .htaccess-Block entspricht nicht mehr der zuvor überprüften Version. Die PHP-Auslieferung für diese Header wurde wieder aufgenommen. Prüfen Sie die Datei und aktualisieren oder entfernen Sie anschließend den verwalteten Block unten."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1184
+#: includes/class-playful-sparkle-security-headers-admin.php:1187
 msgid "Not installed. WordPress PHP delivery remains active."
 msgstr "Nicht installiert. Die WordPress-PHP-Auslieferung bleibt aktiv."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1187
+#: includes/class-playful-sparkle-security-headers-admin.php:1190
 msgid "Your saved header settings differ from the installed server rules. Update the server rules below."
 msgstr "Ihre gespeicherten Header-Einstellungen unterscheiden sich von den installierten Serverregeln. Aktualisieren Sie die Serverregeln unten."
 
 #. translators: %s: Date and time when the server-level headers were last verified.
-#: includes/class-playful-sparkle-security-headers-admin.php:1196
+#: includes/class-playful-sparkle-security-headers-admin.php:1199
 #, php-format
 msgid "Last verified: %s"
 msgstr "Zuletzt überprüft: %s"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1206
+#: includes/class-playful-sparkle-security-headers-admin.php:1209
 msgid "Automatic delivery for Apache and LiteSpeed"
 msgstr "Automatische Auslieferung für Apache und LiteSpeed"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1207
+#: includes/class-playful-sparkle-security-headers-admin.php:1210
 msgid "Automatic management is offered only when the detected front-facing server is Apache or LiteSpeed and the site is not multisite. The plugin edits only its own marked block in the website root .htaccess file. It uses the WordPress Filesystem API, requires direct filesystem access, keeps a pre-change backup, and verifies the headers on a static WordPress asset before enabling server delivery."
 msgstr "Die automatische Verwaltung wird nur angeboten, wenn der erkannte Frontend-Server Apache oder LiteSpeed ist und die Website keine Multisite-Installation ist. Das Plugin bearbeitet ausschließlich seinen eigenen markierten Block in der .htaccess-Datei im Website-Stammverzeichnis. Es verwendet die WordPress Filesystem API, erfordert direkten Dateisystemzugriff, erstellt vor der Änderung eine Sicherung und überprüft die Header anhand einer statischen WordPress-Ressource, bevor die serverseitige Auslieferung aktiviert wird."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1208
+#: includes/class-playful-sparkle-security-headers-admin.php:1211
 msgid "The managed server layer follows your saved settings for X-Content-Type-Options, Referrer-Policy, SAMEORIGIN framing, enabled Permissions-Policy and enabled cross-origin policies. HSTS is written with an HTTPS-only server condition. CSP and Reporting-Endpoints remain PHP-managed because they are tied to front-end HTML and per-response reporting. X-Frame-Options DENY remains PHP-managed automatically to avoid breaking WordPress Customizer previews."
 msgstr "Die verwaltete Serverebene übernimmt Ihre gespeicherten Einstellungen für X-Content-Type-Options, Referrer-Policy, SAMEORIGIN-Framing, aktivierte Permissions-Policy und aktivierte Cross-Origin-Richtlinien. CSP und Reporting-Endpoints bleiben PHP-verwaltet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1209
+#: includes/class-playful-sparkle-security-headers-admin.php:1212
 msgid "Server-level advanced policies apply to the server response scope, which can include wp-admin documents and static responses. Review their effects before enabling Permissions-Policy, COOP, CORP or COEP. The manual Nginx/IIS samples below show the currently saved enabled values; reload this page after saving Settings to refresh them."
 msgstr "Erweiterte serverseitige Richtlinien gelten für den gesamten Antwortbereich des Servers, der auch wp-admin-Dokumente und statische Antworten umfassen kann. Prüfen Sie die Auswirkungen, bevor Sie Permissions-Policy oder Cross-Origin-Richtlinien aktivieren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1217
+#: includes/class-playful-sparkle-security-headers-admin.php:1220
 msgid "Rebuild server rules now"
 msgstr "Serverregeln jetzt neu erstellen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1222
+#: includes/class-playful-sparkle-security-headers-admin.php:1225
 msgid "Verify current rules"
 msgstr "Aktuelle Regeln überprüfen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1227
+#: includes/class-playful-sparkle-security-headers-admin.php:1230
 msgid "Remove server-level rules and use PHP delivery"
 msgstr "Serverseitige Regeln entfernen und PHP-Auslieferung verwenden"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1231
+#: includes/class-playful-sparkle-security-headers-admin.php:1234
 msgid "Applying this option changes the root .htaccess file. The plugin will preserve unrelated content and roll back if its verification request fails. Review your backup and hosting access before proceeding."
 msgstr "Diese Option ändert die .htaccess-Datei im Stammverzeichnis. Das Plugin bewahrt nicht zugehörige Inhalte und führt bei fehlgeschlagener Überprüfung einen Rollback durch. Prüfen Sie Ihre Sicherung und die Hosting-Zugriffseinstellungen, bevor Sie fortfahren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1235
+#: includes/class-playful-sparkle-security-headers-admin.php:1238
 msgid "Enable verified server-level delivery"
 msgstr "Überprüfte serverseitige Auslieferung aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1239
+#: includes/class-playful-sparkle-security-headers-admin.php:1242
 msgid "Automatic .htaccess editing is not available for the detected server or multisite configuration. Use the manual configuration guidance below. PHP delivery remains active."
 msgstr "Die automatische .htaccess-Bearbeitung ist für den erkannten Server oder die Multisite-Konfiguration nicht verfügbar. Verwenden Sie die nachstehenden Hinweise zur manuellen Konfiguration. Die PHP-Auslieferung bleibt aktiv."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1243
+#: includes/class-playful-sparkle-security-headers-admin.php:1246
 msgid "Manual server configuration"
 msgstr "Manuelle Serverkonfiguration"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1244
+#: includes/class-playful-sparkle-security-headers-admin.php:1247
 msgid "These snippets are generated from the currently saved settings, including enabled optional policies. Save the Settings tab and reload this page to refresh them. Use them only if you manage the web server configuration yourself. Merge them into the correct server or virtual-host context, review existing header directives, and test the resulting responses. Do not paste the whole snippet into an arbitrary location."
 msgstr "Diese Snippets werden anhand der aktuell gespeicherten Einstellungen einschließlich aktivierter optionaler Richtlinien erstellt. Speichern Sie die Registerkarte „Einstellungen“ und laden Sie diese Seite neu, um sie zu aktualisieren. Verwenden Sie sie nur, wenn Sie wissen, wie Ihre Serverkonfiguration aufgebaut ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1245
+#: includes/class-playful-sparkle-security-headers-admin.php:1248
 msgid "Nginx"
 msgstr "Nginx"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1247
+#: includes/class-playful-sparkle-security-headers-admin.php:1250
 msgid "Nginx add_header inheritance depends on the configuration level. If a location already defines add_header directives, parent directives may not be inherited. Include the required directives at the effective configuration level and reload Nginx after validating the configuration."
 msgstr "Die Vererbung von Nginx-add_header-Direktiven hängt von der Konfigurationsebene ab. Wenn ein location-Block bereits add_header-Direktiven enthält, werden die Direktiven übergeordneter Ebenen möglicherweise nicht übernommen. Fügen Sie die erforderlichen Direktiven in den passenden Konfigurationsblock ein und prüfen Sie die Konfiguration vor dem Neuladen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1247
+#: includes/class-playful-sparkle-security-headers-admin.php:1250
 msgid "Nginx header module documentation"
 msgstr "Nginx-Header-Moduldokumentation"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1249
+#: includes/class-playful-sparkle-security-headers-admin.php:1252
 msgid "Microsoft IIS"
 msgstr "Microsoft IIS"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1251
+#: includes/class-playful-sparkle-security-headers-admin.php:1254
 msgid "Merge these entries into the existing system.webServer/httpProtocol/customHeaders section. Do not add a second conflicting customHeaders element. If HSTS is included, use this snippet only on an HTTPS-only IIS site/binding; a shared HTTP/HTTPS site needs HSTS configured specifically for its HTTPS binding."
 msgstr "Führen Sie diese Einträge mit dem vorhandenen Abschnitt system.webServer/httpProtocol/customHeaders zusammen. Fügen Sie kein zweites, widersprüchliches customHeaders-Element hinzu. Wenn HSTS enthalten ist, verwenden Sie dieses Snippet nur, wenn die Website ausschließlich über HTTPS erreichbar ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1251
+#: includes/class-playful-sparkle-security-headers-admin.php:1254
 msgid "IIS custom headers documentation"
 msgstr "IIS-Dokumentation zu benutzerdefinierten Headern"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1253
+#: includes/class-playful-sparkle-security-headers-admin.php:1256
 msgid "Delivery scope and limitations"
 msgstr "Umfang und Einschränkungen der Auslieferung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1255
+#: includes/class-playful-sparkle-security-headers-admin.php:1258
 msgid "The managed Apache/LiteSpeed block applies to responses handled by that server, including compatible static files. It cannot configure an upstream CDN or a front-facing reverse proxy."
 msgstr "Der verwaltete Apache-/LiteSpeed-Block gilt für Antworten, die von diesem Server verarbeitet werden, einschließlich kompatibler statischer Dateien. Er kann keinen vorgeschalteten CDN- oder Reverse-Proxy-Server konfigurieren. CSP und Reporting-Endpoints bleiben PHP-verwaltet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1256
+#: includes/class-playful-sparkle-security-headers-admin.php:1259
 msgid "The verification request checks one cache-busted static WordPress asset. It is a useful server capability check, not a full external scan of every route, status code, cache, proxy or CDN."
 msgstr "Die Überprüfungsanfrage testet eine einzelne statische WordPress-Ressource mit umgangener Cache-Nutzung. Dies ist eine hilfreiche Prüfung der Serverfunktionen, aber kein vollständiger externer Scan aller Routen, Statuscodes, Caches, Proxys oder CDN-Standorte."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1257
+#: includes/class-playful-sparkle-security-headers-admin.php:1260
 msgid "If WordPress cannot access the filesystem directly, automatic editing stops. The plugin does not request or store FTP/SSH credentials; use the manual snippet instead."
 msgstr "Wenn WordPress nicht direkt auf das Dateisystem zugreifen kann, wird die automatische Bearbeitung abgebrochen. Das Plugin fordert keine FTP-/SSH-Zugangsdaten an und speichert sie auch nicht; verwenden Sie stattdessen den manuellen Ausschnitt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1258
+#: includes/class-playful-sparkle-security-headers-admin.php:1261
 msgid "HSTS is sent by the server layer when enabled. Browsers only honor HSTS received over a secure HTTPS connection. Do not enable long max-age, includeSubDomains or preload until every affected hostname is HTTPS-ready."
 msgstr "HSTS wird bei Aktivierung von der Serverebene gesendet. Browser berücksichtigen HSTS nur, wenn es über eine sichere HTTPS-Verbindung empfangen wurde. Aktivieren Sie keine lange max-age-Dauer, includeSubDomains oder preload, bevor jeder betroffene Hostname für HTTPS bereit ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1259
+#: includes/class-playful-sparkle-security-headers-admin.php:1262
 msgid "After you explicitly enable server-level delivery once, changes to server-compatible settings automatically refresh and re-verify the managed block. If no server block has been enabled yet, saving Settings does not modify .htaccess; use the enable action above first. If an update fails while the previous managed block remains intact, its last verified values remain active to avoid sending conflicting duplicates; the Delivery tab marks the saved settings as stale. PHP fallback resumes when the managed block is missing or changed, and newly enabled headers not present in the old block continue through PHP."
 msgstr "Nachdem Sie die serverseitige Auslieferung einmal ausdrücklich aktiviert haben, werden Änderungen an serverkompatiblen Einstellungen automatisch übernommen und der verwaltete Block erneut überprüft. Wenn noch kein Serverblock aktiviert wurde, ändert das Speichern der Einstellungen die .htaccess-Datei nicht; verwenden Sie zunächst die obige Aktivierungsaktion. Schlägt eine Aktualisierung fehl, während der vorherige verwaltete Block intakt bleibt, bleiben dessen zuletzt überprüfte Werte aktiv, um widersprüchliche Duplikate zu vermeiden. Die Registerkarte „Auslieferung“ kennzeichnet die gespeicherten Einstellungen dann als veraltet. Die PHP-Ausweichlösung wird wieder aktiviert, wenn der verwaltete Block fehlt oder verändert wurde; neu aktivierte Header, die im alten Block nicht vorhanden sind, werden weiterhin über PHP gesendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1273
+#: includes/class-playful-sparkle-security-headers-admin.php:1276
 msgid "Standard response headers"
 msgstr "Standard-Antwortheader"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1274
+#: includes/class-playful-sparkle-security-headers-admin.php:1277
 msgid "Start with the conservative defaults. More restrictive policies can affect embeds, external resources, authentication flows and browser features."
 msgstr "Beginnen Sie mit den konservativen Standardeinstellungen. Restriktivere Richtlinien können Einbettungen, externe Ressourcen, Authentifizierungsabläufe und Browserfunktionen beeinträchtigen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1277
+#: includes/class-playful-sparkle-security-headers-admin.php:1280
 msgid "Verified server-level delivery is active. Saving changes to enabled server-managed headers automatically refreshes and verifies the managed .htaccess rules. CSP and Reporting-Endpoints remain PHP-managed and do not rewrite the file."
 msgstr "Die überprüfte serverseitige Auslieferung ist aktiv. Änderungen an aktivierten serververwalteten Headern werden beim Speichern automatisch übernommen und die verwalteten .htaccess-Regeln erneut überprüft. CSP und Reporting-Endpoints bleiben PHP-verwaltet und schreiben die Datei nicht um."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1279
+#: includes/class-playful-sparkle-security-headers-admin.php:1282
 msgid "Saving these settings updates WordPress PHP delivery and the manual configuration samples. It does not modify .htaccess until you explicitly enable server-level delivery once in the Delivery tab. After that, server-compatible changes are synchronized automatically."
 msgstr "Beim Speichern dieser Einstellungen werden die WordPress-PHP-Auslieferung und die manuellen Konfigurationsbeispiele aktualisiert. Die .htaccess-Datei wird erst geändert, wenn Sie die serverseitige Auslieferung einmal ausdrücklich auf der Registerkarte „Auslieferung“ aktivieren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1279
+#: includes/class-playful-sparkle-security-headers-admin.php:1282
 msgid "Configure server delivery"
 msgstr "Serverauslieferung konfigurieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1286
+#: includes/class-playful-sparkle-security-headers-admin.php:1289
 msgid "X-Content-Type-Options"
 msgstr "X-Content-Type-Options"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1286
+#: includes/class-playful-sparkle-security-headers-admin.php:1289
 msgid "Sends X-Content-Type-Options: nosniff. This prevents browsers from interpreting a file as a different content type than the server declared."
 msgstr "Sendet X-Content-Type-Options: nosniff. Dadurch wird verhindert, dass Browser eine Datei als anderen Inhaltstyp interpretieren als den vom Server angegebenen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1286
+#: includes/class-playful-sparkle-security-headers-admin.php:1289
 msgid "Prevent browsers from guessing file types"
 msgstr "Browser daran hindern, Dateitypen zu erraten"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1288
+#: includes/class-playful-sparkle-security-headers-admin.php:1291
 msgid "Referrer-Policy"
 msgstr "Referrer-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1291
+#: includes/class-playful-sparkle-security-headers-admin.php:1294
 msgid "Enable Referrer-Policy"
 msgstr "Referrer-Policy aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1295
+#: includes/class-playful-sparkle-security-headers-admin.php:1298
 msgid "Recommended balance — full URL on this origin, origin on other origins; no referrer on HTTPS-to-HTTP (strict-origin-when-cross-origin)"
 msgstr "Empfohlene Balance – vollständige URL bei diesem Ursprung, nur Ursprung bei anderen Ursprüngen; kein Referrer bei HTTPS-zu-HTTP (strict-origin-when-cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1296
+#: includes/class-playful-sparkle-security-headers-admin.php:1299
 msgid "Same origin only — share referrer details only with this exact origin (same-origin)"
 msgstr "Nur gleicher Ursprung – Referrer-Details nur an genau diesen Ursprung weitergeben (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1297
+#: includes/class-playful-sparkle-security-headers-admin.php:1300
 msgid "Never send referrer information (no-referrer)"
 msgstr "Niemals Referrer-Informationen senden (no-referrer)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1298
+#: includes/class-playful-sparkle-security-headers-admin.php:1301
 msgid "Share the origin only; omit it on HTTPS-to-HTTP requests (strict-origin)"
 msgstr "Nur den Ursprung weitergeben; bei HTTPS-zu-HTTP-Anfragen weglassen (strict-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1299
+#: includes/class-playful-sparkle-security-headers-admin.php:1302
 msgid "Share the origin only with every destination (origin)"
 msgstr "Nur den Ursprung an jedes Ziel weitergeben (origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1300
+#: includes/class-playful-sparkle-security-headers-admin.php:1303
 msgid "Full URL on your site; origin only on other sites (origin-when-cross-origin)"
 msgstr "Vollständige URL auf Ihrer Website; nur Ursprung auf anderen Websites (origin-when-cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1301
+#: includes/class-playful-sparkle-security-headers-admin.php:1304
 msgid "Share the referrer except when going from HTTPS to HTTP (legacy)"
 msgstr "Referrer weitergeben, außer beim Wechsel von HTTPS zu HTTP (Legacy)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1308
+#: includes/class-playful-sparkle-security-headers-admin.php:1311
 msgid "The recommended setting sends the full URL to the same origin, only the origin to other origins, and no referrer when navigating from HTTPS to HTTP."
 msgstr "Die empfohlene Einstellung sendet die vollständige URL an denselben Ursprung, nur den Ursprung an andere Ursprünge und keinen Referrer beim Wechsel von HTTPS zu HTTP."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1312
+#: includes/class-playful-sparkle-security-headers-admin.php:1315
 msgid "X-Frame-Options"
 msgstr "X-Frame-Options"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1315
+#: includes/class-playful-sparkle-security-headers-admin.php:1318
 msgid "Enable X-Frame-Options on the front end"
 msgstr "X-Frame-Options auf dem Frontend aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1317
+#: includes/class-playful-sparkle-security-headers-admin.php:1320
 msgid "Allow framing only from this exact origin (SAMEORIGIN)"
 msgstr "Framing nur von diesem exakten Ursprung erlauben (SAMEORIGIN)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1318
+#: includes/class-playful-sparkle-security-headers-admin.php:1321
 msgid "Block all framing (DENY)"
 msgstr "Jegliche Einbettung blockieren (DENY)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1320
+#: includes/class-playful-sparkle-security-headers-admin.php:1323
 msgid "Choose “Block all framing” to prevent embedding, or “Same website only” to permit framing by pages from this exact origin. The automatic server layer uses SAMEORIGIN only; DENY stays PHP-managed so it does not break server-wide WordPress Customizer previews. Manual snippets include the selected value and must be scoped carefully."
 msgstr "Wählen Sie „Jegliche Einbettung blockieren“, um das Einbetten zu verhindern, oder „Nur dieselbe Website“, damit Seiten dieses exakten Ursprungs eingebettet werden dürfen. Die automatische Serverebene verwendet ausschließlich SAMEORIGIN; DENY bleibt PHP-verwaltet, damit serverweite WordPress-Customizer-Vorschauen nicht beeinträchtigt werden. Manuelle Snippets enthalten den ausgewählten Wert und müssen sorgfältig eingegrenzt werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1326
+#: includes/class-playful-sparkle-security-headers-admin.php:1329
 msgid "Advanced policies"
 msgstr "Erweiterte Richtlinien"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1328
+#: includes/class-playful-sparkle-security-headers-admin.php:1331
 msgid "These policies can change browser behavior and break integrations. Keep them disabled until you understand the impact and have tested the affected site features."
 msgstr "Diese Richtlinien können das Browserverhalten ändern und Integrationen beeinträchtigen. Lassen Sie sie deaktiviert, bis Sie die Auswirkungen verstehen und die betroffenen Websitefunktionen getestet haben."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1333
+#: includes/class-playful-sparkle-security-headers-admin.php:1336
 msgid "Permissions-Policy"
 msgstr "Permissions-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1336
+#: includes/class-playful-sparkle-security-headers-admin.php:1339
 msgid "Enable Permissions-Policy"
 msgstr "Permissions-Policy aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1337
+#: includes/class-playful-sparkle-security-headers-admin.php:1340
 msgid "Toggle a feature to add or remove its feature=() directive in the value below. Features with custom allowlists are disabled to avoid replacing your custom rule."
 msgstr "Schalten Sie eine Funktion um, um ihre feature=()-Direktive im nachstehenden Wert hinzuzufügen oder zu entfernen. Funktionen mit benutzerdefinierten Zulassungslisten sind deaktiviert, damit Ihre eigene Regel nicht überschrieben wird."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1338
+#: includes/class-playful-sparkle-security-headers-admin.php:1341
 msgid "Permissions-Policy value"
 msgstr "Permissions-Policy-Wert"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1341
+#: includes/class-playful-sparkle-security-headers-admin.php:1344
 msgid "Block browser features"
 msgstr "Browserfunktionen blockieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1345
+#: includes/class-playful-sparkle-security-headers-admin.php:1348
 msgid "Motion sensor (accelerometer)"
 msgstr "Bewegungssensor (Beschleunigungssensor)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1346
+#: includes/class-playful-sparkle-security-headers-admin.php:1349
 msgid "Automatic media playback"
 msgstr "Automatische Medienwiedergabe"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1347
+#: includes/class-playful-sparkle-security-headers-admin.php:1350
 msgid "Camera"
 msgstr "Kamera"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1348
+#: includes/class-playful-sparkle-security-headers-admin.php:1351
 msgid "Screen capture"
 msgstr "Bildschirmaufnahme"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1349
+#: includes/class-playful-sparkle-security-headers-admin.php:1352
 msgid "Encrypted media"
 msgstr "Verschlüsselte Medien"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1350
+#: includes/class-playful-sparkle-security-headers-admin.php:1353
 msgid "Fullscreen"
 msgstr "Vollbildmodus"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1351
+#: includes/class-playful-sparkle-security-headers-admin.php:1354
 msgid "Location (geolocation)"
 msgstr "Standort (Geolokalisierung)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1352
+#: includes/class-playful-sparkle-security-headers-admin.php:1355
 msgid "Gyroscope"
 msgstr "Gyroskop"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1353
+#: includes/class-playful-sparkle-security-headers-admin.php:1356
 msgid "Magnetometer"
 msgstr "Magnetometer"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1354
+#: includes/class-playful-sparkle-security-headers-admin.php:1357
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1355
+#: includes/class-playful-sparkle-security-headers-admin.php:1358
 msgid "MIDI devices"
 msgstr "MIDI-Geräte"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1356
+#: includes/class-playful-sparkle-security-headers-admin.php:1359
 msgid "Payment API"
 msgstr "Zahlungs-API"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1357
+#: includes/class-playful-sparkle-security-headers-admin.php:1360
 msgid "Picture-in-picture"
 msgstr "Bild-in-Bild"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1358
+#: includes/class-playful-sparkle-security-headers-admin.php:1361
 msgid "Passkey and credential access"
 msgstr "Zugriff auf Passkeys und Anmeldedaten"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1359
+#: includes/class-playful-sparkle-security-headers-admin.php:1362
 msgid "Screen wake lock"
 msgstr "Bildschirm-Wachhaltefunktion"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1360
+#: includes/class-playful-sparkle-security-headers-admin.php:1363
 msgid "USB devices"
 msgstr "USB-Geräte"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1361
+#: includes/class-playful-sparkle-security-headers-admin.php:1364
 msgid "Web Share"
 msgstr "Webfreigabe"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1362
+#: includes/class-playful-sparkle-security-headers-admin.php:1365
 msgid "Augmented and virtual reality tracking"
 msgstr "Tracking für Augmented und Virtual Reality"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1384
+#: includes/class-playful-sparkle-security-headers-admin.php:1387
 msgid "JavaScript is required for the feature buttons. You can still edit the policy directly in the text field above."
 msgstr "Für die Funktionsschaltflächen ist JavaScript erforderlich. Sie können die Richtlinie weiterhin direkt im obigen Textfeld bearbeiten."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1385
+#: includes/class-playful-sparkle-security-headers-admin.php:1388
 msgid "The buttons add or remove feature=() directives. Any custom allowlists and other directives are preserved. For example, camera=(self) allows this site while blocking other origins. Browser support varies by feature."
 msgstr "Die Schaltflächen fügen feature=()-Direktiven hinzu oder entfernen sie. Benutzerdefinierte Zulassungslisten und andere Direktiven bleiben erhalten. Beispielsweise erlaubt camera=(self) dieser Website den Zugriff und blockiert andere Ursprünge. Die Browserunterstützung variiert je nach Funktion."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1389
+#: includes/class-playful-sparkle-security-headers-admin.php:1392
 msgid "Cross-Origin-Opener-Policy"
 msgstr "Cross-Origin-Opener-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1392
+#: includes/class-playful-sparkle-security-headers-admin.php:1395
 msgid "Enable COOP"
 msgstr "COOP aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1394
+#: includes/class-playful-sparkle-security-headers-admin.php:1397
 msgid "Preserve compatible pop-up relationships (same-origin-allow-popups)"
 msgstr "Kompatible Popup-Beziehungen beibehalten (same-origin-allow-popups)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1395
+#: includes/class-playful-sparkle-security-headers-admin.php:1398
 msgid "Isolate this page from cross-origin documents (same-origin)"
 msgstr "Diese Seite von Cross-Origin-Dokumenten isolieren (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1396
+#: includes/class-playful-sparkle-security-headers-admin.php:1399
 msgid "No COOP isolation (unsafe-none)"
 msgstr "Keine COOP-Isolierung (unsafe-none)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1398
+#: includes/class-playful-sparkle-security-headers-admin.php:1401
 msgid "Controls whether this page shares a browsing context with pages opened from other origins. A restrictive setting can affect OAuth, payment, login and other popup-based integrations."
 msgstr "Steuert, ob diese Seite einen Browsing-Kontext mit Seiten teilt, die von anderen Ursprüngen geöffnet wurden. Eine restriktive Einstellung kann OAuth-, Zahlungs-, Anmelde- und andere Popup-basierte Integrationen beeinträchtigen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1402
+#: includes/class-playful-sparkle-security-headers-admin.php:1405
 msgid "Cross-Origin-Resource-Policy"
 msgstr "Cross-Origin-Resource-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1405
+#: includes/class-playful-sparkle-security-headers-admin.php:1408
 msgid "Enable CORP"
 msgstr "CORP aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1407
+#: includes/class-playful-sparkle-security-headers-admin.php:1410
 msgid "Allow same-site loading, including eligible related subdomains (same-site)"
 msgstr "Same-Site-Laden erlauben, einschließlich zulässiger zugehöriger Subdomains (same-site)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1408
+#: includes/class-playful-sparkle-security-headers-admin.php:1411
 msgid "Allow loading only from this exact origin (same-origin)"
 msgstr "Laden nur von diesem exakten Ursprung erlauben (same-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1409
+#: includes/class-playful-sparkle-security-headers-admin.php:1412
 msgid "Allow cross-origin loading (cross-origin)"
 msgstr "Cross-Origin-Laden erlauben (cross-origin)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1411
+#: includes/class-playful-sparkle-security-headers-admin.php:1414
 msgid "Controls whether other websites can load this site’s resources in no-CORS contexts. A restrictive setting can break externally embedded images, scripts and other resources."
 msgstr "Steuert, ob andere Websites die Ressourcen dieser Website in No-CORS-Kontexten laden dürfen. Eine restriktive Einstellung kann extern eingebettete Bilder, Skripte und andere Ressourcen beeinträchtigen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1415
+#: includes/class-playful-sparkle-security-headers-admin.php:1418
 msgid "Cross-Origin-Embedder-Policy"
 msgstr "Cross-Origin-Embedder-Policy"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1418
+#: includes/class-playful-sparkle-security-headers-admin.php:1421
 msgid "Enable COEP on front-end HTML"
 msgstr "COEP für Frontend-HTML aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1419
+#: includes/class-playful-sparkle-security-headers-admin.php:1422
 msgid "Policy value"
 msgstr "Richtlinienwert"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1421
+#: includes/class-playful-sparkle-security-headers-admin.php:1424
 msgid "No cross-origin embedding restrictions (unsafe-none)"
 msgstr "Keine Einschränkungen für Cross-Origin-Einbettungen (unsafe-none)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1422
+#: includes/class-playful-sparkle-security-headers-admin.php:1425
 msgid "Require resources to explicitly allow cross-origin use (require-corp)"
 msgstr "Ressourcen müssen die Cross-Origin-Nutzung ausdrücklich erlauben (require-corp)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1423
+#: includes/class-playful-sparkle-security-headers-admin.php:1426
 msgid "Load eligible cross-origin resources without credentials (credentialless)"
 msgstr "Geeignete Cross-Origin-Ressourcen ohne Anmeldedaten laden (credentialless)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1425
+#: includes/class-playful-sparkle-security-headers-admin.php:1428
 msgid "Controls which cross-origin resources a page may embed. The stricter options can block or change third-party resource loading. Keep this policy disabled unless you need cross-origin isolation and have tested all external resources."
 msgstr "Steuert, welche Cross-Origin-Ressourcen eine Seite einbetten darf. Die strengeren Optionen können das Laden von Ressourcen Dritter blockieren oder verändern. Lassen Sie diese Richtlinie deaktiviert, sofern Sie keine Cross-Origin-Isolierung benötigen und alle externen Ressourcen getestet haben."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1431
+#: includes/class-playful-sparkle-security-headers-admin.php:1434
 msgid "HTTP Strict Transport Security (HSTS)"
 msgstr "HTTP Strict Transport Security (HSTS)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1433
+#: includes/class-playful-sparkle-security-headers-admin.php:1436
 msgid "HSTS can make a site unreachable when HTTPS or its certificate is misconfigured."
 msgstr "HSTS kann eine Website unerreichbar machen, wenn HTTPS oder das Zertifikat falsch konfiguriert ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1433
+#: includes/class-playful-sparkle-security-headers-admin.php:1436
 msgid "Browsers remember the policy for its max-age. Turning this plugin off does not immediately clear an HSTS policy already stored by visitors’ browsers."
 msgstr "Browser speichern die Richtlinie entsprechend ihrer max-age-Dauer. Durch das Deaktivieren dieses Plugins wird eine bereits von den Browsern der Besucher gespeicherte HSTS-Richtlinie nicht sofort gelöscht."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1438
+#: includes/class-playful-sparkle-security-headers-admin.php:1441
 msgid "Enable HSTS"
 msgstr "HSTS aktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1441
+#: includes/class-playful-sparkle-security-headers-admin.php:1444
 msgid "Send Strict-Transport-Security on HTTPS requests"
 msgstr "Strict-Transport-Security bei HTTPS-Anfragen senden"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1442
+#: includes/class-playful-sparkle-security-headers-admin.php:1445
 msgid "Disabled by default. The plugin will not send HSTS unless WordPress recognizes the current request as HTTPS."
 msgstr "Standardmäßig deaktiviert. Das Plugin sendet HSTS nur, wenn WordPress die aktuelle Anfrage als HTTPS erkennt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1446
+#: includes/class-playful-sparkle-security-headers-admin.php:1449
 msgid "HSTS max-age"
 msgstr "HSTS max-age"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1449
+#: includes/class-playful-sparkle-security-headers-admin.php:1452
 msgid "Remove a previously stored HSTS policy (0 seconds)"
 msgstr "Eine zuvor gespeicherte HSTS-Richtlinie entfernen (0 Sekunden)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1450
+#: includes/class-playful-sparkle-security-headers-admin.php:1453
 msgid "Short test period — 5 minutes"
 msgstr "Kurzer Testzeitraum – 5 Minuten"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1451
+#: includes/class-playful-sparkle-security-headers-admin.php:1454
 msgid "1 day"
 msgstr "1 Tag"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1452
+#: includes/class-playful-sparkle-security-headers-admin.php:1455
 msgid "1 week"
 msgstr "1 Woche"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1453
+#: includes/class-playful-sparkle-security-headers-admin.php:1456
 msgid "30 days"
 msgstr "30 Tage"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1454
+#: includes/class-playful-sparkle-security-headers-admin.php:1457
 msgid "1 year"
 msgstr "1 Jahr"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1455
+#: includes/class-playful-sparkle-security-headers-admin.php:1458
 msgid "2 years"
 msgstr "2 Jahre"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1457
+#: includes/class-playful-sparkle-security-headers-admin.php:1460
 msgid "Start with a short duration. Increase it only after confirming that the entire site consistently works over HTTPS. Choose 0 seconds to send a removal policy to browsers that previously cached HSTS for this host."
 msgstr "Beginnen Sie mit einer kurzen Dauer. Erhöhen Sie sie erst, nachdem Sie bestätigt haben, dass die gesamte Website durchgehend über HTTPS funktioniert. Wählen Sie 0 Sekunden, um Browsern, die HSTS für diesen Host gespeichert haben, eine Entfernungsrichtlinie zu senden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1461
 #: includes/class-playful-sparkle-security-headers-admin.php:1464
+#: includes/class-playful-sparkle-security-headers-admin.php:1467
 msgid "Subdomains and preload"
 msgstr "Subdomains und Preload"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1466
+#: includes/class-playful-sparkle-security-headers-admin.php:1469
 msgid "Include all subdomains"
 msgstr "Alle Subdomains einbeziehen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1467
+#: includes/class-playful-sparkle-security-headers-admin.php:1470
 msgid "Enable only when every current and future subdomain supports HTTPS with a valid certificate."
 msgstr "Nur aktivieren, wenn jede aktuelle und zukünftige Subdomain HTTPS mit einem gültigen Zertifikat unterstützt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1469
+#: includes/class-playful-sparkle-security-headers-admin.php:1472
 msgid "Add the preload directive"
 msgstr "Preload-Direktive hinzufügen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1470
+#: includes/class-playful-sparkle-security-headers-admin.php:1473
 msgid "I confirm that all subdomains support HTTPS and I understand preload removal can take time."
 msgstr "Ich bestätige, dass alle Subdomains HTTPS unterstützen, und verstehe, dass das Entfernen aus der Preload-Liste Zeit in Anspruch nehmen kann."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1471
+#: includes/class-playful-sparkle-security-headers-admin.php:1474
 msgid "Preload requires at least one year of max-age and includeSubDomains. Adding this token does not submit your domain to browser preload lists."
 msgstr "Preload erfordert eine max-age-Dauer von mindestens einem Jahr und includeSubDomains. Durch das Hinzufügen dieses Tokens wird Ihre Domain nicht an Browser-Preload-Listen übermittelt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1471
+#: includes/class-playful-sparkle-security-headers-admin.php:1474
 msgid "Read the HSTS preload requirements"
 msgstr "HSTS-Preload-Anforderungen lesen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1478
+#: includes/class-playful-sparkle-security-headers-admin.php:1481
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1493
+#: includes/class-playful-sparkle-security-headers-admin.php:1496
 msgid "CSP controls which sources a browser may load for a document. A restrictive policy can block scripts, styles, images, fonts, frames, payments, analytics and WordPress editor features."
 msgstr "CSP steuert, aus welchen Quellen ein Browser Ressourcen für ein Dokument laden darf. Eine restriktive Richtlinie kann Skripte, Stylesheets, Bilder, Schriftarten, Frames, Zahlungen, Analysen und WordPress-Editorfunktionen blockieren."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1496
+#: includes/class-playful-sparkle-security-headers-admin.php:1499
 msgid "Use Report-Only before enforcement."
 msgstr "Verwenden Sie vor der Durchsetzung zunächst Report-Only."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1496
+#: includes/class-playful-sparkle-security-headers-admin.php:1499
 msgid "Start with a policy that reflects your site, observe reports, update the policy, and test key workflows before switching to enforcement. This plugin does not automatically discover every dependency or guarantee a policy will be compatible."
 msgstr "Beginnen Sie mit einer Richtlinie, die zu Ihrer Website passt, beobachten Sie die Berichte, aktualisieren Sie die Richtlinie und testen Sie wichtige Abläufe, bevor Sie zur Durchsetzung wechseln. Dieses Plugin erkennt nicht automatisch alle Abhängigkeiten und garantiert nicht, dass eine Richtlinie mit Ihrer Website kompatibel ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1501
+#: includes/class-playful-sparkle-security-headers-admin.php:1504
 msgid "Policy presets"
 msgstr "Richtlinienvorlagen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1502
+#: includes/class-playful-sparkle-security-headers-admin.php:1505
 msgid "Choose a starting policy instead of writing every directive manually. Applying a preset replaces the policy field and switches CSP to Report-Only. Review and customize it for your site before considering enforcement."
 msgstr "Wählen Sie eine Ausgangsrichtlinie, statt jede Direktive manuell zu verfassen. Durch Anwenden einer Vorlage wird das Richtlinienfeld ersetzt und CSP auf Report-Only umgestellt. Prüfen und passen Sie die Vorlage für Ihre Website an, bevor Sie eine Durchsetzung in Betracht ziehen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1506
+#: includes/class-playful-sparkle-security-headers-admin.php:1509
 msgid "Choose a CSP preset"
 msgstr "CSP-Vorlage auswählen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1509
+#: includes/class-playful-sparkle-security-headers-admin.php:1512
 msgid "Select a preset"
 msgstr "Vorlage auswählen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1510
+#: includes/class-playful-sparkle-security-headers-admin.php:1513
 msgid "Safe default — strict same-origin starter"
 msgstr "Sichere Standardeinstellung – restriktive Same-Origin-Ausgangsbasis"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1511
+#: includes/class-playful-sparkle-security-headers-admin.php:1514
 msgid "Optimal baseline — balanced HTTPS compatibility"
 msgstr "Optimale Ausgangsbasis – ausgewogene HTTPS-Kompatibilität"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1512
+#: includes/class-playful-sparkle-security-headers-admin.php:1515
 msgid "Reset — clear the policy and disable CSP"
 msgstr "Zurücksetzen – Richtlinie leeren und CSP deaktivieren"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1514
+#: includes/class-playful-sparkle-security-headers-admin.php:1517
 msgid "There is no universally optimal CSP. The balanced preset permits resources from HTTPS origins to reduce compatibility issues, but you should replace broad sources with specific trusted origins. Presets are never enforced automatically."
 msgstr "Es gibt keine universell optimale CSP. Die ausgewogene Vorlage erlaubt Ressourcen von HTTPS-Ursprüngen, um Kompatibilitätsprobleme zu verringern. Sie sollten breite Quellen jedoch durch konkrete vertrauenswürdige Ursprünge ersetzen. Vorlagen werden niemals automatisch erzwungen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1518
+#: includes/class-playful-sparkle-security-headers-admin.php:1521
 msgid "Policy mode"
 msgstr "Richtlinienmodus"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1521
+#: includes/class-playful-sparkle-security-headers-admin.php:1524
 msgid "Disabled — do not send a Content Security Policy"
 msgstr "Deaktiviert – keine Content Security Policy senden"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1522
+#: includes/class-playful-sparkle-security-headers-admin.php:1525
 msgid "Monitor only — report violations without blocking (recommended first step)"
 msgstr "Nur überwachen – Verstöße melden, ohne sie zu blockieren (zuerst empfohlen)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1523
+#: includes/class-playful-sparkle-security-headers-admin.php:1526
 msgid "Enforce — block resources that violate the policy"
 msgstr "Erzwingen – Ressourcen blockieren, die gegen die Richtlinie verstoßen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1525
+#: includes/class-playful-sparkle-security-headers-admin.php:1528
 msgid "The policy is applied to front-end HTML responses only. It is not applied to wp-admin, the login screen, REST responses or AJAX responses."
 msgstr "Die Richtlinie wird nur auf Frontend-HTML-Antworten angewendet. Sie gilt nicht für wp-admin, den Anmeldebildschirm, REST-Antworten oder AJAX-Antworten."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1529
+#: includes/class-playful-sparkle-security-headers-admin.php:1532
 msgid "CSP policy"
 msgstr "CSP-Richtlinie"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1532
+#: includes/class-playful-sparkle-security-headers-admin.php:1535
 msgid "Enter a semicolon-separated CSP policy. This field is validated against header-injection characters and a conservative token grammar. Validation does not guarantee that the policy is effective or compatible with your site."
 msgstr "Geben Sie eine durch Semikolons getrennte CSP-Richtlinie ein. Dieses Feld wird auf Zeichen zur Header-Injection und eine konservative Token-Grammatik geprüft. Die Validierung garantiert nicht, dass die Richtlinie wirksam oder mit Ihrer Website kompatibel ist."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1536
+#: includes/class-playful-sparkle-security-headers-admin.php:1539
 msgid "Enforcement confirmation"
 msgstr "Bestätigung der Durchsetzung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1538
+#: includes/class-playful-sparkle-security-headers-admin.php:1541
 msgid "I have tested this policy in Report-Only mode and understand that enforcement can block site functionality."
 msgstr "Ich habe diese Richtlinie im Report-Only-Modus getestet und verstehe, dass die Durchsetzung Websitefunktionen blockieren kann."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1539
+#: includes/class-playful-sparkle-security-headers-admin.php:1542
 msgid "If this confirmation is not checked when saving Enforce mode, the policy is saved as Report-Only instead."
 msgstr "Wenn diese Bestätigung beim Speichern des Erzwingen-Modus nicht markiert ist, wird die Richtlinie stattdessen als Report-Only gespeichert."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1544
+#: includes/class-playful-sparkle-security-headers-admin.php:1547
 msgid "Local reporting endpoint"
 msgstr "Lokaler Melde-Endpunkt"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1545
+#: includes/class-playful-sparkle-security-headers-admin.php:1548
 msgid "When CSP is enabled, this plugin advertises a same-site Reporting API endpoint. Reports are normalized and stored locally; raw payloads and visitor IP addresses are not retained."
 msgstr "Wenn CSP aktiviert ist, stellt dieses Plugin einen same-site-Endpunkt der Reporting API bereit. Berichte werden normalisiert und lokal gespeichert; rohe Nutzdaten und IP-Adressen von Besuchern werden nicht aufbewahrt."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1547
+#: includes/class-playful-sparkle-security-headers-admin.php:1550
 msgid "Browsers submit actual CSP reports using POST. Reports are accepted only while CSP is enabled in Report-Only or Enforce mode. The endpoint is public by design because browsers send reports without a WordPress login; request-size limits, rate limits and bounded report retention are applied."
 msgstr "Browser übermitteln tatsächliche CSP-Berichte per POST. Berichte werden nur angenommen, wenn CSP im Report-Only- oder Erzwingen-Modus aktiviert ist. Der Endpunkt ist absichtlich öffentlich, da Browser Berichte ohne WordPress-Anmeldung senden; es gelten Beschränkungen für Anfragegröße und -häufigkeit sowie eine begrenzte Aufbewahrung der Berichte."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1548
+#: includes/class-playful-sparkle-security-headers-admin.php:1551
 msgid "Save CSP settings"
 msgstr "CSP-Einstellungen speichern"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1570
+#: includes/class-playful-sparkle-security-headers-admin.php:1573
 msgid "Received (UTC)"
 msgstr "Empfangen (UTC)"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1573
+#: includes/class-playful-sparkle-security-headers-admin.php:1576
 msgid "Document origin"
 msgstr "Dokumentursprung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1577
+#: includes/class-playful-sparkle-security-headers-admin.php:1580
 msgid "Email notifications"
 msgstr "E-Mail-Benachrichtigungen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1578
+#: includes/class-playful-sparkle-security-headers-admin.php:1581
 msgid "Notifications use the WordPress mail system configured by your site. No external monitoring account or paid service is required."
 msgstr "Benachrichtigungen verwenden das von Ihrer Website konfigurierte WordPress-Mail-System. Ein externes Überwachungskonto oder ein kostenpflichtiger Dienst ist nicht erforderlich."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1585
+#: includes/class-playful-sparkle-security-headers-admin.php:1588
 msgid "CSP violation email alerts"
 msgstr "E-Mail-Benachrichtigungen zu CSP-Verstößen"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1588
+#: includes/class-playful-sparkle-security-headers-admin.php:1591
 msgid "Email me when a CSP violation report is received"
 msgstr "Mich benachrichtigen, wenn ein CSP-Verstoßbericht eingeht"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1589
+#: includes/class-playful-sparkle-security-headers-admin.php:1592
 msgid "Notifications are rate-limited to one email per hour to avoid flooding your inbox."
 msgstr "Benachrichtigungen sind auf eine E-Mail pro Stunde begrenzt, damit Ihr Posteingang nicht überflutet wird."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1593
+#: includes/class-playful-sparkle-security-headers-admin.php:1596
 msgid "Notification recipient"
 msgstr "Empfänger der Benachrichtigung"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1601
+#: includes/class-playful-sparkle-security-headers-admin.php:1604
 msgid "Save notification settings"
 msgstr "Benachrichtigungseinstellungen speichern"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1605
+#: includes/class-playful-sparkle-security-headers-admin.php:1608
 msgid "Send test email"
 msgstr "Test-E-Mail senden"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1610
+#: includes/class-playful-sparkle-security-headers-admin.php:1613
 msgid "Recent CSP reports"
 msgstr "Aktuelle CSP-Berichte"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1611
+#: includes/class-playful-sparkle-security-headers-admin.php:1614
 msgid "Clear stored reports"
 msgstr "Gespeicherte Berichte löschen"
 
 #. translators: %1$s: Maximum number of normalized Content Security Policy reports stored by the plugin.
-#: includes/class-playful-sparkle-security-headers-admin.php:1619
+#: includes/class-playful-sparkle-security-headers-admin.php:1622
 #, php-format
 msgid "The plugin stores up to %1$s normalized reports locally. Older records are displaced as new reports arrive; records are not automatically deleted by age. Reports contain origins and policy directives, not full URLs, query strings, raw request bodies or visitor IP addresses."
 msgstr "Das Plugin speichert bis zu %1$s normalisierte Berichte lokal. Ältere Einträge werden durch neue Berichte verdrängt; sie werden nicht automatisch nach ihrem Alter gelöscht. Berichte enthalten Ursprünge und Richtliniendirektiven, jedoch keine vollständigen URLs, Abfragezeichenfolgen, rohen Anfrageinhalte oder IP-Adressen von Besuchern."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1638
+#: includes/class-playful-sparkle-security-headers-admin.php:1641
 msgid "No CSP reports have been received."
 msgstr "Es sind keine CSP-Berichte eingegangen."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1644
+#: includes/class-playful-sparkle-security-headers-admin.php:1647
 msgid "Show more details"
 msgstr "Weitere Details anzeigen"
 
 #. translators: %s: Number of items.
-#: includes/class-playful-sparkle-security-headers-admin.php:1682
+#: includes/class-playful-sparkle-security-headers-admin.php:1685
 #, php-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] "%s Element"
 msgstr[1] "%s Elemente"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1688
+#: includes/class-playful-sparkle-security-headers-admin.php:1691
 msgid "First page"
 msgstr "Erste Seite"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1689
+#: includes/class-playful-sparkle-security-headers-admin.php:1692
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1694
-#: includes/class-playful-sparkle-security-headers-admin.php:1704
+#: includes/class-playful-sparkle-security-headers-admin.php:1697
+#: includes/class-playful-sparkle-security-headers-admin.php:1707
 msgid "Current Page"
 msgstr "Aktuelle Seite"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1697
-#: includes/class-playful-sparkle-security-headers-admin.php:1706
+#: includes/class-playful-sparkle-security-headers-admin.php:1700
+#: includes/class-playful-sparkle-security-headers-admin.php:1709
 msgid "of"
 msgstr "von"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1713
+#: includes/class-playful-sparkle-security-headers-admin.php:1716
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1714
+#: includes/class-playful-sparkle-security-headers-admin.php:1717
 msgid "Last page"
 msgstr "Letzte Seite"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1755
+#: includes/class-playful-sparkle-security-headers-admin.php:1758
 msgid "Does this plugin make my website completely secure?"
 msgstr "Macht dieses Plugin meine Website vollständig sicher?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1755
+#: includes/class-playful-sparkle-security-headers-admin.php:1758
 msgid "No. Security headers are one layer of defense-in-depth. They do not replace secure WordPress code, timely updates, strong authentication, least-privilege permissions, backups, input validation, output escaping or CSRF protection. This plugin does not claim to fix vulnerabilities in other plugins."
 msgstr "Nein. Sicherheitsheader sind eine Ebene der mehrschichtigen Verteidigung. Sie ersetzen weder sicheren WordPress-Code noch zeitnahe Aktualisierungen, starke Authentifizierung, Berechtigungen nach dem Prinzip der geringsten Rechte, Sicherungen, Eingabevalidierung, Ausgabemaskierung oder CSRF-Schutz. Dieses Plugin behebt keine Schwachstellen in anderen Plugins."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1756
+#: includes/class-playful-sparkle-security-headers-admin.php:1759
 msgid "Why is HSTS disabled by default?"
 msgstr "Warum ist HSTS standardmäßig deaktiviert?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1756
+#: includes/class-playful-sparkle-security-headers-admin.php:1759
 msgid "HSTS tells browsers to use HTTPS for future connections. If HTTPS or a certificate is not ready, visitors may be unable to reach the site. includeSubDomains can also affect every subdomain. Browsers retain an HSTS policy until its max-age expires, even after the plugin stops sending it."
 msgstr "HSTS weist Browser an, zukünftige Verbindungen über HTTPS herzustellen. Wenn HTTPS oder ein Zertifikat noch nicht bereit ist, können Besucher möglicherweise nicht auf die Website zugreifen. includeSubDomains kann außerdem jede Subdomain betreffen. Browser behalten eine HSTS-Richtlinie bis zum Ablauf ihrer max-age-Dauer bei, auch nachdem das Plugin sie nicht mehr sendet."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1757
+#: includes/class-playful-sparkle-security-headers-admin.php:1760
 msgid "Should I enable CSP enforcement immediately?"
 msgstr "Sollte ich die CSP-Durchsetzung sofort aktivieren?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1757
+#: includes/class-playful-sparkle-security-headers-admin.php:1760
 msgid "No. Start in Report-Only mode, review reports, identify legitimate scripts, styles, frames, images and other resources, and test critical workflows. Switch to enforcement only after a policy has been verified on the live site."
 msgstr "Nein. Beginnen Sie im Report-Only-Modus, prüfen Sie die Berichte, identifizieren Sie legitime Skripte, Stylesheets, Frames, Bilder und andere Ressourcen und testen Sie kritische Abläufe. Wechseln Sie erst dann zur Durchsetzung, wenn die Richtlinie auf der Live-Website überprüft wurde."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1758
+#: includes/class-playful-sparkle-security-headers-admin.php:1761
 msgid "Do security headers cover static files and cached responses?"
 msgstr "Decken Sicherheitsheader statische Dateien und zwischengespeicherte Antworten ab?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1758
+#: includes/class-playful-sparkle-security-headers-admin.php:1761
 msgid "With PHP-only delivery, headers are applied to responses that execute WordPress. On supported Apache and LiteSpeed single-site installations, explicitly applying the managed .htaccess block allows enabled server-managed headers to cover compatible static files and cached responses handled by that server. CSP and Reporting-Endpoints remain PHP-managed. Nginx and IIS administrators can use the generated manual samples. A CDN or upstream reverse proxy must be configured separately. The verification request checks one cache-busted static WordPress asset; it is not a full-site scan."
 msgstr "Bei ausschließlicher PHP-Auslieferung werden Header auf Antworten angewendet, die WordPress ausführt. Bei unterstützten Apache- und LiteSpeed-Einzelinstallationen können aktivierte, serververwaltete Header durch ausdrückliches Anwenden des verwalteten .htaccess-Blocks auch kompatible statische Dateien und zwischengespeicherte Antworten abdecken, die von diesem Server verarbeitet werden. CSP und Reporting-Endpoints bleiben PHP-verwaltet. Administratoren von Nginx und IIS können die generierten manuellen Beispiele verwenden. Ein CDN oder vorgeschalteter Reverse-Proxy muss separat konfiguriert werden. Die Überprüfung testet eine einzelne statische WordPress-Ressource mit umgangenem Cache; sie ist kein vollständiger Website-Scan."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1759
+#: includes/class-playful-sparkle-security-headers-admin.php:1762
 msgid "Can this plugin prevent CSRF attacks in other plugins?"
 msgstr "Kann dieses Plugin CSRF-Angriffe in anderen Plugins verhindern?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1759
+#: includes/class-playful-sparkle-security-headers-admin.php:1762
 msgid "No. CSRF protection must be implemented by the application handling each state-changing action, usually with WordPress nonces and capability checks. Security headers do not automatically add nonce verification to vulnerable plugins."
 msgstr "Nein. Der CSRF-Schutz muss von der Anwendung implementiert werden, die die jeweilige zustandsändernde Aktion verarbeitet, in der Regel mit WordPress-Nonces und Berechtigungsprüfungen. Sicherheitsheader fügen anfälligen Plugins nicht automatisch eine Nonce-Prüfung hinzu."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1760
+#: includes/class-playful-sparkle-security-headers-admin.php:1763
 msgid "Does the plugin modify .htaccess or server configuration?"
 msgstr "Ändert das Plugin .htaccess oder die Serverkonfiguration?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1760
+#: includes/class-playful-sparkle-security-headers-admin.php:1763
 msgid "Only after an administrator explicitly applies server-level delivery. On supported Apache and LiteSpeed single-site installations, the plugin manages one clearly marked .htaccess block, backs up the previous file contents, verifies the resulting headers on a static WordPress asset, and rolls back if verification fails. It never writes Nginx, IIS, hosting-panel or CDN configuration. CSP and Reporting-Endpoints remain PHP-managed. X-Frame-Options DENY also remains PHP-managed in automatic mode to avoid changing server-wide WordPress preview behavior."
 msgstr "Nur nachdem ein Administrator die serverseitige Auslieferung ausdrücklich aktiviert hat. Bei unterstützten Apache- und LiteSpeed-Einzelinstallationen verwaltet das Plugin einen eindeutig gekennzeichneten .htaccess-Block, sichert den vorherigen Dateiinhalt, überprüft die resultierenden Header anhand einer statischen WordPress-Ressource und stellt die Datei wieder her, wenn die Überprüfung fehlschlägt. Es schreibt niemals Nginx-, IIS-, Hosting-Panel- oder CDN-Konfigurationen. CSP und Reporting-Endpoints bleiben PHP-verwaltet. X-Frame-Options DENY bleibt im automatischen Modus ebenfalls PHP-verwaltet, um das serverweite Verhalten der WordPress-Vorschau nicht zu verändern."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1761
+#: includes/class-playful-sparkle-security-headers-admin.php:1764
 msgid "Do I need to update server rules after changing settings?"
 msgstr "Muss ich die Serverregeln nach einer Einstellungsänderung aktualisieren?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1761
+#: includes/class-playful-sparkle-security-headers-admin.php:1764
 msgid "No. After server-level delivery has been enabled successfully, changes to supported server-managed header settings automatically regenerate and verify the managed .htaccess block. You do not need to use the manual rebuild action after every save. If an automatic update fails, the Delivery tab marks the saved settings as stale and lets you retry. Nginx and IIS samples are generated from saved settings when the Delivery tab loads, but those configurations must be applied manually."
 msgstr "Nein. Nachdem die serverseitige Auslieferung erfolgreich aktiviert wurde, werden Änderungen an unterstützten serververwalteten Header-Einstellungen automatisch in den verwalteten .htaccess-Block übernommen und überprüft. Sie müssen die manuelle Neuerstellungsaktion nicht nach jedem Speichern ausführen. Wenn eine automatische Aktualisierung fehlschlägt, kennzeichnet die Registerkarte „Auslieferung“ die gespeicherten Einstellungen als veraltet und ermöglicht einen erneuten Versuch. Nginx- und IIS-Beispiele werden beim Laden der Registerkarte „Auslieferung“ anhand der gespeicherten Einstellungen erstellt, müssen jedoch manuell angewendet werden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1762
+#: includes/class-playful-sparkle-security-headers-admin.php:1765
 msgid "What happens to HSTS when I deactivate the plugin?"
 msgstr "Was geschieht mit HSTS, wenn ich das Plugin deaktiviere?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1762
+#: includes/class-playful-sparkle-security-headers-admin.php:1765
 msgid "During deactivation, the plugin attempts to remove its managed .htaccess block. If cleanup succeeds, the server stops sending the plugin-managed HSTS header. If cleanup fails, the server directive may remain in the file and must be removed manually or by restoring the verified backup after checking for other file changes. Browsers that already received HSTS retain the policy until its max-age expires. To clear a policy for a browser, the HTTPS site must send max-age=0."
 msgstr "Während der Deaktivierung versucht das Plugin, seinen verwalteten .htaccess-Block zu entfernen. Wenn die Bereinigung erfolgreich ist, sendet der Server den vom Plugin verwalteten HSTS-Header nicht mehr. Schlägt die Bereinigung fehl, kann die Serverdirektive in der Datei verbleiben und muss manuell entfernt oder durch Wiederherstellen der überprüften Sicherung zurückgesetzt werden, nachdem andere Dateiänderungen geprüft wurden. Browser, die HSTS bereits empfangen haben, behalten die Richtlinie bis zum Ablauf ihrer max-age-Dauer bei. Um eine Richtlinie im Browser zu löschen, muss die HTTPS-Website max-age=0 senden."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1763
+#: includes/class-playful-sparkle-security-headers-admin.php:1766
 msgid "Are any features paid or remotely locked?"
 msgstr "Sind Funktionen kostenpflichtig oder aus der Ferne gesperrt?"
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1763
+#: includes/class-playful-sparkle-security-headers-admin.php:1766
 msgid "No. All features included in Playful Sparkle Security Headers are free. The plugin has no paid tier, activation key, license server, advertising, tracking or external monitoring subscription."
 msgstr "Nein. Alle in Playful Sparkle Security Headers enthaltenen Funktionen sind kostenlos. Das Plugin hat keine kostenpflichtige Stufe, keinen Aktivierungsschlüssel, keinen Lizenzserver, keine Werbung, kein Tracking und kein externes Überwachungsabonnement."
 
-#: includes/class-playful-sparkle-security-headers-admin.php:1766
+#: includes/class-playful-sparkle-security-headers-admin.php:1769
 msgid "Frequently asked questions"
 msgstr "Häufig gestellte Fragen"
 
@@ -1330,7 +1330,7 @@ msgstr "Dokumentursprung: %s"
 #: includes/class-playful-sparkle-security-headers-reports.php:741
 #, php-format
 msgid "Disposition: %s"
-msgstr "Disposition: %s"
+msgstr "Modus: %s"
 
 #: includes/class-playful-sparkle-security-headers-reports.php:817
 #: includes/class-playful-sparkle-security-headers-reports.php:841
