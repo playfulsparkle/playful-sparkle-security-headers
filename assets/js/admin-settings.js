@@ -405,9 +405,6 @@
 								target &&
 								Array.isArray( target.detected ) &&
 								target.detected.length;
-							detectedCode.textContent = hasDetected
-								? target.detected.join( ' | ' )
-								: i18n.notDetected;
 							const stateLabels = {
 								match: i18n.targetMatch,
 								missing: i18n.targetMissing,
@@ -424,7 +421,12 @@
 										i18n.targetInconclusive
 									: i18n.targetInconclusive );
 							detectedCell.appendChild( label );
-							detectedCell.appendChild( detectedCode );
+							if ( target && target.state !== 'inconclusive' ) {
+								detectedCode.textContent = hasDetected
+									? target.detected.join( ' | ' )
+									: i18n.notDetected;
+								detectedCell.appendChild( detectedCode );
+							}
 						} );
 
 						const statusCell = document.createElement( 'td' );
@@ -447,6 +449,24 @@
 						payload.data.completed === 2
 							? i18n.auditComplete
 							: i18n.auditInconclusive;
+					if ( payload.data.rows.length ) {
+						const targets = payload.data.rows[ 0 ].targets_status;
+						[ 'frontend', 'static' ].forEach( ( targetName ) => {
+							const target = targets && targets[ targetName ];
+							if (
+								target &&
+								target.state === 'inconclusive' &&
+								target.error
+							) {
+								const label =
+									targetName === 'frontend'
+										? i18n.frontendTarget
+										: i18n.staticTarget;
+								message.textContent +=
+									' ' + label + ': ' + target.error;
+							}
+						} );
+					}
 				} )
 				/**
 				 * Restore the control and show a generic request or rendering error.

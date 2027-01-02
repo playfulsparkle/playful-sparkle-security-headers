@@ -10,6 +10,7 @@
 		"test": "node tests/admin-settings.test.js && composer test",
 		"build": "composer validate --strict && npm run lint && npm test && npm run zip",
 		"make-pot": "wp i18n make-pot . languages/playful-sparkle-security-headers.pot --exclude=node_modules,vendor,dist,.git,tests",
+		"update-po": "wp i18n update-po languages/playful-sparkle-security-headers.pot languages",
 		"make-mo": "wp i18n make-mo languages",
 		"zip": "node scripts/package-plugin.js"
 	},

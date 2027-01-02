@@ -187,14 +187,16 @@ final class Settings {
 			'origin-when-cross-origin',
 			'no-referrer-when-downgrade',
 		);
-
-		if ( ! is_string( $settings['referrer_policy'] ) || ! in_array( $settings['referrer_policy'], $referrer_policies, true ) ) {
-			$settings['referrer_policy'] = $defaults['referrer_policy'];
-		}
-
-		if ( ! is_string( $settings['x_frame_options'] ) || ! in_array( $settings['x_frame_options'], array( 'DENY', 'SAMEORIGIN' ), true ) ) {
-			$settings['x_frame_options'] = $defaults['x_frame_options'];
-		}
+		$settings['referrer_policy'] = self::normalize_choice(
+			$settings['referrer_policy'],
+			$referrer_policies,
+			$defaults['referrer_policy']
+		);
+		$settings['x_frame_options'] = self::normalize_choice(
+			$settings['x_frame_options'],
+			array( 'DENY', 'SAMEORIGIN' ),
+			$defaults['x_frame_options']
+		);
 
 		$allowed_ages = array( 0, 300, 86400, 604800, 2592000, 31536000, 63072000 );
 		$max_age      = self::strict_integer( $settings['hsts_max_age'] );
@@ -202,17 +204,21 @@ final class Settings {
 
 		$settings['permissions_policy'] = self::sanitize_permissions_policy( $settings['permissions_policy'] );
 
-		if ( ! is_string( $settings['coop'] ) || ! in_array( $settings['coop'], array( 'same-origin', 'same-origin-allow-popups', 'unsafe-none' ), true ) ) {
-			$settings['coop'] = $defaults['coop'];
-		}
-
-		if ( ! is_string( $settings['corp'] ) || ! in_array( $settings['corp'], array( 'same-origin', 'same-site', 'cross-origin' ), true ) ) {
-			$settings['corp'] = $defaults['corp'];
-		}
-
-		if ( ! is_string( $settings['coep'] ) || ! in_array( $settings['coep'], array( 'unsafe-none', 'require-corp', 'credentialless' ), true ) ) {
-			$settings['coep'] = $defaults['coep'];
-		}
+		$settings['coop'] = self::normalize_choice(
+			$settings['coop'],
+			array( 'same-origin', 'same-origin-allow-popups', 'unsafe-none' ),
+			$defaults['coop']
+		);
+		$settings['corp'] = self::normalize_choice(
+			$settings['corp'],
+			array( 'same-origin', 'same-site', 'cross-origin' ),
+			$defaults['corp']
+		);
+		$settings['coep'] = self::normalize_choice(
+			$settings['coep'],
+			array( 'unsafe-none', 'require-corp', 'credentialless' ),
+			$defaults['coep']
+		);
 
 		$settings['csp_policy'] = self::sanitize_csp_policy( $settings['csp_policy'] );
 
@@ -227,14 +233,7 @@ final class Settings {
 		$email = is_string( $settings['notification_email'] ) ? sanitize_email( $settings['notification_email'] ) : '';
 		$settings['notification_email'] = is_email( $email ) ? $email : sanitize_email( get_option( 'admin_email', '' ) );
 
-		if ( 0 === $settings['hsts_max_age'] ) {
-			// A zero max-age is an explicit removal signal for this host. Do not
-			// append subdomain or preload directives to the removal response.
-			$settings['hsts_include_subdomains'] = false;
-			$settings['hsts_preload'] = false;
-		} elseif ( ! $settings['hsts_include_subdomains'] || $settings['hsts_max_age'] < 31536000 ) {
-			$settings['hsts_preload'] = false;
-		}
+		self::apply_hsts_prerequisites( $settings );
 
 		return $settings;
 	}
@@ -298,13 +297,16 @@ final class Settings {
 				'origin-when-cross-origin',
 				'no-referrer-when-downgrade',
 			);
-			$value = is_string( $input['referrer_policy'] ) ? $input['referrer_policy'] : '';
-			$current['referrer_policy'] = in_array( $value, $allowed, true ) ? $value : self::defaults()['referrer_policy'];
+			$current['referrer_policy'] = self::normalize_choice(
+				$input['referrer_policy'] ?? '',
+				$allowed,
+				self::defaults()['referrer_policy']
+			);
 		}
 
 		if ( array_key_exists( 'x_frame_options', $input ) ) {
 			$value = is_string( $input['x_frame_options'] ) ? strtoupper( trim( $input['x_frame_options'] ) ) : '';
-			$current['x_frame_options'] = in_array( $value, array( 'DENY', 'SAMEORIGIN' ), true ) ? $value : 'SAMEORIGIN';
+			$current['x_frame_options'] = self::normalize_choice( $value, array( 'DENY', 'SAMEORIGIN' ), 'SAMEORIGIN' );
 		}
 
 		if ( array_key_exists( 'hsts_max_age', $input ) ) {
@@ -331,21 +333,22 @@ final class Settings {
 		}
 
 		if ( array_key_exists( 'coop', $input ) ) {
-			$value = is_string( $input['coop'] ) ? $input['coop'] : '';
 			$allowed = array( 'same-origin', 'same-origin-allow-popups', 'unsafe-none' );
-			$current['coop'] = in_array( $value, $allowed, true ) ? $value : 'same-origin-allow-popups';
+			$current['coop'] = self::normalize_choice(
+				$input['coop'] ?? '',
+				$allowed,
+				'same-origin-allow-popups'
+			);
 		}
 
 		if ( array_key_exists( 'corp', $input ) ) {
-			$value = is_string( $input['corp'] ) ? $input['corp'] : '';
 			$allowed = array( 'same-origin', 'same-site', 'cross-origin' );
-			$current['corp'] = in_array( $value, $allowed, true ) ? $value : 'same-site';
+			$current['corp'] = self::normalize_choice( $input['corp'] ?? '', $allowed, 'same-site' );
 		}
 
 		if ( array_key_exists( 'coep', $input ) ) {
-			$value = is_string( $input['coep'] ) ? $input['coep'] : '';
 			$allowed = array( 'unsafe-none', 'require-corp', 'credentialless' );
-			$current['coep'] = in_array( $value, $allowed, true ) ? $value : 'unsafe-none';
+			$current['coep'] = self::normalize_choice( $input['coep'] ?? '', $allowed, 'unsafe-none' );
 		}
 
 		$invalid_csp = false;
@@ -386,16 +389,41 @@ final class Settings {
 		}
 
 		// Preload cannot remain enabled if its prerequisites are no longer met.
-		if ( 0 === $current['hsts_max_age'] ) {
-			$current['hsts_include_subdomains'] = false;
-			$current['hsts_preload'] = false;
-		} elseif ( ! $current['hsts_include_subdomains'] || $current['hsts_max_age'] < 31536000 ) {
-			$current['hsts_preload'] = false;
-		}
+		self::apply_hsts_prerequisites( $current );
 
 		$last_baseline = $baseline;
 		$last_output = $current;
 		return $current;
+	}
+
+	/**
+	 * Normalize one string setting against an explicit allowlist.
+	 *
+	 * @param mixed       $value Submitted or stored value.
+	 * @param string[]    $allowed Allowed values.
+	 * @param string      $default Conservative fallback.
+	 * @return string Normalized value.
+	 */
+	private static function normalize_choice( $value, array $allowed, string $default ): string {
+		return is_string( $value ) && in_array( $value, $allowed, true )
+			? $value
+			: $default;
+	}
+
+	/**
+	 * Apply HSTS prerequisite invariants without changing the stored option.
+	 *
+	 * @param array<string,mixed> $settings Settings snapshot.
+	 * @return void
+	 */
+	private static function apply_hsts_prerequisites( array &$settings ): void {
+		if ( 0 === (int) $settings['hsts_max_age'] ) {
+			// A zero max-age is an explicit removal signal for this host.
+			$settings['hsts_include_subdomains'] = false;
+			$settings['hsts_preload'] = false;
+		} elseif ( ! $settings['hsts_include_subdomains'] || $settings['hsts_max_age'] < 31536000 ) {
+			$settings['hsts_preload'] = false;
+		}
 	}
 
 	/**

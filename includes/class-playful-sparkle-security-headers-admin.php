@@ -358,40 +358,7 @@ final class Admin {
 
 		foreach ( $names as $name ) {
 			$config = $expected_by_name[ $name ] ?? array( 'enabled' => false, 'value' => '' );
-			$target_results = array();
-			$detected = array();
-
-			foreach ( $responses as $kind => $response ) {
-				$values = empty( $response['ok'] )
-					? array()
-					: self::response_header_values( $response['headers'], $name );
-				$detected[ $kind ] = $values;
-				$target_results[ $kind ] = self::evaluate_audit_target( $response, $values, $config, $name );
-			}
-
-			$origin_parts = wp_parse_url( home_url( '/' ) );
-			$is_hsts_http_probe = 'Strict-Transport-Security' === $name
-				&& $config['enabled']
-				&& ( ! is_array( $origin_parts ) || 'http' === strtolower( (string) ( $origin_parts['scheme'] ?? '' ) ) );
-
-			if ( $is_hsts_http_probe ) {
-				$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
-				$status_type = 'warning';
-			} else {
-				$audit_status = self::delivery_audit_status( $config, $target_results );
-				$status = $audit_status['status'];
-				$status_type = $audit_status['status_type'];
-			}
-
-			$rows[] = array(
-				'name'     => $name,
-				'enabled'  => (bool) $config['enabled'],
-				'configured' => (string) $config['value'],
-				'detected' => $detected,
-				'targets_status' => $target_results,
-				'status'   => $status,
-				'status_type' => $status_type,
-			);
+			$rows[] = self::build_delivery_audit_row( $name, $config, $responses );
 		}
 
 		wp_send_json_success(
@@ -411,6 +378,54 @@ final class Admin {
 					return ! empty( $response['ok'] );
 				} ) ),
 			)
+		);
+	}
+
+	/**
+	 * Build one delivery-audit result row from the two target responses.
+	 *
+	 * @param string                     $name Header name.
+	 * @param array<string,mixed>        $config Configured enabled/value state.
+	 * @param array<string,array<mixed>> $responses Frontend and static responses.
+	 * @return array<string,mixed> Delivery-audit row.
+	 */
+	private static function build_delivery_audit_row( string $name, array $config, array $responses ): array {
+		$target_results = array();
+		$detected = array();
+
+		foreach ( $responses as $kind => $response ) {
+			$values = empty( $response['ok'] )
+				? array()
+				: self::response_header_values( $response['headers'], $name );
+			$detected[ $kind ] = $values;
+			$target_results[ $kind ] = self::evaluate_audit_target( $response, $values, $config, $name );
+		}
+
+		$origin_parts = wp_parse_url( home_url( '/' ) );
+		$is_hsts_http_probe = 'Strict-Transport-Security' === $name
+			&& ! empty( $config['enabled'] )
+			&& ( ! is_array( $origin_parts ) || 'http' === strtolower( (string) ( $origin_parts['scheme'] ?? '' ) ) );
+
+		if ( $is_hsts_http_probe && is_array( $origin_parts ) && 'http' === strtolower( (string) ( $origin_parts['scheme'] ?? '' ) ) ) {
+			$status = __( 'HSTS cannot be verified over HTTP. Verify using an HTTPS site URL.', 'playful-sparkle-security-headers' );
+			$status_type = 'warning';
+		} elseif ( $is_hsts_http_probe ) {
+			$status = __( 'Inconclusive because verification could not be completed', 'playful-sparkle-security-headers' );
+			$status_type = 'warning';
+		} else {
+			$audit_status = self::delivery_audit_status( $config, $target_results );
+			$status = $audit_status['status'];
+			$status_type = $audit_status['status_type'];
+		}
+
+		return array(
+			'name'           => $name,
+			'enabled'        => (bool) $config['enabled'],
+			'configured'     => (string) $config['value'],
+			'detected'       => $detected,
+			'targets_status' => $target_results,
+			'status'         => $status,
+			'status_type'    => $status_type,
 		);
 	}
 

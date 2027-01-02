@@ -444,6 +444,35 @@ final class SecurityHeadersTest extends TestCase {
 	}
 
 	/**
+	 * Verify HSTS audit results explain the HTTP limitation without masking HTTPS results.
+	 *
+	 * @return void
+	 */
+	public function test_hsts_delivery_audit_explains_http_limitation(): void {
+		$method = new \ReflectionMethod( Admin::class, 'build_delivery_audit_row' );
+		if ( PHP_VERSION_ID < 80500 ) {
+			$method->setAccessible( true );
+		}
+		$config = array( 'enabled' => true, 'value' => 'max-age=300' );
+		$responses = array(
+			'frontend' => array( 'ok' => true, 'headers' => array(), 'error' => '' ),
+			'static' => array( 'ok' => true, 'headers' => array(), 'error' => '' ),
+		);
+		try {
+			$GLOBALS['security_headers_test_home_url'] = 'http://example.test';
+			$http = $method->invoke( null, 'Strict-Transport-Security', $config, $responses );
+			$this->assertSame( 'HSTS cannot be verified over HTTP. Verify using an HTTPS site URL.', $http['status'] );
+			$this->assertSame( 'warning', $http['status_type'] );
+
+			$GLOBALS['security_headers_test_home_url'] = 'https://example.test';
+			$https = $method->invoke( null, 'Strict-Transport-Security', $config, $responses );
+			$this->assertSame( 'Enabled but not detected', $https['status'] );
+		} finally {
+			unset( $GLOBALS['security_headers_test_home_url'] );
+		}
+	}
+
+	/**
 	 * Verify normalized CSP report origins accept valid addresses and reject malformed values.
 	 *
 	 * @return void

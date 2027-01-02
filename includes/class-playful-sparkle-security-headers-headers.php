@@ -59,10 +59,42 @@ final class Headers {
 
 		$settings          = Settings::get();
 		$server_snapshot   = Server_Delivery::get_response_managed_snapshot( $settings );
-		$headers           = array();
 		$is_admin_context  = is_admin() || self::is_login_request();
 		$is_frontend_html  = ! $is_admin_context && self::is_frontend_html_request();
 		$is_preview        = is_customize_preview();
+		$headers = self::build_delivery_headers(
+			$settings,
+			$server_snapshot,
+			$is_frontend_html,
+			$is_preview
+		);
+
+		foreach ( $headers as $name => $value ) {
+			$value = Settings::sanitize_header_value( $value, 8192 );
+
+			if ( '' !== $value ) {
+				// Replace PHP-managed duplicates of the same header. Server/CDN
+				// headers remain outside PHP's control and must be checked separately.
+				header( $name . ': ' . $value, true );
+			}
+		}
+
+		if ( $is_frontend_html && ( ! $is_preview || 'enforce' !== $settings['csp_mode'] ) ) {
+			self::send_csp( $settings );
+		}
+	}
+
+	/**
+	 * Build the PHP response-header map for the current request context.
+	 *
+	 * @param array<string,mixed> $settings Validated settings snapshot.
+	 * @param array<string,mixed> $server_snapshot Server-managed header snapshot.
+	 * @param bool                $is_frontend_html Whether advanced policies may be sent.
+	 * @param bool                $is_preview Whether this is a Customizer preview.
+	 * @return array<string,string> PHP headers keyed by header name.
+	 */
+	private static function build_delivery_headers( array $settings, array $server_snapshot, bool $is_frontend_html, bool $is_preview ): array {
+		$headers = array();
 
 		if ( ! empty( $settings['enable_x_content_type_options'] ) && ! Server_Delivery::is_header_managed( 'X-Content-Type-Options', $server_snapshot ) ) {
 			$headers['X-Content-Type-Options'] = 'nosniff';
@@ -97,32 +129,30 @@ final class Headers {
 		// HSTS must only be sent over a request WordPress recognizes as HTTPS.
 		// Do not trust an arbitrary X-Forwarded-Proto request header here.
 		if ( ! empty( $settings['enable_hsts'] ) && is_ssl() && ! Server_Delivery::is_header_managed( 'Strict-Transport-Security', $server_snapshot ) ) {
-			$hsts = 'max-age=' . (int) $settings['hsts_max_age'];
-
-			if ( (int) $settings['hsts_max_age'] > 0 && ! empty( $settings['hsts_include_subdomains'] ) ) {
-				$hsts .= '; includeSubDomains';
-			}
-
-			if ( (int) $settings['hsts_max_age'] > 0 && ! empty( $settings['hsts_preload'] ) ) {
-				$hsts .= '; preload';
-			}
-
-			$headers['Strict-Transport-Security'] = $hsts;
+			$headers['Strict-Transport-Security'] = self::build_hsts_value( $settings );
 		}
 
-		foreach ( $headers as $name => $value ) {
-			$value = Settings::sanitize_header_value( $value, 8192 );
+		return $headers;
+	}
 
-			if ( '' !== $value ) {
-				// Replace PHP-managed duplicates of the same header. Server/CDN
-				// headers remain outside PHP's control and must be checked separately.
-				header( $name . ': ' . $value, true );
-			}
+	/**
+	 * Build the HSTS directive value from normalized settings.
+	 *
+	 * @param array<string,mixed> $settings Validated settings snapshot.
+	 * @return string HSTS header value.
+	 */
+	private static function build_hsts_value( array $settings ): string {
+		$hsts = 'max-age=' . (int) $settings['hsts_max_age'];
+
+		if ( (int) $settings['hsts_max_age'] > 0 && ! empty( $settings['hsts_include_subdomains'] ) ) {
+			$hsts .= '; includeSubDomains';
 		}
 
-		if ( $is_frontend_html && ( ! $is_preview || 'enforce' !== $settings['csp_mode'] ) ) {
-			self::send_csp( $settings );
+		if ( (int) $settings['hsts_max_age'] > 0 && ! empty( $settings['hsts_preload'] ) ) {
+			$hsts .= '; preload';
 		}
+
+		return $hsts;
 	}
 
 	/**

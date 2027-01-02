@@ -245,7 +245,7 @@ if ( ! function_exists( 'home_url' ) ) {
 	 * @param string|null $scheme Unused scheme.
 	 * @return string Test URL.
 	 */
-	function home_url( $path = '', $scheme = null ) { return 'https://example.test' . $path; }
+	function home_url( $path = '', $scheme = null ) { return ( $GLOBALS['security_headers_test_home_url'] ?? 'https://example.test' ) . $path; }
 }
 
 if ( ! function_exists( 'apply_filters' ) ) {

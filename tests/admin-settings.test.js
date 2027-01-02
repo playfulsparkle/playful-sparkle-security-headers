@@ -21,6 +21,7 @@ class FakeElement {
 	 */
 	constructor( dataset = {} ) {
 		this.dataset = dataset;
+		this.children = [];
 		this.listeners = {};
 		this.value = '';
 		this.checked = false;
@@ -89,6 +90,18 @@ class FakeElement {
 	 */
 	getAttribute( name ) {
 		return this.attributes[ name ] || null;
+	}
+
+	appendChild( child ) {
+		this.children.push( child );
+	}
+
+	append( ...children ) {
+		this.children.push( ...children );
+	}
+
+	replaceChildren() {
+		this.children = [];
 	}
 }
 
@@ -392,7 +405,106 @@ async function testAnalysisLoading() {
 	assert.equal( status.textContent, 'Failed' );
 }
 
+async function testDeliveryAuditFailureDetails() {
+	const button = new FakeElement();
+	const message = new FakeElement();
+	const results = new FakeElement();
+	const diagnosticElements = {
+		'playful-sparkle-security-headers-run-audit': button,
+		'playful-sparkle-security-headers-audit-message': message,
+		'playful-sparkle-security-headers-audit-results': results,
+	};
+	const diagnosticDocument = {
+		addEventListener( name, callback ) {
+			if ( name === 'DOMContentLoaded' ) {
+				this.ready = callback;
+			}
+		},
+		getElementById( id ) {
+			return diagnosticElements[ id ] || null;
+		},
+		querySelectorAll() {
+			return [];
+		},
+		createElement() {
+			return new FakeElement();
+		},
+	};
+	const targets = {
+		frontend: {
+			state: 'inconclusive',
+			detected: [],
+			error: 'Request timed out',
+		},
+		static: { state: 'missing', detected: [], error: '' },
+	};
+	const row = {
+		name: 'X-Content-Type-Options',
+		enabled: true,
+		configured: 'nosniff',
+		targets_status: targets,
+		status: 'Inconclusive',
+		status_type: 'warning',
+	};
+	vm.runInNewContext( source, {
+		document: diagnosticDocument,
+		window: {
+			playfulSparkleSecurityHeadersAdmin: {
+				i18n: {
+					enabled: 'Enabled',
+					notDetected: 'Not detected',
+					frontendTarget: 'Frontend',
+					staticTarget: 'Static asset',
+					targetMissing: 'Header missing',
+					targetInconclusive: 'Verification inconclusive',
+					auditInconclusive: 'Scan inconclusive.',
+				},
+			},
+		},
+		FormData: class {
+			append() {}
+		},
+		fetch: () =>
+			Promise.resolve( {
+				json: () => ( {
+					success: true,
+					data: { completed: 1, rows: [ row, row ] },
+				} ),
+			} ),
+	} );
+	diagnosticDocument.ready();
+	button.trigger( 'click' );
+	await new Promise( ( resolve ) => setImmediate( resolve ) );
+	const detectedCell = results.children[ 0 ].children[ 3 ];
+	assert.equal(
+		detectedCell.children[ 0 ].textContent,
+		'Frontend: Verification inconclusive'
+	);
+	assert.equal(
+		detectedCell.children[ 1 ].textContent,
+		'Static asset: Header missing'
+	);
+	assert.equal( detectedCell.children[ 2 ].textContent, 'Not detected' );
+	assert.equal(
+		message.textContent,
+		'Scan inconclusive. Frontend: Request timed out'
+	);
+	targets.static = {
+		state: 'inconclusive',
+		detected: [],
+		error: 'HTTP 503',
+	};
+	button.trigger( 'click' );
+	await new Promise( ( resolve ) => setImmediate( resolve ) );
+	assert.equal(
+		message.textContent,
+		'Scan inconclusive. Frontend: Request timed out Static asset: HTTP 503'
+	);
+	assert.equal( results.children[ 0 ].children[ 3 ].children.length, 2 );
+}
+
 testAnalysisLoading()
+	.then( testDeliveryAuditFailureDetails )
 	.then( () => process.stdout.write( 'Admin settings tests passed.\n' ) )
 	/**
 	 * Report asynchronous assertion failures using the process exit code.

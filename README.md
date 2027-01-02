@@ -46,7 +46,7 @@ Nginx and IIS samples must be applied by the hosting administrator. The plugin d
 
 The Dashboard audit compares enabled settings and configured values with response headers on the frontend homepage and a representative plugin stylesheet. It checks `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Strict-Transport-Security`, `Permissions-Policy`, COOP, CORP, COEP, CSP, and CSP Report-Only.
 
-Results distinguish matches, missing or mismatched values, disabled headers detected externally, and inconclusive checks. A detected header may come from the web server, another plugin, a reverse proxy, or a CDN; the audit does not identify its source. HSTS verification is inconclusive over HTTP.
+Results distinguish matches, missing or mismatched values, disabled headers detected externally, and inconclusive checks. Failed requests show the target and error rather than claiming that its headers are missing. A detected header may come from the web server, another plugin, a reverse proxy, or a CDN; the audit does not identify its source. HSTS verification is inconclusive over HTTP; use an HTTPS site URL to verify it.
 
 This is a bounded spot check, not a crawler or complete delivery assessment. It does not inspect every page, file, cache variation, or CDN edge. A failed or inconclusive request does not by itself prove a header is broken.
 

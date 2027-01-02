@@ -146,7 +146,6 @@ final class Reports {
 			);
 		}
 
-		$reports = array();
 		/**
 		 * Filter the document origins accepted by the public CSP report endpoint.
 		 *
@@ -156,29 +155,8 @@ final class Reports {
 		 */
 		$allowed_origins = apply_filters( 'playful_sparkle_security_headers_report_allowed_origins', array( home_url( '/' ) ) );
 		$allowed_origins = is_array( $allowed_origins ) ? $allowed_origins : array();
-		$allowed_origins = array_filter( array_map(
-			/**
-			 * Normalize one filtered origin, discarding non-string values.
-			 *
-			 * @param mixed $origin Filter-supplied value.
-			 * @return string Canonical origin or an empty string.
-			 */
-			static function ( $origin ) {
-				return is_string( $origin ) ? self::canonical_origin( $origin ) : '';
-			},
-			$allowed_origins
-		) );
-
-		foreach ( $raw_reports as $raw_report ) {
-			$report = self::normalize_report( $raw_report );
-
-			$document_origin = self::canonical_origin( $report['document_origin'] );
-			if ( '' === $document_origin || ! in_array( $document_origin, $allowed_origins, true ) || empty( $report['directive'] ) ) {
-				continue;
-			}
-
-			$reports[] = $report;
-		}
+		$allowed_origins = self::normalize_allowed_origins( $allowed_origins );
+		$reports = self::filter_allowed_reports( $raw_reports, $allowed_origins );
 
 		if ( empty( $reports ) ) {
 			return new WP_Error(
@@ -218,6 +196,56 @@ final class Reports {
 			),
 			202
 		);
+	}
+
+	/**
+	 * Normalize filter-supplied report origins and discard invalid values.
+	 *
+	 * @param array<mixed> $origins Filter-supplied origins.
+	 * @return array<int,string> Canonical HTTP(S) origins.
+	 */
+	private static function normalize_allowed_origins( array $origins ): array {
+		$normalized = array();
+
+		foreach ( $origins as $origin ) {
+			if ( ! is_string( $origin ) ) {
+				continue;
+			}
+
+			$origin = self::canonical_origin( $origin );
+			if ( '' !== $origin ) {
+				$normalized[] = $origin;
+			}
+		}
+
+		return array_values( array_unique( $normalized ) );
+	}
+
+	/**
+	 * Normalize and retain only reports matching an allowed document origin.
+	 *
+	 * @param array<int,array<mixed>> $raw_reports Supported raw report bodies.
+	 * @param array<int,string>       $allowed_origins Canonical allowed origins.
+	 * @return array<int,array<string,string>> Normalized accepted reports.
+	 */
+	private static function filter_allowed_reports( array $raw_reports, array $allowed_origins ): array {
+		$reports = array();
+
+		foreach ( $raw_reports as $raw_report ) {
+			$report = self::normalize_report( $raw_report );
+			$document_origin = self::canonical_origin( $report['document_origin'] );
+
+			if ( '' === $document_origin
+				|| ! in_array( $document_origin, $allowed_origins, true )
+				|| '' === $report['directive']
+			) {
+				continue;
+			}
+
+			$reports[] = $report;
+		}
+
+		return $reports;
 	}
 
 	/**
